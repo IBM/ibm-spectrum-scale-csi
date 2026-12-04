@@ -32,7 +32,7 @@ RUN CGO_ENABLED=0 GOFIPS140=latest go build -ldflags="-X 'main.gitCommit=${REVIS
 # Use UBI-Micro as minimal base image to package the manager binary
 FROM registry.access.redhat.com/ubi10/ubi-micro:1791441991
 WORKDIR /
-ARG version=3.3.0
+ARG csi_version=3.3.0
 ARG commit
 ARG build_date
 
@@ -42,7 +42,7 @@ ENV build_date $build_date
 
 LABEL name="IBM Storage Scale CSI Operator" \
       vendor="ibm" \
-      version=$version \
+      version=$csi_version \
       release="1" \
       summary="A Go based operator to run and manage the deployment of the IBM Storage Scale CSI Driver." \
       description="A Go based operator to run and manage the deployment of the IBM Storage Scale CSI Driver." \
