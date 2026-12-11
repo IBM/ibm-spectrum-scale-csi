@@ -1,0 +1,81 @@
+package gui
+
+import (
+	"bytes"
+	"context"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+)
+
+func TestRedact(t *testing.T) {
+	got := redact([]byte(`{"bucket":"b","accessKey":"AKIA123","secretKey": "s3cr3t"}`))
+	if strings.Contains(got, "AKIA123") || strings.Contains(got, "s3cr3t") {
+		t.Fatalf("secret leaked: %s", got)
+	}
+	if !strings.Contains(got, `"bucket":"b"`) {
+		t.Fatalf("non-secret field lost: %s", got)
+	}
+	if long := redact([]byte(strings.Repeat("x", maxLogBody+50))); !strings.Contains(long, "50 more bytes") {
+		t.Fatalf("long body not truncated: %.60s", long)
+	}
+}
+
+func TestDebugDumpMasksCredentials(t *testing.T) {
+	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Test", "1")
+		_, _ = w.Write([]byte(`{"status":{"code":200},"secretKey":"s3cr3t"}`))
+	}))
+	defer srv.Close()
+
+	var log bytes.Buffer
+	c := New(srv.URL, "admin", "hunter2", true)
+	c.Log, c.Debug = &log, true
+	if _, _, err := c.Do(context.Background(), http.MethodGet, "/cluster", nil); err != nil {
+		t.Fatal(err)
+	}
+	out := log.String()
+	for _, leak := range []string{"hunter2", "YWRtaW46aHVudGVyMg", "s3cr3t"} { // password, base64(admin:hunter2), secret
+		if strings.Contains(out, leak) {
+			t.Errorf("%q leaked in debug output:\n%s", leak, out)
+		}
+	}
+	for _, want := range []string{"[debug] raw request", "GET /scalemgmt/v2/cluster", "Authorization: Basic ***", "[debug] raw response", "X-Test: 1", `"secretKey":"***"`} {
+		if !strings.Contains(out, want) {
+			t.Errorf("missing %q in debug output:\n%s", want, out)
+		}
+	}
+
+	log.Reset()
+	c.Debug = false
+	_, _, _ = c.Do(context.Background(), http.MethodGet, "/cluster", nil)
+	if strings.Contains(log.String(), "[debug]") {
+		t.Error("debug output printed while Debug=false")
+	}
+}
+
+func TestRecordMasksBucketKeys(t *testing.T) {
+	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte(`{"jobs":[{"request":{"data":{"accessKey":"AKIA-LEAK","secretKey":"SECRET-LEAK","bucket":"b"}}}]}`))
+	}))
+	defer srv.Close()
+	c := New(srv.URL, "u", "pw-LEAK", true)
+	var got []Exchange
+	c.Record = func(x Exchange) { got = append(got, x) }
+	if _, _, err := c.Do(context.Background(), "PUT", "/bucket/keys", map[string]string{"accessKey": "AKIA-LEAK", "secretKey": "SECRET-LEAK", "bucket": "b"}); err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != 1 {
+		t.Fatalf("want 1 exchange, got %d", len(got))
+	}
+	all := string(got[0].Request) + string(got[0].Response)
+	for _, leak := range []string{"AKIA-LEAK", "SECRET-LEAK", "pw-LEAK"} {
+		if strings.Contains(all, leak) {
+			t.Errorf("recorded exchange leaks %q: %s", leak, all)
+		}
+	}
+	if !strings.Contains(all, `"bucket"`) {
+		t.Errorf("non-secret fields must survive masking: %s", all)
+	}
+}

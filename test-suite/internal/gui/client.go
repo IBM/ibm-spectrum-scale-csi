@@ -9,11 +9,65 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/http/httputil"
+	"regexp"
 	"strings"
 	"time"
 
 	"github.com/IBM/ibm-spectrum-scale-csi/test-suite/internal/check"
 )
+
+// maxLogBody caps how much of a request/response body is written to the log.
+const maxLogBody = 2000
+
+// secretRe matches JSON string values of secret keys (bucket access/secret keys).
+var secretRe = regexp.MustCompile(`("(?:accessKey|secretKey)"\s*:\s*)"[^"]*"`)
+
+// authRe matches the Authorization header line of a raw HTTP dump.
+var authRe = regexp.MustCompile(`(?im)^(Authorization:).*$`)
+
+func redact(b []byte) string {
+	s := secretRe.ReplaceAllString(string(b), `$1"***"`)
+	if len(s) > maxLogBody {
+		s = s[:maxLogBody] + fmt.Sprintf("...(%d more bytes)", len(s)-maxLogBody)
+	}
+	return s
+}
+
+// MaskSecrets masks accessKey/secretKey values in a JSON body. It never truncates.
+func MaskSecrets(b []byte) []byte {
+	return secretRe.ReplaceAll(b, []byte(`$1"***"`))
+}
+
+// redactRaw masks credentials in a raw HTTP dump. It never truncates.
+func redactRaw(b []byte) string {
+	s := authRe.ReplaceAllString(string(b), "$1 Basic ***")
+	return secretRe.ReplaceAllString(s, `$1"***"`)
+}
+
+// Exchange is one request/response pair, kept in full (secrets masked) for the end-of-run report.
+type Exchange struct {
+	Time       string          `json:"time"`
+	Method     string          `json:"method"`
+	Path       string          `json:"path"`
+	Request    json.RawMessage `json:"request,omitempty"`
+	HTTP       int             `json:"http,omitempty"`
+	Response   json.RawMessage `json:"response,omitempty"`
+	DurationMS int64           `json:"duration_ms"`
+	Error      string          `json:"error,omitempty"`
+}
+
+// rawJSON returns b as JSON when it is valid JSON, otherwise as a JSON string, so a report never breaks.
+func rawJSON(b []byte) json.RawMessage {
+	if len(b) == 0 {
+		return nil
+	}
+	if json.Valid(b) {
+		return json.RawMessage(b)
+	}
+	s, _ := json.Marshal(string(b))
+	return s
+}
 
 // Client talks to one GUI endpoint. Paths are relative to /scalemgmt/v2.
 type Client struct {
@@ -21,6 +75,9 @@ type Client struct {
 	User     string
 	Password string
 	HTTP     *http.Client
+	Log      io.Writer      // when set, every request and response is written here (secrets redacted)
+	Debug    bool           // with Log set, also dump the raw HTTP request and response (headers, full bodies)
+	Record   func(Exchange) // when set, called with every exchange (full bodies, secrets masked)
 
 	// Job polling mirrors the driver: wait 2s, double up to 16s while the job is RUNNING.
 	PollBase time.Duration
@@ -48,29 +105,75 @@ func (c *Client) WithPassword(p string) *Client {
 // Do sends one request and returns the HTTP code and raw body.
 func (c *Client) Do(ctx context.Context, method, path string, body any) (int, []byte, error) {
 	var rd io.Reader
+	reqLog := ""
+	var reqBody []byte
 	if body != nil {
 		b, err := json.Marshal(body)
 		if err != nil {
 			return 0, nil, err
 		}
 		rd = bytes.NewReader(b)
+		reqBody = MaskSecrets(b)
+		reqLog = " body=" + redact(b)
 	}
+	if c.Log != nil {
+		fmt.Fprintf(c.Log, "  -> %s %s (user=%s)%s\n", method, path, c.User, reqLog)
+	}
+	start := time.Now()
+	code, out, err := c.send(ctx, method, path, rd, body != nil)
+	if c.Record != nil {
+		x := Exchange{
+			Time: start.UTC().Format(time.RFC3339), Method: method, Path: path, Request: rawJSON(reqBody),
+			HTTP: code, Response: rawJSON(MaskSecrets(out)), DurationMS: time.Since(start).Milliseconds(),
+		}
+		if err != nil {
+			x.Error = err.Error()
+		}
+		c.Record(x)
+	}
+	if c.Log != nil {
+		took := time.Since(start).Round(time.Millisecond)
+		if err != nil {
+			fmt.Fprintf(c.Log, "  <- error after %s: %v\n", took, err)
+		} else {
+			fmt.Fprintf(c.Log, "  <- HTTP %d in %s body=%s\n", code, took, redact(out))
+		}
+	}
+	return code, out, err
+}
+
+func (c *Client) send(ctx context.Context, method, path string, rd io.Reader, hasBody bool) (int, []byte, error) {
 	req, err := http.NewRequestWithContext(ctx, method, c.BaseURL+"/scalemgmt/v2"+path, rd)
 	if err != nil {
 		return 0, nil, err
 	}
 	req.SetBasicAuth(c.User, c.Password)
 	req.Header.Set("Accept", "application/json")
-	if body != nil {
+	if hasBody {
 		req.Header.Set("Content-Type", "application/json")
+	}
+	if c.Debug && c.Log != nil {
+		if raw, derr := httputil.DumpRequestOut(req, true); derr == nil {
+			fmt.Fprintf(c.Log, "  [debug] raw request:\n%s\n", indent(redactRaw(raw)))
+		}
 	}
 	resp, err := c.HTTP.Do(req)
 	if err != nil {
 		return 0, nil, err
 	}
 	defer resp.Body.Close()
+	if c.Debug && c.Log != nil {
+		if raw, derr := httputil.DumpResponse(resp, true); derr == nil { // restores resp.Body
+			fmt.Fprintf(c.Log, "  [debug] raw response:\n%s\n", indent(redactRaw(raw)))
+		}
+	}
 	out, err := io.ReadAll(resp.Body)
 	return resp.StatusCode, out, err
+}
+
+func indent(s string) string {
+	s = strings.TrimRight(s, "\r\n")
+	return "    | " + strings.ReplaceAll(strings.ReplaceAll(s, "\r\n", "\n"), "\n", "\n    | ")
 }
 
 // JobID extracts jobs[0].jobId from an accept (201/202) response.

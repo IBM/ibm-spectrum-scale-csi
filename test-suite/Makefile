@@ -13,11 +13,21 @@ GO     ?= go
 BIN_DIR = bin
 BIN     = $(BIN_DIR)/csi-api-suite
 
-# Live-run settings. TS_URL / TS_USER / TS_PASSWORD are read by the binary from the
-# environment (make exports command-line values to it), so they are not echoed here.
+# Live-run settings. Put them all in env.json (copy env.example.json; every key is listed, an empty
+# value means "use the default"). The binary also reads TS_URL / TS_USER / TS_PASSWORD / TS_FS from the
+# environment, which override the file (make exports command-line values to it, so they are not echoed).
+#   make run                       # uses ./env.json
+#   make run CONFIG=my-env.json
 #   make run TS_URL=https://gui TS_USER=admin TS_PASSWORD=... TS_FS=fs1
+# The wrong-password (401) cases never run from make: they are only enabled by caps in env.json or
+# --caps auth_negative, and no target here sets either.
 export TS_URL TS_USER TS_PASSWORD
 TS_FS       ?=
+CONFIG      ?=
+ifneq ($(CONFIG),)
+  CONFIG_ARG = --config "$(CONFIG)"
+endif
+FS_ARG      = $(if $(TS_FS),--filesystem "$(TS_FS)",)
 RUN_ARGS    ?=
 INSECURE    ?= 0
 ifeq ($(INSECURE),1)
@@ -35,9 +45,9 @@ help:
 	@echo "  manifest-check  drift check: driver REST calls vs manifest/endpoints.yaml"
 	@echo "  check           build + vet + test + manifest-check"
 	@echo "Targets (need a live GUI; NOT for CI):"
-	@echo "  run             TS_URL= TS_USER= TS_PASSWORD= TS_FS= [INSECURE=1] [RUN_ARGS='--junit out.xml --json out.json']"
+	@echo "  run             uses ./env.json (or CONFIG=file); TS_* variables override it. [RUN_ARGS='--filter ^fileset']"
 	@echo "  list-cases      list case ids without contacting a GUI"
-	@echo "  cleanup-stale   delete leftover csits-* objects (needs TS_FS)"
+	@echo "  cleanup-stale   delete leftover csits-* filesets (filesystem from env.json or TS_FS)"
 
 build:
 	$(GO) build ./...
@@ -58,13 +68,13 @@ manifest-check:
 check: build vet test manifest-check
 
 run: build
-	$(BIN) --filesystem "$(TS_FS)" $(TLS_ARG) $(RUN_ARGS)
+	$(BIN) $(CONFIG_ARG) $(FS_ARG) $(TLS_ARG) $(RUN_ARGS)
 
 list-cases: build
 	$(BIN) --list-cases
 
 cleanup-stale: build
-	$(BIN) --cleanup-stale --filesystem "$(TS_FS)" $(TLS_ARG) $(RUN_ARGS)
+	$(BIN) --cleanup-stale $(CONFIG_ARG) $(FS_ARG) $(TLS_ARG) $(RUN_ARGS)
 
 clean:
 	rm -rf $(BIN_DIR)

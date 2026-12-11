@@ -34,6 +34,7 @@ type Scenario struct {
 type Endpoint struct {
 	ID                string     `yaml:"id"`
 	Method            string     `yaml:"method"`
+	CSIFunctions      []string   `yaml:"csi_functions"`
 	Path              string     `yaml:"path"`
 	Async             bool       `yaml:"async"`
 	SuiteOnly         bool       `yaml:"suite_only"`

@@ -275,7 +275,7 @@ func Scenario(ep *manifest.Endpoint, sc *manifest.Scenario, code int, body []byt
 		switch {
 		case IsJob(ep, sc):
 			fails = append(fails, Fields(root, ep.JobResponseFields)...)
-		case sc.Kind == "success":
+		case sc.Kind == "success" || sc.Kind == "variant":
 			fails = append(fails, Fields(root, ep.ResponseFields)...)
 		}
 		fails = append(fails, Expect(root, sc.Expect)...)
