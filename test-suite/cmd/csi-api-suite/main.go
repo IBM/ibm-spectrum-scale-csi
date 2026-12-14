@@ -36,7 +36,7 @@ func run() int {
 		insecure    = flag.Bool("insecure-skip-verify", false, "skip TLS certificate verification (or gui.insecure_skip_verify in the input file)")
 		filter      = flag.String("filter", "", "regexp; only run cases whose id matches")
 		nodeClass   = flag.String("nodeclass", "", "node class used by the nodeclass.get case (TS_NODECLASS, or \"nodeclass\" in the input file; default gatewayNodes)")
-		caps        = flag.String("caps", "", "comma-separated capabilities to enable (e.g. auth_negative = also run the wrong-password cases)")
+		caps        = flag.String("caps", "", "comma-separated capabilities to enable (none currently in use)")
 		timeout     = flag.String("case-timeout", "", "per-case time limit, e.g. 5m (default 5m)")
 		junit       = flag.String("junit", "", "write a JUnit XML report to this file")
 		jsonOut     = flag.String("json", "", "write a JSON report to this file")

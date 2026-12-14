@@ -19,8 +19,6 @@ BIN     = $(BIN_DIR)/csi-api-suite
 #   make run                       # uses ./env.json
 #   make run CONFIG=my-env.json
 #   make run TS_URL=https://gui TS_USER=admin TS_PASSWORD=... TS_FS=fs1
-# The wrong-password (401) cases never run from make: they are only enabled by caps in env.json or
-# --caps auth_negative, and no target here sets either.
 export TS_URL TS_USER TS_PASSWORD
 TS_FS       ?=
 CONFIG      ?=

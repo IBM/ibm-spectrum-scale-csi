@@ -63,7 +63,7 @@ Precedence: **flag > environment variable > file > default**. An unknown key is 
 | `manifest` | Path to the contract file | `manifest/endpoints.yaml` |
 | `filter` | Regular expression; only matching case IDs run | all cases |
 | `case_timeout` | Time limit for one case, e.g. `90s`, `5m` | `5m` |
-| `caps` | Extra capabilities to enable. The only one in use is `"auth_negative"` | none |
+| `caps` | Extra capabilities to enable. None are currently in use | none |
 
 ### `gui`
 
@@ -122,7 +122,7 @@ Environment: `TS_COS_TEST=1`, `TS_COS_ACCESS_KEY`, `TS_COS_SECRET_KEY` (use thes
 --filter REGEXP          only run case IDs that match
 --list-cases             print case IDs and exit (no GUI needed)
 --cleanup-stale          delete leftover csits-* filesets and exit
---caps a,b               extra capabilities (auth_negative)
+--caps a,b               extra capabilities (none currently in use)
 --mount-test             run filesystem.mount/unmount      --mount-node NODE
 --cos-test               run the AFM/COS cases
 --insecure-skip-verify   skip TLS verification
@@ -142,7 +142,7 @@ Credentials are never taken from flags, so they do not show in process listings.
 | --- | --- | --- |
 | Read-only cases (cluster, config, info, nodes, filesystems, pools, filesets, quotas) | run | |
 | Fileset life cycle: create, update, link, unlink, quota, directory, symlink, snapshot, copy, delete | run | they create one `csits-<RunID>` fileset and delete it at the end |
-| Wrong-password (401) cases, 23 of them, always listed and run **last** | **skip**, except `cluster.get.unauthorized` | repeated bad logins can lock the GUI user. Enable with `caps: ["auth_negative"]` or `--caps auth_negative`; `make run` never does |
+| `cluster.get.unauthorized` (wrong password, 401), always listed and run **last** | run | the only wrong-password case; the others were removed because repeated bad logins can lock the GUI user |
 | `filesystem.mount.ok`, `filesystem.unmount.ok` | **skip** | they change the mount state of a node. Enable with `mount_test` |
 | AFM/COS cases (7) | **skip** | they need a real S3 endpoint. Enable with `cos` |
 | `filesystem.set_policy.ok` | **skip** | skipped for now: it installs a placement-policy partition |

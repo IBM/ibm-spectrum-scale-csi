@@ -15,12 +15,8 @@ import (
 	"github.com/IBM/ibm-spectrum-scale-csi/test-suite/internal/runner"
 )
 
-// CapAuthNegative enables the wrong-password (401) cases. Repeated bad logins can lock the GUI user,
-// so only cluster.get.unauthorized runs by default.
-const CapAuthNegative = "auth_negative"
-
-// All returns every case in execution order. The wrong-password (401) cases come last, so they
-// show up together at the end of the console output, --list-cases and the reports.
+// All returns every case in execution order. The wrong-password (401) case comes last, so it
+// shows up at the end of the console output, --list-cases and the reports.
 func All() []runner.Case {
 	var cs []runner.Case
 	cs = append(cs, clusterCases()...)
@@ -68,13 +64,9 @@ func getf(f func(e *runner.Env) string) mkReq {
 	return mk("GET", func(e *runner.Env) (string, any, error) { return f(e), nil, nil })
 }
 
-// unauth is the wrong-password case of an endpoint. Only cluster.get runs it without the opt-in capability.
-func unauth(endpointID, scenario string, mkr mkReq, optIn bool) runner.Case {
-	cs := simple(endpointID, scenario, bad(mkr))
-	if optIn {
-		cs.Requires = []string{CapAuthNegative}
-	}
-	return cs
+// unauth is the wrong-password case of an endpoint.
+func unauth(endpointID, scenario string, mkr mkReq) runner.Case {
+	return simple(endpointID, scenario, bad(mkr))
 }
 
 func clusterCases() []runner.Case {
@@ -84,10 +76,9 @@ func clusterCases() []runner.Case {
 				e.State["clusterId"] = fmt.Sprint(v)
 			}
 		}),
-		unauth("cluster.get", "unauthorized", get("/cluster"), false),
+		unauth("cluster.get", "unauthorized", get("/cluster")),
 
 		simple("config.get", "ok", get("/config")),
-		unauth("config.get", "unauthorized", get("/config"), true),
 
 		capture("info.get", "ok", get("/info"), func(e *runner.Env, b []byte) {
 			// CSI decides snapshot-copy support from this route being present (Info.Paths.SnapCopyOp).
@@ -97,12 +88,10 @@ func clusterCases() []runner.Case {
 			e.State["snapCopy"] = bytes.Contains(b, []byte(`"/filesystems/{filesystemName}/filesets/{filesetName}/snapshotCopy/{snapshotName}"`))
 			e.Logf("snapshotCopy route served by this GUI: %v", e.State["snapCopy"])
 		}),
-		unauth("info.get", "unauthorized", get("/info"), true),
 	}
 }
 
 func nodeCases() []runner.Case {
-	nodes := get("/nodes?fields=roles.gatewayNode")
 	health := func(scenario, query string) runner.Case {
 		return simple("node.health_states", scenario, mk("GET", func(e *runner.Env) (string, any, error) {
 			n, err := need(e, "node")
@@ -141,7 +130,6 @@ func nodeCases() []runner.Case {
 			e.Logf("gateway nodes present: %v -> scenario %s", scenario == "one_gateway", scenario)
 			return verify(e, "nodes.list_gateway", scenario, code, body)
 		}),
-		unauth("nodes.list_gateway", "unauthorized", nodes, true),
 
 		// ok_system / ok_user depend on the type of the class (--nodeclass, default gatewayNodes).
 		c("nodeclass.get.ok", func(ctx context.Context, e *runner.Env) error {
@@ -159,7 +147,6 @@ func nodeCases() []runner.Case {
 			return verify(e, "nodeclass.get", scenario, code, body)
 		}),
 		simple("nodeclass.get", "not_found", getf(func(e *runner.Env) string { return "/nodeclasses/" + nosuch(e) })),
-		unauth("nodeclass.get", "unauthorized", get("/nodeclasses/gatewayNodes"), true),
 
 		health("unfiltered", ""),
 		health("empty", "?filter=state=HEALTHY,entityType=NODE,component=NOSUCHCOMPONENT"),
@@ -167,7 +154,6 @@ func nodeCases() []runner.Case {
 		health("state_healthy_only", "?filter=state=HEALTHY"),
 		health("component_gpfs_only", "?filter=component=GPFS"),
 		simple("node.health_states", "not_found", getf(func(e *runner.Env) string { return "/nodes/" + nosuch(e) + "/health/states" })),
-		unauth("node.health_states", "unauthorized", getf(func(e *runner.Env) string { return "/nodes/x/health/states" }), true),
 	}
 }
 
@@ -187,7 +173,6 @@ func filesystemCases() []runner.Case {
 	}
 	return []runner.Case{
 		simple("filesystem.list", "ok", get("/filesystems")),
-		unauth("filesystem.list", "unauthorized", get("/filesystems"), true),
 
 		capture("filesystem.get", "ok", byName, func(e *runner.Env, b []byte) {
 			if v, ok := val(b, "filesystems[0].uuid"); ok {
@@ -202,13 +187,11 @@ func filesystemCases() []runner.Case {
 			}
 		}),
 		simple("filesystem.get", "not_found", getf(func(e *runner.Env) string { return "/filesystems/" + nosuch(e) })),
-		unauth("filesystem.get", "unauthorized", byName, true),
 
 		simple("filesystem.get_by_uuid", "match", byUUID("")),
 		simple("filesystem.get_by_uuid", "no_match", byUUID("uuid=00000000:00000000")),
 		simple("filesystem.get_by_uuid", "bad_value", byUUID("uuid=")),
 		simple("filesystem.get_by_uuid", "bad_filter", byUUID("nosuchfield=1")),
-		unauth("filesystem.get_by_uuid", "unauthorized", get("/filesystems?filter=uuid=00000000:00000000"), true),
 
 		// Finding F5: the route the driver calls is not served; the GUI serves .../policies/partition/{name}.
 		// This case passes while the GUI keeps answering 404 for it, and fails if that changes.
@@ -218,9 +201,6 @@ func filesystemCases() []runner.Case {
 		simple("filesystem.policy_partition.get", "alt_absent", getf(func(e *runner.Env) string {
 			return fsBase(e) + "/policies/partition/" + nosuch(e)
 		})),
-		unauth("filesystem.policy_partition.get", "alt_unauthorized", getf(func(e *runner.Env) string {
-			return fsBase(e) + "/policies/partition/x"
-		}), true),
 
 		skipCase("filesystem.set_policy.ok", "skipped for now: it installs a placement-policy partition on the filesystem"),
 	}
@@ -235,7 +215,6 @@ func poolCases() []runner.Case {
 			}
 		}),
 		simple("pool.list", "fs_not_found", get("/filesystems/csits-nosuch/pools")),
-		unauth("pool.list", "unauthorized", list, true),
 
 		simple("pool.get", "ok", mk("GET", func(e *runner.Env) (string, any, error) {
 			p, err := need(e, "pool")
@@ -243,7 +222,6 @@ func poolCases() []runner.Case {
 		})),
 		simple("pool.get", "not_found", getf(func(e *runner.Env) string { return fsBase(e) + "/pools/" + nosuch(e) })),
 		simple("pool.get", "fs_not_found", get("/filesystems/csits-nosuch/pools/system")),
-		unauth("pool.get", "unauthorized", getf(func(e *runner.Env) string { return fsBase(e) + "/pools/system" }), true),
 	}
 }
 

@@ -68,8 +68,8 @@ func TestUnauthorizedCasesAreLast(t *testing.T) {
 			t.Errorf("%s comes after a wrong-password case; they must all be last", c.ID)
 		}
 	}
-	if n < 20 {
-		t.Errorf("expected the wrong-password cases to be present, found %d", n)
+	if n < 1 {
+		t.Errorf("expected the wrong-password case to be present, found %d", n)
 	}
 }
 

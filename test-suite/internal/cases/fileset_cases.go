@@ -269,26 +269,6 @@ func filesetCases() []runner.Case {
 		skipCase("clone.split.ok", "needs a clone fileset; not exercised by the suite yet"),
 		skipCase("clone.childs.ok", "needs a clone fileset; not exercised by the suite yet"),
 	}
-
-	// Wrong-password cases for the fileset and quota endpoints (opt-in, see CapAuthNegative).
-	cs = append(cs,
-		unauth("fileset.list", "unauthorized", listPath, true),
-		unauth("fileset.create", "unauthorized", mk("POST", func(e *runner.Env) (string, any, error) {
-			return fsBase(e) + "/filesets", createBody("csits-unauth", "new"), nil
-		}), true),
-		unauth("fileset.get", "unauthorized", getf(func(e *runner.Env) string { return fsetPath(e, "root") }), true),
-		unauth("fileset.update", "unauthorized", mk("PUT", func(e *runner.Env) (string, any, error) {
-			return fsetPath(e, "root"), map[string]any{}, nil
-		}), true),
-		unauth("fileset.list_csi_independent", "unauthorized", csiList, true),
-		unauth("fileset.list_by_inodespace", "unauthorized", inodeFilter("0"), true),
-		unauth("fileset.list_afm", "unauthorized", afmList, true),
-		unauth("fileset.get_by_id", "unauthorized", byID("0"), true),
-		unauth("refresh_task.filesets", "unauthorized", refresh, true),
-		unauth("quota.list", "unauthorized", quotas, true),
-		unauth("quota.get_for_fileset", "unauthorized", quotaFor(func(*runner.Env) string { return "root" }), true),
-		unauth("quota.set", "unauthorized", setQuota(func(*runner.Env) string { return "root" }), true),
-	)
 	return cs
 }
 
