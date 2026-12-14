@@ -2192,7 +2192,7 @@ func (cs *ScaleControllerServer) validateSnapId(ctx context.Context, scaleVol *s
 		return status.Error(codes.Internal, fmt.Sprintf("snapshot [%v] does not exist for fileset [%v]", sourcesnapshot.SnapName, filesetToCheck))
 	}
 
-	if sourcesnapshot.VolType == FILE_VMDISKOPTIMIZED_VOLUME && !scaleVol.VmDiskOptimized {
+	if sourcesnapshot.VolType == FILE_VMDISKOPTIMIZED_VOLUME && (!scaleVol.VmDiskOptimized || newvolume.FilesetType == independentFileset) {
 		return status.Error(codes.Internal, "creating other type volumes from vm-disk-optimized snapshot is not supported")
 	}
 
@@ -2422,7 +2422,7 @@ func (cs *ScaleControllerServer) validateCloneRequest(ctx context.Context, scale
 	}
 
 	if scaleVol.VmDiskOptimized {
-		if (sourcevolume.VolType != FILE_INDEPENDENTFILESET_VOLUME || sourcevolume.VolType != FILE_VMDISKOPTIMIZED_VOLUME) && !newvolume.VmDiskOptimized {
+		if (sourcevolume.VolType != FILE_INDEPENDENTFILESET_VOLUME && sourcevolume.VolType != FILE_VMDISKOPTIMIZED_VOLUME) && !newvolume.VmDiskOptimized {
 			return status.Error(codes.Internal, fmt.Sprintf("validation of volume cloning failed either the source(independent fileset) [%s] and destination volume(vmdisk) [%s] type doesn't match", sourcevolume.VolType, newvolume.VolumeType))
 		}
 	}
