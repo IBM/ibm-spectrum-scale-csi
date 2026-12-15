@@ -1,0 +1,10 @@
+{
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  },
+  "storagePool" : [ {
+    "storagePoolName" : "system",
+    "filesystemName" : "fs1"
+  } ]
+}

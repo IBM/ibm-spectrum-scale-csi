@@ -1,0 +1,79 @@
+{
+  "filesystems" : [ {
+    "oid" : 2,
+    "uuid" : "EB230B0A:6B04B7A4",
+    "name" : "fs1",
+    "version" : "40.00",
+    "type" : "local",
+    "createTime" : "2026-11-23 14:01:08,000",
+    "block" : {
+      "blockSize" : 4194304,
+      "disks" : "nsd1;nsd2",
+      "indirectBlockSize" : 32768,
+      "inodeSize" : 4096,
+      "logfileSize" : 33554432,
+      "minFragmentSize" : 8192,
+      "pools" : "system",
+      "writeCacheThreshold" : 0
+    },
+    "mount" : {
+      "additionalMountOptions" : "none",
+      "automaticMountOption" : "yes",
+      "mountPoint" : "/ibm/fs1",
+      "mountPriority" : 0,
+      "nodesMountedInternally" : [ ],
+      "nodesMountedReadOnly" : [ ],
+      "nodesMountedReadWrite" : [ "scale-cluster-1-scalegui.fyre.ibm.com", "scale-cluster-1-worker-1.fyre.ibm.com", "scale-cluster-1-worker-2.fyre.ibm.com" ],
+      "readOnly" : false,
+      "remoteDeviceName" : "remotespectrumscale.ibm.com:fs1",
+      "remoteNodesMountedReadOnly" : [ ],
+      "remoteNodesMountedReadWrite" : [ {
+        "cluster" : "ibm-spectrum-scale.stg.cnsa-ocp-cluster-1.cp.fyre.ibm.com",
+        "node" : "worker0.daemon.ibm-spectrum-scale.stg.cnsa-ocp-cluster-1.cp.fyre.ibm.com."
+      }, {
+        "cluster" : "ibm-spectrum-scale.stg.cnsa-ocp-cluster-1.cp.fyre.ibm.com",
+        "node" : "worker1.daemon.ibm-spectrum-scale.stg.cnsa-ocp-cluster-1.cp.fyre.ibm.com."
+      }, {
+        "cluster" : "ibm-spectrum-scale.stg.cnsa-ocp-cluster-1.cp.fyre.ibm.com",
+        "node" : "worker2.daemon.ibm-spectrum-scale.stg.cnsa-ocp-cluster-1.cp.fyre.ibm.com."
+      } ],
+      "status" : "mounted"
+    },
+    "replication" : {
+      "defaultDataReplicas" : 1,
+      "defaultMetadataReplicas" : 1,
+      "logReplicas" : 0,
+      "maxDataReplicas" : 2,
+      "maxMetadataReplicas" : 2,
+      "strictReplication" : "whenpossible"
+    },
+    "quota" : {
+      "defaultQuotasEnabled" : "none",
+      "filesetdfEnabled" : true,
+      "perfilesetQuotas" : false,
+      "quotasAccountingEnabled" : "user;group;fileset",
+      "quotasEnforced" : "user;group;fileset"
+    },
+    "settings" : {
+      "aclSemantics" : "nfs4",
+      "blockAllocationType" : "cluster",
+      "dmapiEnabled" : false,
+      "encryption" : false,
+      "exactMTime" : true,
+      "fastEAEnabled" : true,
+      "fileAuditLogEnabled" : false,
+      "fileLockingSemantics" : "nfs4",
+      "is4KAligned" : true,
+      "maxNumberOfInodes" : 1328128,
+      "numNodes" : 32,
+      "rapidRepairEnabled" : true,
+      "stripeMethod" : "roundRobin",
+      "stripedLogs" : true,
+      "suppressATime" : "relatime"
+    }
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

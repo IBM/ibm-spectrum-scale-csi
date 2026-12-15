@@ -1,0 +1,11 @@
+{
+  "filesystems" : [ {
+    "name" : "fs2"
+  }, {
+    "name" : "fs1"
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

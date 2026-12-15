@@ -1,0 +1,25 @@
+{
+  "jobs" : [ {
+    "jobId" : 1000000000055,
+    "status" : "COMPLETED",
+    "submitted" : "2026-12-10 14:58:36,544",
+    "completed" : "2026-12-10 14:58:36,673",
+    "runtime" : 129,
+    "request" : {
+      "type" : "DELETE",
+      "url" : "/scalemgmt/v2/filesystems/fs1/symlink/csits-20261210t225709%2Fcsits-lnk"
+    },
+    "result" : {
+      "progress" : [ ],
+      "commands" : [ "unlink '/ibm/fs1/csits-20261210t225709/csits-lnk' " ],
+      "stdout" : [ ],
+      "stderr" : [ ],
+      "exitCode" : 0
+    },
+    "pids" : [ ]
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

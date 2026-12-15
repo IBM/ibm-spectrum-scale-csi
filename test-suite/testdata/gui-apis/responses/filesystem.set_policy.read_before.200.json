@@ -1,0 +1,10 @@
+{
+  "policies" : [ {
+    "filesystemName" : "fs1",
+    "policy" : ""
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

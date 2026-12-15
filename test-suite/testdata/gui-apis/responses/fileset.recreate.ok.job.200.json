@@ -1,0 +1,32 @@
+{
+  "jobs" : [ {
+    "jobId" : 1000000000037,
+    "status" : "COMPLETED",
+    "submitted" : "2026-12-02 04:43:22,755",
+    "completed" : "2026-12-02 04:43:28,767",
+    "runtime" : 6012,
+    "request" : {
+      "data" : {
+        "allocInodes" : "1024",
+        "comment" : "Fileset created by IBM Container Storage Interface driver.",
+        "filesetName" : "csits-manual-01",
+        "inodeSpace" : "new",
+        "maxNumInodes" : "100000"
+      },
+      "type" : "POST",
+      "url" : "/scalemgmt/v2/filesystems/fs1/filesets"
+    },
+    "result" : {
+      "progress" : [ ],
+      "commands" : [ "mmcrfileset 'fs1' 'csits-manual-01' -t 'Fileset created by IBM Container Storage Interface driver.' --inode-space new --inode-limit '100000:1024' --allow-permission-change 'chmodAndSetAcl' -J '/ibm/fs1/csits-manual-01' " ],
+      "stdout" : [ "info: Fileset csits-manual-01 created with id 9 root inode 4718595.\nFileset csits-manual-01 linked at /ibm/fs1/csits-manual-01\n", "EFSSG0070I Fileset csits-manual-01 created successfully." ],
+      "stderr" : [ ],
+      "exitCode" : 0
+    },
+    "pids" : [ ]
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

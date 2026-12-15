@@ -1,0 +1,25 @@
+{
+  "jobs" : [ {
+    "jobId" : 1000000000057,
+    "status" : "COMPLETED",
+    "submitted" : "2026-12-10 14:58:47,909",
+    "completed" : "2026-12-10 14:58:50,175",
+    "runtime" : 2266,
+    "request" : {
+      "type" : "DELETE",
+      "url" : "/scalemgmt/v2/filesystems/fs1/filesets/csits-20261210t225709/snapshots/csits-snap"
+    },
+    "result" : {
+      "progress" : [ ],
+      "commands" : [ "mmdelsnapshot 'fs1' 'csits-20261210t225709:csits-snap' ", "mv --force '/var/lib/mmfs/gui/snapshots.json.e8b6603d-05d9-4371-bea9-6c9b247f10cf' '/var/lib/mmfs/gui/snapshots.json' " ],
+      "stdout" : [ "EFSSG0021I The snapshot csits-snap has been successfully removed." ],
+      "stderr" : [ ],
+      "exitCode" : 0
+    },
+    "pids" : [ ]
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

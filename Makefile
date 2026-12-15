@@ -51,3 +51,10 @@ build-driver-image:
 
 save-driver-image: build-image
 	docker save $(DRIVER_IMAGE_NAME):$(IMAGE_VERSION) -o _output/$(DRIVER_IMAGE_NAME)_$(IMAGE_VERSION).tar
+
+#
+# CSI REST API compatibility test suite: all logic lives in test-suite/Makefile.
+# Usage: make test-suite-build | test-suite-vet | test-suite-manifest-check | test-suite-test | test-suite-check
+#
+test-suite-%:
+	$(MAKE) -C test-suite $*

@@ -1,0 +1,26 @@
+{
+  "jobs" : [ {
+    "jobId" : 1000000000032,
+    "status" : "RUNNING",
+    "submitted" : "2026-12-02 04:22:43,302",
+    "completed" : "N/A",
+    "runtime" : 20,
+    "request" : {
+      "data" : {
+        "blockHardLimit" : "104857600",
+        "blockSoftLimit" : "104857600",
+        "objectName" : "csits-manual-01",
+        "operationType" : "setQuota",
+        "quotaType" : "fileset"
+      },
+      "type" : "POST",
+      "url" : "/scalemgmt/v2/filesystems/fs1/quotas"
+    },
+    "result" : { },
+    "pids" : [ ]
+  } ],
+  "status" : {
+    "code" : 202,
+    "message" : "The request was accepted for processing."
+  }
+}

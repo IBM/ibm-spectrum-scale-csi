@@ -1,0 +1,32 @@
+{
+  "jobs" : [ {
+    "jobId" : 1000000000033,
+    "status" : "FAILED",
+    "submitted" : "2026-12-02 04:22:50,799",
+    "completed" : "2026-12-02 04:22:50,825",
+    "runtime" : 26,
+    "request" : {
+      "data" : {
+        "blockHardLimit" : "104857600",
+        "blockSoftLimit" : "104857600",
+        "objectName" : "csits-nosuch",
+        "operationType" : "setQuota",
+        "quotaType" : "fileset"
+      },
+      "type" : "POST",
+      "url" : "/scalemgmt/v2/filesystems/fs1/quotas"
+    },
+    "result" : {
+      "progress" : [ ],
+      "commands" : [ ],
+      "stdout" : [ ],
+      "stderr" : [ "EFSSP1101C CLI: The value \"csits-nosuch\" specified for \"j\" is invalid. " ],
+      "exitCode" : 6
+    },
+    "pids" : [ ]
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}
