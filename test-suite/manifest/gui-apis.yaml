@@ -1,23 +1,24 @@
-# CSI -> Storage Scale GUI REST API contract manifest (API version: v2)
+# CSI -> Storage Scale GUI REST API contract manifest (API version: v2). The Scale REST API v3 gets its own
+# file, manifest/scale-apis.yaml, in this same format; the runner picks the file with --api.
 #
 # SOURCE OF TRUTH for the test suite and for the drift check (tools/check-manifest.sh).
 # The endpoint list is the set of REST calls the CSI driver makes (driver/csiplugin/connectors/rest_v2.go,
 # driver/csiplugin/utils/http_utils.go). Request and response contracts are pinned from real GUI
-# responses stored in testdata/gui-samples/. The suite tests the GUI API, not the driver code.
+# responses stored in testdata/gui-apis/responses/. The suite tests the GUI API, not the driver code.
 #
 # Conventions
 #   path        relative to /scalemgmt/v2. {name} is a path placeholder.
 #   async       true  => the call returns 201/202 + jobs[0].jobId; poll GET /jobs/{id}?fields=:all:
 #   scenarios (per entry): the distinct RESPONSES one endpoint can produce. Each scenario is one
-#       test case and one captured sample file testdata/gui-samples/<entry-id>.<scenario>.<http>.json
+#       test case and one recorded GUI response file testdata/gui-apis/responses/<entry-id>.<scenario>.<http>.json
 #         {name: ok,          http: 200, kind: success}   normal, fields asserted
 #         {name: empty,       http: 200, kind: empty,   expect: {"<path>": "empty"}}   valid but no data
 #         {name: <variant>,   http: 200, kind: variant}   e.g. no_gateway / one_gateway
 #         {name: not_found,   http: 400, kind: error,   match: "<text>", where: status.message}
 #         {name: unauthorized,http: 401, kind: auth}
 #       kind: success | empty | variant | error | auth | async_failed (job ends FAILED)
-#       sample: captured|synthetic|pending   captured = from a live GUI,
-#       pending = scenario defined, no live sample yet (case still runs; unit test skipped),
+#       response: captured|synthetic|pending   captured = from a live GUI,
+#       pending = scenario defined, no live response recorded yet (case still runs; unit test skipped),
 #       synthetic = hand-built for unit tests only. Never labelled captured.
 #       trigger: how the live case provokes it (e.g. "csits-nosuch name") or "n/a" if it cannot be
 #       provoked safely (then the case only runs when the condition occurs naturally).
@@ -98,8 +99,8 @@ endpoints:
       - {path: status.message, type: string, required: true}
     error_contracts: []
     scenarios:
-      - {name: ok, http: 200, kind: success, sample: captured}
-      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: ok, http: 200, kind: success, response: captured}
+      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
     requires: []
     mapping: unknown
 
@@ -129,8 +130,8 @@ endpoints:
       - {id: config_cluster_id_matches_cluster, left: "cluster.get:cluster.clusterSummary.clusterId", right: "config.get:config.clusterConfig.clusterId", compare: string_equal}
     error_contracts: []
     scenarios:
-      - {name: ok, http: 200, kind: success, sample: captured}
-      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: ok, http: 200, kind: success, response: captured}
+      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
     requires: []
     mapping: unknown
 
@@ -163,12 +164,12 @@ endpoints:
       - {path: status.message, type: string, required: true}
     error_contracts: []
     scenarios:
-      - {name: ok, http: 200, kind: success, sample: captured}
-      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: ok, http: 200, kind: success, response: captured}
+      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
     requires: []
     mapping: unknown
 
-  # Live GUI verified, two samples: no gateway node (all roles.gatewayNode=false) and one gateway
+  # Live GUI verified, two recorded responses: no gateway node (all roles.gatewayNode=false) and one gateway
   #   node (worker-1 true). Both 200. 3 nodes, no paging object returned.
   # The wire key is "adminNodeName" (capital N); the suite asserts this exact spelling.
   # With fields=roles.gatewayNode the GUI returns ONLY adminNodeName + roles.gatewayNode per node
@@ -186,14 +187,14 @@ endpoints:
     response_fields:
       - {path: "nodes[].adminNodeName", type: string, required: true}
       - {path: "nodes[].roles.gatewayNode", type: boolean, required: true}
-      - {path: paging, type: object, required: false}   # not present in the samples (3 nodes)
+      - {path: paging, type: object, required: false}   # not present in the recorded responses (3 nodes)
       - {path: status.code, type: integer, required: true}
       - {path: status.message, type: string, required: true}
     error_contracts: []
     scenarios:
-      - {name: no_gateway,  http: 200, kind: variant, sample: captured, expect: {"nodes[].roles.gatewayNode": "all false"}}
-      - {name: one_gateway, http: 200, kind: variant, sample: captured, expect: {"nodes[].roles.gatewayNode": "at least one true"}}
-      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: no_gateway,  http: 200, kind: variant, response: captured, expect: {"nodes[].roles.gatewayNode": "all false"}}
+      - {name: one_gateway, http: 200, kind: variant, response: captured, expect: {"nodes[].roles.gatewayNode": "at least one true"}}
+      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
       # untested here: many_nodes (paging present). Not provokable safely; case asserts paging shape if the GUI returns it.
     requires: []
     mapping: unknown
@@ -218,10 +219,10 @@ endpoints:
     error_contracts:
       - {condition: nodeclass_not_found, match: "Invalid value in nodeclassName", where: status.message, http: 400}
     scenarios:
-      - {name: ok_system, http: 200, kind: success, trigger: "--nodeclass <SYSTEM class e.g. gatewayNodes>", sample: captured}
-      - {name: ok_user,   http: 200, kind: variant, trigger: "--nodeclass <USER class e.g. GUI_MGMT_SERVERS>", sample: captured}
-      - {name: not_found, http: 400, kind: error, trigger: "csits-nosuch-<runid>", sample: captured, match: "Invalid value in nodeclassName", where: status.message}
-      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: ok_system, http: 200, kind: success, trigger: "--nodeclass <SYSTEM class e.g. gatewayNodes>", response: captured}
+      - {name: ok_user,   http: 200, kind: variant, trigger: "--nodeclass <USER class e.g. GUI_MGMT_SERVERS>", response: captured}
+      - {name: not_found, http: 400, kind: error, trigger: "csits-nosuch-<runid>", response: captured, match: "Invalid value in nodeclassName", where: status.message}
+      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
     requires: [nodeclass]
     mapping: unknown
 
@@ -264,13 +265,13 @@ endpoints:
     error_contracts:
       - {condition: node_not_found, match: "Invalid node(class)", where: status.message, http: 400}
     scenarios:
-      - {name: empty, http: 200, kind: empty, trigger: "component=NOSUCHCOMPONENT", sample: captured, expect: {"states": "empty array, key present"}}
-      - {name: csi_filter_gpfs, http: 200, kind: variant, trigger: "CSI exact filter, component=GPFS", sample: captured, expect: {"states": "key present"}}
-      - {name: unfiltered, http: 200, kind: success, trigger: "no filter", sample: captured, expect: {"states[].component": "includes GPFS", "states[].state": "HEALTHY|TIPS|..."}}
-      - {name: state_healthy_only, http: 200, kind: variant, trigger: "filter=state=HEALTHY", sample: captured, expect: {"states[].state": "all HEALTHY"}}
-      - {name: component_gpfs_only, http: 200, kind: variant, trigger: "filter=component=GPFS", sample: captured, expect: {"states[].component": "all GPFS", "states[0].state": "TIPS on sample cluster"}}
-      - {name: not_found, http: 400, kind: error, trigger: "node csits-nosuch", sample: captured, match: "Invalid node(class)", where: status.message}
-      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: empty, http: 200, kind: empty, trigger: "component=NOSUCHCOMPONENT", response: captured, expect: {"states": "empty array, key present"}}
+      - {name: csi_filter_gpfs, http: 200, kind: variant, trigger: "CSI exact filter, component=GPFS", response: captured, expect: {"states": "key present"}}
+      - {name: unfiltered, http: 200, kind: success, trigger: "no filter", response: captured, expect: {"states[].component": "includes GPFS", "states[].state": "HEALTHY|TIPS|..."}}
+      - {name: state_healthy_only, http: 200, kind: variant, trigger: "filter=state=HEALTHY", response: captured, expect: {"states[].state": "all HEALTHY"}}
+      - {name: component_gpfs_only, http: 200, kind: variant, trigger: "filter=component=GPFS", response: captured, expect: {"states[].component": "all GPFS", "states[0].state": "TIPS on the recorded cluster"}}
+      - {name: not_found, http: 400, kind: error, trigger: "node csits-nosuch", response: captured, match: "Invalid node(class)", where: status.message}
+      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
     requires: [gpfs_node]
     mapping: unknown
 
@@ -297,7 +298,7 @@ endpoints:
       - {path: "jobs[0].completed", type: string, required: false}
     error_contracts: []
     scenarios:
-      - {name: ok, http: 200, kind: success, trigger: "GET /jobs/{id} for a finished suite job", sample: pending}
+      - {name: ok, http: 200, kind: success, trigger: "GET /jobs/{id} for a finished suite job", response: pending}
     requires: []
     mapping: unknown
 
@@ -323,8 +324,8 @@ endpoints:
       - "the --filesystem value is in the list"
     error_contracts: []
     scenarios:
-      - {name: ok, http: 200, kind: success, trigger: "plain GET", sample: captured, expect: {"filesystems[].name": "non-empty list; entries carry name only"}}
-      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: ok, http: 200, kind: success, trigger: "plain GET", response: captured, expect: {"filesystems[].name": "non-empty list; entries carry name only"}}
+      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
     requires: []
     mapping: unknown
 
@@ -392,11 +393,11 @@ endpoints:
     error_contracts:
       - {condition: filesystem_not_found, match: "Invalid value in filesystemName", where: status.message, http: 400}
     scenarios:
-      - {name: ok, http: 200, kind: success, trigger: "GET /filesystems/<--filesystem>", sample: pending}
-      - {name: ok_fs1, http: 200, kind: success, trigger: "GET /filesystems/fs1", sample: captured, expect: {"filesystems[0].mount.status": "mounted", "filesystems[0].mount.mountPoint": "/ibm/fs1", "filesystems[0].block.blockSize": "4194304", "filesystems[0].quota.quotasEnforced": "user;group;fileset"}}
-      - {name: ok_fs2, http: 200, kind: success, trigger: "GET /filesystems/fs2", sample: captured, expect: {"filesystems[0].uuid": "matches the pattern"}}
-      - {name: not_found, http: 400, kind: error, trigger: "filesystem csits-nosuch", sample: captured, match: "Invalid value in filesystemName", where: status.message, expect: {"status.code": "integer 400", "filesystems": "absent"}}
-      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: ok, http: 200, kind: success, trigger: "GET /filesystems/<--filesystem>", response: pending}
+      - {name: ok_fs1, http: 200, kind: success, trigger: "GET /filesystems/fs1", response: captured, expect: {"filesystems[0].mount.status": "mounted", "filesystems[0].mount.mountPoint": "/ibm/fs1", "filesystems[0].block.blockSize": "4194304", "filesystems[0].quota.quotasEnforced": "user;group;fileset"}}
+      - {name: ok_fs2, http: 200, kind: success, trigger: "GET /filesystems/fs2", response: captured, expect: {"filesystems[0].uuid": "matches the pattern"}}
+      - {name: not_found, http: 400, kind: error, trigger: "filesystem csits-nosuch", response: captured, match: "Invalid value in filesystemName", where: status.message, expect: {"status.code": "integer 400", "filesystems": "absent"}}
+      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
     requires: [filesystem]
     mapping: unknown
 
@@ -422,11 +423,11 @@ endpoints:
       - "match: filesystems[0].name equals the filesystem the uuid was read from"
     error_contracts: []
     scenarios:
-      - {name: match, http: 200, kind: success, trigger: "uuid from filesystem.get", sample: captured, expect: {"filesystems": "exactly 1 item", "filesystems[0].name": "the source filesystem"}}
-      - {name: no_match, http: 200, kind: empty, trigger: "uuid=00000000:00000000", sample: captured, expect: {"filesystems": "empty array, key present"}}
-      - {name: bad_value, http: 400, kind: error, trigger: "filter=uuid= (empty value)", sample: captured, match: "Malformed filter: uuid=", where: status.message, expect: {"status.code": "integer 400"}}
-      - {name: bad_filter, http: 400, kind: error, trigger: "filter=nosuchfield=1", sample: captured, match: "Invalid token(s) 'nosuchfield' in filter parameter", where: status.message, expect: {"status.code": "integer 400"}}
-      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: match, http: 200, kind: success, trigger: "uuid from filesystem.get", response: captured, expect: {"filesystems": "exactly 1 item", "filesystems[0].name": "the source filesystem"}}
+      - {name: no_match, http: 200, kind: empty, trigger: "uuid=00000000:00000000", response: captured, expect: {"filesystems": "empty array, key present"}}
+      - {name: bad_value, http: 400, kind: error, trigger: "filter=uuid= (empty value)", response: captured, match: "Malformed filter: uuid=", where: status.message, expect: {"status.code": "integer 400"}}
+      - {name: bad_filter, http: 400, kind: error, trigger: "filter=nosuchfield=1", response: captured, match: "Invalid token(s) 'nosuchfield' in filter parameter", where: status.message, expect: {"status.code": "integer 400"}}
+      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
     requires: [filesystem]
     mapping: unknown
 
@@ -444,8 +445,8 @@ endpoints:
     error_contracts: []
     job_response_fields: *job_fields
     scenarios:
-      - {name: ok, http: 202, kind: success, trigger: "PUT mount for the node given by the user (opt-in)", sample: pending, expect: {"jobs[0].jobId": "integer"}}
-      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", sample: pending, expect: {"jobs[0].status": "COMPLETED"}}
+      - {name: ok, http: 202, kind: success, trigger: "PUT mount for the node given by the user (opt-in)", response: pending, expect: {"jobs[0].jobId": "integer"}}
+      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", response: pending, expect: {"jobs[0].status": "COMPLETED"}}
     requires: [filesystem, mount_test_fs]
     mapping: unknown
 
@@ -463,8 +464,8 @@ endpoints:
     error_contracts: []
     job_response_fields: *job_fields
     scenarios:
-      - {name: ok, http: 202, kind: success, trigger: "PUT unmount for the node given by the user (opt-in)", sample: pending, expect: {"jobs[0].jobId": "integer"}}
-      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", sample: pending, expect: {"jobs[0].status": "COMPLETED"}}
+      - {name: ok, http: 202, kind: success, trigger: "PUT unmount for the node given by the user (opt-in)", response: pending, expect: {"jobs[0].jobId": "integer"}}
+      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", response: pending, expect: {"jobs[0].status": "COMPLETED"}}
     requires: [filesystem, mount_test_fs]
     mapping: unknown
 
@@ -481,7 +482,17 @@ endpoints:
     response_fields:
       - {path: "jobs[0].jobId", type: integer, required: true}
     error_contracts: []
-    requires: [filesystem, policy_tests]
+    job_response_fields: *job_fields
+    # Runs on every run. The suite sends what checkVolTierAndSetFilesystemPolicy sends: a tier rule
+    #   (priority -5) and the catch-all default rule (priority 5, SET POOL <first data tier>), reads both
+    #   back with GET alt_path, then removes them with DELETE /filesystems/{fs}/policies/partition/{name}.
+    #   Both partitions are named csits-<runid>-tier and csits-<runid>-default, never csi-T<tier> or
+    #   csi-defaultRule, so a partition the real driver installed is never overwritten or removed.
+    #   The tier partition is named csits-<runid>-tier so it never collides with a real driver partition.
+    scenarios:
+      - {name: ok, http: 202, kind: success, trigger: "PUT /policies with partition csits-<runid>-tier, then csits-<runid>-default", response: pending, expect: {"jobs[0].jobId": "integer"}}
+      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", response: pending, expect: {"jobs[0].status": "COMPLETED"}}
+    requires: [filesystem]
     mapping: unknown
 
   # CONFIRMED live (fs1 and fs2): GET /filesystems/{fs}/partition/{name} is NOT served. HTTP 404,
@@ -494,6 +505,12 @@ endpoints:
   #   {"policies":[{"filesystemName":"fs1","partitionName":"csits-nosuch","policy":""}]}
   #   so "exists" on that route means policies[0].policy is a non-empty string; an absent partition
   #   is a 200 with policy "". alt_response_fields describes that response.
+  # That holds only while the filesystem has NO policy installed (fs1 until 2026-12-14 08:24 UTC, fs2 always).
+  #   Once a policy is installed (GET /filesystems/{fs}/policies -> non-empty policy), the same request for an
+  #   unknown partition answers HTTP 400 "Failed to read policy partition '<name>' for file system '<fs>'. ...
+  #   mmlspolicy: Command failed." with no policies key (scenario alt_absent_policy_installed). Both mean
+  #   "partition does not exist", and the driver treats any error as absent, so either is fine for CSI.
+  #   The case picks the scenario from the response: 200 -> alt_absent, 400 -> alt_absent_policy_installed.
   # GET /filesystems/{fs}/policies (not a CSI call; used by the suite to read back after a PUT) returns
   #   {"policies":[{"filesystemName":"fs1","policy":""}]} when no policy is installed.
   - id: filesystem.policy_partition.get
@@ -516,10 +533,11 @@ endpoints:
     error_contracts:
       - {condition: route_not_served, match: "The requested URL was not found.", where: status.message, http: 404}
     scenarios:
-      - {name: route_not_served, http: 404, kind: error, trigger: "GET /filesystems/{fs}/partition/csi-defaultRule", sample: captured, match: "The requested URL was not found.", where: status.message, expect: {"status.code": "integer 404"}}
-      - {name: alt_absent, http: 200, kind: empty, trigger: "GET alt_path with csits-nosuch partition", sample: captured, expect: {"policies[0].policy": "empty string", "policies[0].partitionName": "the requested name"}}
-      - {name: alt_ok, http: 200, kind: success, trigger: "GET alt_path after the suite created csits-<runid>-part (policy tests only)", sample: pending, expect: {"policies[0].policy": "non-empty string containing the rule"}}
-      - {name: alt_unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: route_not_served, http: 404, kind: error, trigger: "GET /filesystems/{fs}/partition/csi-defaultRule", response: captured, match: "The requested URL was not found.", where: status.message, expect: {"status.code": "integer 404"}}
+      - {name: alt_absent, http: 200, kind: empty, trigger: "GET alt_path with csits-nosuch partition", response: captured, expect: {"policies[0].policy": "empty string", "policies[0].partitionName": "the requested name"}}
+      - {name: alt_absent_policy_installed, http: 400, kind: error, trigger: "GET alt_path with csits-nosuch partition on a filesystem that has a policy installed", response: captured, match: "Failed to read policy partition", where: status.message, expect: {"status.code": "integer 400", "policies": "absent"}}
+      - {name: alt_ok, http: 200, kind: success, trigger: "GET alt_path after filesystem.set_policy.ok installed the partition", response: pending, expect: {"policies[0].policy": "non-empty string containing the rule"}}
+      - {name: alt_unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
     requires: [filesystem]
     known_issues: [F5]
     mapping: unknown
@@ -547,9 +565,9 @@ endpoints:
     error_contracts:
       - {condition: filesystem_not_found, match: "Invalid value in 'filesystem'", where: status.message, http: 400}
     scenarios:
-      - {name: ok, http: 200, kind: success, trigger: "GET /filesystems/{fs}/pools", sample: captured, expect: {"storagePool[].storagePoolName": "includes system"}}
-      - {name: fs_not_found, http: 400, kind: error, trigger: "filesystem csits-nosuch", sample: captured, match: "Invalid value in 'filesystem'", where: status.message, expect: {"status.code": "integer 400", "storagePool": "absent"}}
-      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: ok, http: 200, kind: success, trigger: "GET /filesystems/{fs}/pools", response: captured, expect: {"storagePool[].storagePoolName": "includes system"}}
+      - {name: fs_not_found, http: 400, kind: error, trigger: "filesystem csits-nosuch", response: captured, match: "Invalid value in 'filesystem'", where: status.message, expect: {"status.code": "integer 400", "storagePool": "absent"}}
+      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
     requires: [filesystem]
     mapping: unknown
 
@@ -576,10 +594,10 @@ endpoints:
     error_contracts:
       - {condition: pool_not_found, match: "Invalid value in 'storagePool'", where: status.message, http: 400}
     scenarios:
-      - {name: ok, http: 200, kind: success, trigger: "pool system", sample: captured, expect: {"storagePool": "exactly 1 item", "storagePool[0].totalDataInKB": "> 0"}}
-      - {name: not_found, http: 400, kind: error, trigger: "pool csits-nosuch", sample: captured, match: "Invalid value in 'storagePool'", where: status.message, expect: {"status.code": "integer 400", "storagePool": "absent"}}
-      - {name: fs_not_found, http: 400, kind: error, trigger: "filesystem csits-nosuch, pool system", sample: pending, expect: {"status.code": "integer 400"}}
-      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: ok, http: 200, kind: success, trigger: "pool system", response: captured, expect: {"storagePool": "exactly 1 item", "storagePool[0].totalDataInKB": "> 0"}}
+      - {name: not_found, http: 400, kind: error, trigger: "pool csits-nosuch", response: captured, match: "Invalid value in 'storagePool'", where: status.message, expect: {"status.code": "integer 400", "storagePool": "absent"}}
+      - {name: fs_not_found, http: 400, kind: error, trigger: "filesystem csits-nosuch, pool system", response: pending, expect: {"status.code": "integer 400"}}
+      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
     requires: [filesystem]
     mapping: unknown
 
@@ -659,13 +677,13 @@ endpoints:
       - {condition: parent_not_found, match: "EFSSG0072C", where: status.message, http: 400}
       - {condition: fs_not_found, match: "Invalid value in 'filesystemName'", where: status.message, http: 400}
     scenarios:
-      - {name: ok, http: 202, kind: success, trigger: "new inode space, maxNumInodes+allocInodes", sample: captured, expect: {"jobs[0].status": "RUNNING at accept time"}}
-      - {name: job_running, http: 200, file: "fileset.create.ok.job_running.200.json", kind: variant, trigger: "GET /jobs/{id} right after accept", sample: captured, expect: {"jobs[0].completed": "N/A", "jobs[0].result.progress": "may be non-empty"}}
-      - {name: job_completed, http: 200, file: "fileset.create.ok.job_completed.200.json", kind: success, trigger: "GET /jobs/{id} after the job ends", sample: captured, expect: {"jobs[0].status": "COMPLETED", "jobs[0].result.stderr": "empty array"}}
-      - {name: duplicate, http: 409, kind: error, trigger: "create the same filesetName twice", sample: captured, match: "EFSSP1102C", where: status.message, expect: {"status.code": "integer 409", "jobs": "absent"}}
-      - {name: bad_inodespace, http: 400, kind: error, trigger: "inodeSpace=csits-nosuch-parent", sample: captured, match: "EFSSG0072C", where: status.message, expect: {"status.code": "integer 400", "jobs": "absent"}}
-      - {name: fs_not_found, http: 400, kind: error, trigger: "filesystem csits-nosuch", sample: captured, match: "Invalid value in 'filesystemName'", where: status.message, expect: {"status.code": "integer 400"}}
-      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: ok, http: 202, kind: success, trigger: "new inode space, maxNumInodes+allocInodes", response: captured, expect: {"jobs[0].status": "RUNNING at accept time"}}
+      - {name: job_running, http: 200, file: "fileset.create.ok.job_running.200.json", kind: variant, trigger: "GET /jobs/{id} right after accept", response: captured, expect: {"jobs[0].completed": "N/A", "jobs[0].result.progress": "may be non-empty"}}
+      - {name: job_completed, http: 200, file: "fileset.create.ok.job_completed.200.json", kind: success, trigger: "GET /jobs/{id} after the job ends", response: captured, expect: {"jobs[0].status": "COMPLETED", "jobs[0].result.stderr": "empty array"}}
+      - {name: duplicate, http: 409, kind: error, trigger: "create the same filesetName twice", response: captured, match: "EFSSP1102C", where: status.message, expect: {"status.code": "integer 409", "jobs": "absent"}}
+      - {name: bad_inodespace, http: 400, kind: error, trigger: "inodeSpace=csits-nosuch-parent", response: captured, match: "EFSSG0072C", where: status.message, expect: {"status.code": "integer 400", "jobs": "absent"}}
+      - {name: fs_not_found, http: 400, kind: error, trigger: "filesystem csits-nosuch", response: captured, match: "Invalid value in 'filesystemName'", where: status.message, expect: {"status.code": "integer 400"}}
+      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
     requires: [filesystem]
     mapping: unknown
 
@@ -715,13 +733,13 @@ endpoints:
     error_contracts:
       - {condition: fileset_not_found, match: "Invalid value in 'filesetName'", where: status.message, http: 400}
     scenarios:
-      - {name: ok, http: 200, kind: success, trigger: "fileset created by the suite", sample: captured, expect: {"filesets[0].config.status": "Linked", "filesets[0].config.isInodeSpaceOwner": "true for inodeSpace=new"}}
-      - {name: not_found, http: 400, kind: error, trigger: "fileset csits-nosuch", sample: captured, match: "Invalid value in 'filesetName'", where: status.message, expect: {"status.code": "integer 400", "filesets": "absent"}}
-      - {name: fs_not_found, http: 400, kind: error, trigger: "filesystem csits-nosuch", sample: pending, expect: {"status.code": "integer 400"}}
-      - {name: after_update, http: 200, kind: variant, trigger: "after fileset.update", sample: pending}
-      - {name: unlinked, http: 200, kind: variant, trigger: "after fileset.unlink", sample: captured, expect: {"filesets[0].config.status": "Unlinked", "filesets[0].config.path": "--"}}
-      - {name: after_delete, http: 400, kind: error, trigger: "after fileset.delete", sample: captured, match: "Invalid value in 'filesetName'", where: status.message}
-      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: ok, http: 200, kind: success, trigger: "fileset created by the suite", response: captured, expect: {"filesets[0].config.status": "Linked", "filesets[0].config.isInodeSpaceOwner": "true for inodeSpace=new"}}
+      - {name: not_found, http: 400, kind: error, trigger: "fileset csits-nosuch", response: captured, match: "Invalid value in 'filesetName'", where: status.message, expect: {"status.code": "integer 400", "filesets": "absent"}}
+      - {name: fs_not_found, http: 400, kind: error, trigger: "filesystem csits-nosuch", response: pending, expect: {"status.code": "integer 400"}}
+      - {name: after_update, http: 200, kind: variant, trigger: "after fileset.update", response: pending}
+      - {name: unlinked, http: 200, kind: variant, trigger: "after fileset.unlink", response: captured, expect: {"filesets[0].config.status": "Unlinked", "filesets[0].config.path": "--"}}
+      - {name: after_delete, http: 400, kind: error, trigger: "after fileset.delete", response: captured, match: "Invalid value in 'filesetName'", where: status.message}
+      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
     requires: [filesystem]
     mapping: unknown
 
@@ -771,12 +789,12 @@ endpoints:
     error_contracts:
       - {condition: fileset_not_found_update, match: "Invalid value in 'filesetName'", where: status.message, http: 400}
     scenarios:
-      - {name: ok, http: 202, kind: success, trigger: "PUT maxNumInodes+comment on the suite fileset", sample: captured, expect: {"jobs[0].status": "RUNNING at accept time"}}
-      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", sample: captured, expect: {"jobs[0].status": "COMPLETED", "jobs[0].result.stderr": "empty array"}}
-      - {name: empty_body, http: 202, kind: variant, trigger: "PUT {} on the suite fileset", sample: captured, expect: {"jobs[0].request.data": "empty object"}}
-      - {name: empty_body_job_completed, http: 200, file: "fileset.update.empty_body.job_completed.200.json", kind: variant, trigger: "GET /jobs/{id} after empty_body", sample: captured, expect: {"jobs[0].status": "COMPLETED", "jobs[0].result.commands": "empty array"}}
-      - {name: not_found, http: 400, kind: error, trigger: "fileset csits-nosuch", sample: captured, match: "Invalid value in 'filesetName'", where: status.message, expect: {"status.code": "integer 400", "jobs": "absent"}}
-      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: ok, http: 202, kind: success, trigger: "PUT maxNumInodes+comment on the suite fileset", response: captured, expect: {"jobs[0].status": "RUNNING at accept time"}}
+      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", response: captured, expect: {"jobs[0].status": "COMPLETED", "jobs[0].result.stderr": "empty array"}}
+      - {name: empty_body, http: 202, kind: variant, trigger: "PUT {} on the suite fileset", response: captured, expect: {"jobs[0].request.data": "empty object"}}
+      - {name: empty_body_job_completed, http: 200, file: "fileset.update.empty_body.job_completed.200.json", kind: variant, trigger: "GET /jobs/{id} after empty_body", response: captured, expect: {"jobs[0].status": "COMPLETED", "jobs[0].result.commands": "empty array"}}
+      - {name: not_found, http: 400, kind: error, trigger: "fileset csits-nosuch", response: captured, match: "Invalid value in 'filesetName'", where: status.message, expect: {"status.code": "integer 400", "jobs": "absent"}}
+      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
     requires: [filesystem]
     mapping: unknown
 
@@ -793,10 +811,10 @@ endpoints:
     error_contracts:
       - {condition: fileset_not_found_delete, match: "Invalid value in 'fsetName'", where: status.message, http: 400}
     scenarios:
-      - {name: ok, http: 202, kind: success, trigger: "unlinked fileset, force_unlink=false", sample: captured, expect: {"jobs[0].jobId": "integer"}}
-      - {name: job_completed, http: 200, file: "fileset.delete.ok.job.200.json", kind: async_ok, trigger: "GET /jobs/{id} after ok", sample: captured, expect: {"jobs[0].status": "COMPLETED"}}
-      - {name: linked, http: 202, kind: variant, trigger: "fileset still linked, force_unlink=false", sample: captured, expect: {"jobs[0].status": "COMPLETED after polling", "jobs[0].result.commands": "mmunlinkfileset then mmdelfileset -f", "note": "the GUI unlinks by itself; a linked fileset is NOT rejected"}}
-      - {name: not_found, http: 400, kind: error, trigger: "fileset csits-nosuch", sample: captured, match: "Invalid value in 'fsetName'", where: status.message}
+      - {name: ok, http: 202, kind: success, trigger: "unlinked fileset, force_unlink=false", response: captured, expect: {"jobs[0].jobId": "integer"}}
+      - {name: job_completed, http: 200, file: "fileset.delete.ok.job.200.json", kind: async_ok, trigger: "GET /jobs/{id} after ok", response: captured, expect: {"jobs[0].status": "COMPLETED"}}
+      - {name: linked, http: 202, kind: variant, trigger: "fileset still linked, force_unlink=false", response: captured, expect: {"jobs[0].status": "COMPLETED after polling", "jobs[0].result.commands": "mmunlinkfileset then mmdelfileset -f", "note": "the GUI unlinks by itself; a linked fileset is NOT rejected"}}
+      - {name: not_found, http: 400, kind: error, trigger: "fileset csits-nosuch", response: captured, match: "Invalid value in 'fsetName'", where: status.message}
     requires: [filesystem]
     mapping: unknown
 
@@ -834,9 +852,9 @@ endpoints:
       - "each name resolves via fileset.get"
     error_contracts: []
     scenarios:
-      - {name: before_create, http: 200, kind: success, trigger: "plain GET before the suite fileset exists", sample: captured, expect: {"filesets[].filesetName": "includes root", "filesets[].config": "absent"}}
-      - {name: fs_not_found, http: 400, kind: error, trigger: "filesystem csits-nosuch", sample: pending, expect: {"status.code": "integer 400"}}
-      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: before_create, http: 200, kind: success, trigger: "plain GET before the suite fileset exists", response: captured, expect: {"filesets[].filesetName": "includes root", "filesets[].config": "absent"}}
+      - {name: fs_not_found, http: 400, kind: error, trigger: "filesystem csits-nosuch", response: pending, expect: {"status.code": "integer 400"}}
+      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
     requires: [filesystem]
     mapping: unknown
 
@@ -866,9 +884,9 @@ endpoints:
       - "the suite fileset (created with the CSI comment) is in the result"
     error_contracts: []
     scenarios:
-      - {name: ok, http: 200, kind: success, trigger: "CSI filter on a filesystem with CSI filesets", sample: captured, expect: {"filesets[].config.isInodeSpaceOwner": "all true", "filesets[].config.comment": "all start with the CSI prefix"}}
-      - {name: bad_filter, http: 200, kind: empty, trigger: "filter=nosuchfield=1 (unlike /filesystems and /quotas, the GUI does not reject it)", sample: captured, expect: {"filesets": "empty array, key present"}}
-      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: ok, http: 200, kind: success, trigger: "CSI filter on a filesystem with CSI filesets", response: captured, expect: {"filesets[].config.isInodeSpaceOwner": "all true", "filesets[].config.comment": "all start with the CSI prefix"}}
+      - {name: bad_filter, http: 200, kind: empty, trigger: "filter=nosuchfield=1 (unlike /filesystems and /quotas, the GUI does not reject it)", response: captured, expect: {"filesets": "empty array, key present"}}
+      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
     requires: [filesystem]
     mapping: unknown
 
@@ -891,9 +909,9 @@ endpoints:
       - "the suite fileset is in the result when n is its inodeSpace"
     error_contracts: []
     scenarios:
-      - {name: ok, http: 200, kind: success, trigger: "inodeSpace of the suite fileset", sample: captured, expect: {"filesets[].config": "only inodeSpace is returned"}}
-      - {name: empty, http: 200, kind: empty, trigger: "inodeSpace=999999", sample: pending, expect: {"filesets": "empty array, key present"}}
-      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: ok, http: 200, kind: success, trigger: "inodeSpace of the suite fileset", response: captured, expect: {"filesets[].config": "only inodeSpace is returned"}}
+      - {name: empty, http: 200, kind: empty, trigger: "inodeSpace=999999", response: pending, expect: {"filesets": "empty array, key present"}}
+      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
     requires: [filesystem]
     mapping: unknown
 
@@ -936,9 +954,9 @@ endpoints:
       - "afm.* types are only checked when an afm object is present (AFM filesets)"
     error_contracts: []
     scenarios:
-      - {name: ok_no_afm, http: 200, kind: success, trigger: "cluster without AFM filesets", sample: captured, expect: {"filesets[].afm": "absent on non-AFM filesets"}}
-      - {name: ok_with_afm, http: 200, kind: variant, trigger: "an AFM cache fileset exists (--enable-afm-cos)", sample: pending, expect: {"filesets[].afm.afmTarget": "string"}}
-      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: ok_no_afm, http: 200, kind: success, trigger: "cluster without AFM filesets", response: captured, expect: {"filesets[].afm": "absent on non-AFM filesets"}}
+      - {name: ok_with_afm, http: 200, kind: variant, trigger: "an AFM cache fileset exists (--enable-afm-cos)", response: pending, expect: {"filesets[].afm.afmTarget": "string"}}
+      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
     requires: [filesystem]
     mapping: unknown
 
@@ -961,9 +979,9 @@ endpoints:
       - "filesets[0].filesetName equals the fileset the id was read from"
     error_contracts: []
     scenarios:
-      - {name: match, http: 200, kind: success, trigger: "id of the suite fileset (from fileset.get)", sample: captured, expect: {"filesets": "exactly 1 item", "filesets[0].config": "only id is returned"}}
-      - {name: no_match, http: 200, kind: empty, trigger: "id=999999", sample: captured, expect: {"filesets": "empty array, key present"}}
-      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: match, http: 200, kind: success, trigger: "id of the suite fileset (from fileset.get)", response: captured, expect: {"filesets": "exactly 1 item", "filesets[0].config": "only id is returned"}}
+      - {name: no_match, http: 200, kind: empty, trigger: "id=999999", response: captured, expect: {"filesets": "empty array, key present"}}
+      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
     requires: [filesystem]
     mapping: unknown
 
@@ -981,11 +999,11 @@ endpoints:
       - {condition: already_linked, match: "EFSSG0076C", where: job.result.stderr, http: 202, job_status: FAILED}
       - {condition: fileset_not_found, match: "Invalid value in 'filesetName'", where: status.message, http: 400}
     scenarios:
-      - {name: ok, http: 202, kind: success, trigger: "unlinked fileset, path /ibm/fs1/<fset>", sample: captured, expect: {"jobs[0].jobId": "integer"}}
-      - {name: job_completed, http: 200, file: "fileset.link.ok.job.200.json", kind: async_ok, trigger: "GET /jobs/{id} after ok", sample: captured, expect: {"jobs[0].status": "COMPLETED", "jobs[0].result.commands": "mmlinkfileset ... -J <path>"}}
-      - {name: already_linked, http: 202, kind: variant, trigger: "fileset already linked", sample: captured, expect: {"jobs[0].jobId": "integer"}}
-      - {name: already_linked_job, http: 200, file: "fileset.link.already_linked.job.200.json", kind: async_failed, trigger: "GET /jobs/{id} after already_linked", sample: captured, match: "EFSSG0076C", where: job.result.stderr, expect: {"jobs[0].status": "FAILED"}}
-      - {name: not_found, http: 400, kind: error, trigger: "fileset csits-nosuch", sample: captured, match: "Invalid value in 'filesetName'", where: status.message}
+      - {name: ok, http: 202, kind: success, trigger: "unlinked fileset, path /ibm/fs1/<fset>", response: captured, expect: {"jobs[0].jobId": "integer"}}
+      - {name: job_completed, http: 200, file: "fileset.link.ok.job.200.json", kind: async_ok, trigger: "GET /jobs/{id} after ok", response: captured, expect: {"jobs[0].status": "COMPLETED", "jobs[0].result.commands": "mmlinkfileset ... -J <path>"}}
+      - {name: already_linked, http: 202, kind: variant, trigger: "fileset already linked", response: captured, expect: {"jobs[0].jobId": "integer"}}
+      - {name: already_linked_job, http: 200, file: "fileset.link.already_linked.job.200.json", kind: async_failed, trigger: "GET /jobs/{id} after already_linked", response: captured, match: "EFSSG0076C", where: job.result.stderr, expect: {"jobs[0].status": "FAILED"}}
+      - {name: not_found, http: 400, kind: error, trigger: "fileset csits-nosuch", response: captured, match: "Invalid value in 'filesetName'", where: status.message}
     requires: [filesystem]
     mapping: unknown
 
@@ -1003,12 +1021,12 @@ endpoints:
       - {condition: not_linked, match: "EFSSG0449C", where: job.result.stderr, http: 202, job_status: FAILED}
       - {condition: fileset_not_found, match: "Invalid value in 'filesetName'", where: status.message, http: 400}
     scenarios:
-      - {name: ok, http: 202, kind: success, trigger: "linked fileset, no query", sample: captured, expect: {"jobs[0].jobId": "integer", "jobs[0].request.data.force": "false"}}
-      - {name: job_completed, http: 200, file: "fileset.unlink.ok.job.200.json", kind: async_ok, trigger: "GET /jobs/{id} after ok", sample: captured, expect: {"jobs[0].status": "COMPLETED", "jobs[0].result.commands": "mmunlinkfileset"}}
-      - {name: force, http: 202, kind: variant, trigger: "?force=True", sample: captured, expect: {"jobs[0].request.data.force": "true", "jobs[0].result.commands": "mmunlinkfileset ... -f"}}
-      - {name: already_unlinked, http: 202, kind: variant, trigger: "fileset already unlinked", sample: captured, expect: {"jobs[0].jobId": "integer"}}
-      - {name: already_unlinked_job, http: 200, file: "fileset.unlink.already_unlinked.job.200.json", kind: async_failed, trigger: "GET /jobs/{id} after already_unlinked", sample: captured, match: "EFSSG0449C", where: job.result.stderr, expect: {"jobs[0].status": "FAILED"}}
-      - {name: not_found, http: 400, kind: error, trigger: "fileset csits-nosuch", sample: captured, match: "Invalid value in 'filesetName'", where: status.message}
+      - {name: ok, http: 202, kind: success, trigger: "linked fileset, no query", response: captured, expect: {"jobs[0].jobId": "integer", "jobs[0].request.data.force": "false"}}
+      - {name: job_completed, http: 200, file: "fileset.unlink.ok.job.200.json", kind: async_ok, trigger: "GET /jobs/{id} after ok", response: captured, expect: {"jobs[0].status": "COMPLETED", "jobs[0].result.commands": "mmunlinkfileset"}}
+      - {name: force, http: 202, kind: variant, trigger: "?force=True", response: captured, expect: {"jobs[0].request.data.force": "true", "jobs[0].result.commands": "mmunlinkfileset ... -f"}}
+      - {name: already_unlinked, http: 202, kind: variant, trigger: "fileset already unlinked", response: captured, expect: {"jobs[0].jobId": "integer"}}
+      - {name: already_unlinked_job, http: 200, file: "fileset.unlink.already_unlinked.job.200.json", kind: async_failed, trigger: "GET /jobs/{id} after already_unlinked", response: captured, match: "EFSSG0449C", where: job.result.stderr, expect: {"jobs[0].status": "FAILED"}}
+      - {name: not_found, http: 400, kind: error, trigger: "fileset csits-nosuch", response: captured, match: "Invalid value in 'filesetName'", where: status.message}
     requires: [filesystem]
     mapping: unknown
 
@@ -1038,8 +1056,8 @@ endpoints:
       - {condition: already_exists, match: "EFSSP1102C", where: job.result.stderr}
     job_response_fields: *job_fields
     scenarios:
-      - {name: ok, http: 202, kind: success, trigger: "POST a cache fileset against the user's COS endpoint (opt-in)", sample: pending, expect: {"jobs[0].jobId": "integer"}}
-      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", sample: pending, expect: {"jobs[0].status": "COMPLETED"}}
+      - {name: ok, http: 202, kind: success, trigger: "POST a cache fileset against the user's COS endpoint (opt-in)", response: pending, expect: {"jobs[0].jobId": "integer"}}
+      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", response: pending, expect: {"jobs[0].status": "COMPLETED"}}
     requires: [filesystem, afm_cos]
     mapping: unknown
 
@@ -1057,9 +1075,9 @@ endpoints:
       - {path: status.message, type: string, required: true}
     error_contracts: []
     scenarios:
-      - {name: ok, http: 200, kind: success, trigger: "POST taskId=FILESETS&maxDelay=0", sample: captured, expect: {"jobs": "absent"}}
-      - {name: bad_task, http: 400, kind: error, trigger: "taskId=NOSUCHTASK", sample: pending, expect: {"status.code": "integer 400"}}
-      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: ok, http: 200, kind: success, trigger: "POST taskId=FILESETS&maxDelay=0", response: captured, expect: {"jobs": "absent"}}
+      - {name: bad_task, http: 400, kind: error, trigger: "taskId=NOSUCHTASK", response: pending, expect: {"status.code": "integer 400"}}
+      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
     requires: []
     mapping: unknown
 
@@ -1113,12 +1131,12 @@ endpoints:
     error_contracts:
       - {condition: unknown_object, match: "EFSSP1101C", where: job.result.stderr, http: 202, job_status: FAILED}
     scenarios:
-      - {name: ok, http: 202, kind: success, trigger: "setQuota on the suite fileset, 100 MiB hard=soft", sample: captured, expect: {"jobs[0].status": "RUNNING at accept time"}}
-      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", sample: captured, expect: {"jobs[0].status": "COMPLETED", "jobs[0].result.stderr": "empty array"}}
-      - {name: bad_object, http: 202, kind: async_failed, trigger: "objectName=csits-nosuch", sample: captured, expect: {"jobs[0].status": "RUNNING at accept time"}}
-      - {name: job_failed, http: 200, kind: async_failed, trigger: "GET /jobs/{id} after bad_object", sample: captured, match: "EFSSP1101C", where: job.result.stderr, expect: {"jobs[0].status": "FAILED", "status.code": "integer 200"}}
-      - {name: fs_not_found, http: 400, kind: error, trigger: "filesystem csits-nosuch", sample: pending, expect: {"status.code": "integer 400"}}
-      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: ok, http: 202, kind: success, trigger: "setQuota on the suite fileset, 100 MiB hard=soft", response: captured, expect: {"jobs[0].status": "RUNNING at accept time"}}
+      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", response: captured, expect: {"jobs[0].status": "COMPLETED", "jobs[0].result.stderr": "empty array"}}
+      - {name: bad_object, http: 202, kind: async_failed, trigger: "objectName=csits-nosuch", response: captured, expect: {"jobs[0].status": "RUNNING at accept time"}}
+      - {name: job_failed, http: 200, kind: async_failed, trigger: "GET /jobs/{id} after bad_object", response: captured, match: "EFSSP1101C", where: job.result.stderr, expect: {"jobs[0].status": "FAILED", "status.code": "integer 200"}}
+      - {name: fs_not_found, http: 400, kind: error, trigger: "filesystem csits-nosuch", response: pending, expect: {"status.code": "integer 400"}}
+      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
     requires: [filesystem, quota_enabled]
     mapping: unknown
 
@@ -1155,9 +1173,9 @@ endpoints:
     error_contracts:
       - {condition: filesystem_not_found, match: "Invalid value in 'filesystem'", where: status.message, http: 400}
     scenarios:
-      - {name: ok, http: 200, kind: success, trigger: "GET /filesystems/{fs}/quotas with quotas enabled", sample: captured, expect: {"quotas[].quotaType": "USR|GRP|FILESET"}}
-      - {name: fs_not_found, http: 400, kind: error, trigger: "filesystem csits-nosuch", sample: captured, match: "Invalid value in 'filesystem'", where: status.message, expect: {"status.code": "integer 400", "quotas": "absent"}}
-      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: ok, http: 200, kind: success, trigger: "GET /filesystems/{fs}/quotas with quotas enabled", response: captured, expect: {"quotas[].quotaType": "USR|GRP|FILESET"}}
+      - {name: fs_not_found, http: 400, kind: error, trigger: "filesystem csits-nosuch", response: captured, match: "Invalid value in 'filesystem'", where: status.message, expect: {"status.code": "integer 400", "quotas": "absent"}}
+      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
     requires: [filesystem, quota_enabled]
     mapping: unknown
 
@@ -1194,11 +1212,11 @@ endpoints:
     error_contracts:
       - {condition: bad_filter, match: "Invalid token(s)", where: status.message, http: 400}
     scenarios:
-      - {name: ok, http: 200, kind: success, trigger: "filter objectName=<suite fileset> after quota.set", sample: captured, expect: {"quotas": "exactly 1 item", "quotas[0].quotaType": "FILESET", "quotas[0].blockLimit": "102400 for a 104857600 byte quota"}}
-      - {name: no_quota, http: 200, kind: empty, trigger: "filter objectName=<suite fileset> BEFORE any quota is set", sample: captured, expect: {"quotas": "empty array, key present"}}
-      - {name: bad_filter, http: 400, kind: error, trigger: "filter=nosuchfield=1", sample: captured, match: "Invalid token(s) 'nosuchfield' in filter parameter", where: status.message, expect: {"status.code": "integer 400"}}
-      - {name: unknown_object, http: 200, kind: empty, trigger: "filter objectName=csits-nosuch", sample: pending, expect: {"quotas": "empty array, key present"}}
-      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", sample: captured, match: "Invalid credentials", where: status.message}
+      - {name: ok, http: 200, kind: success, trigger: "filter objectName=<suite fileset> after quota.set", response: captured, expect: {"quotas": "exactly 1 item", "quotas[0].quotaType": "FILESET", "quotas[0].blockLimit": "102400 for a 104857600 byte quota"}}
+      - {name: no_quota, http: 200, kind: empty, trigger: "filter objectName=<suite fileset> BEFORE any quota is set", response: captured, expect: {"quotas": "empty array, key present"}}
+      - {name: bad_filter, http: 400, kind: error, trigger: "filter=nosuchfield=1", response: captured, match: "Invalid token(s) 'nosuchfield' in filter parameter", where: status.message, expect: {"status.code": "integer 400"}}
+      - {name: unknown_object, http: 200, kind: empty, trigger: "filter objectName=csits-nosuch", response: pending, expect: {"quotas": "empty array, key present"}}
+      - {name: unauthorized, http: 401, kind: auth, trigger: "wrong password", response: captured, match: "Invalid credentials", where: status.message}
     requires: [filesystem, quota_enabled]
     mapping: unknown
 
@@ -1221,8 +1239,8 @@ endpoints:
       - {condition: already_exists, match: "EFSSG0762C", where: job.result.stderr}
     job_response_fields: *job_fields
     scenarios:
-      - {name: ok, http: 202, kind: success, trigger: "POST a new directory inside the suite fileset", sample: pending, expect: {"jobs[0].jobId": "integer"}}
-      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", sample: pending, expect: {"jobs[0].status": "COMPLETED"}}
+      - {name: ok, http: 202, kind: success, trigger: "POST a new directory inside the suite fileset", response: pending, expect: {"jobs[0].jobId": "integer"}}
+      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", response: pending, expect: {"jobs[0].status": "COMPLETED"}}
     requires: [filesystem]
     mapping: unknown
 
@@ -1241,8 +1259,8 @@ endpoints:
     error_contracts:
       - {condition: dir_not_found, match: "EFSSG0264C", where: job.result.stderr}
     scenarios:
-      - {name: ok, http: 202, kind: success, trigger: "GET the suite directory", sample: pending, expect: {"jobs[0].jobId": "integer"}}
-      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", sample: pending, expect: {"jobs[0].status": "COMPLETED"}}
+      - {name: ok, http: 202, kind: success, trigger: "GET the suite directory", response: pending, expect: {"jobs[0].jobId": "integer"}}
+      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", response: pending, expect: {"jobs[0].status": "COMPLETED"}}
     requires: [filesystem]
     mapping: unknown
 
@@ -1260,8 +1278,8 @@ endpoints:
       - {condition: dir_not_found_or_not_empty, match: "EFSSG0264C", where: job.result.stderr}
     job_response_fields: *job_fields
     scenarios:
-      - {name: ok, http: 202, kind: success, trigger: "DELETE the suite directory with safe=True", sample: pending, expect: {"jobs[0].jobId": "integer"}}
-      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", sample: pending, expect: {"jobs[0].status": "COMPLETED"}}
+      - {name: ok, http: 202, kind: success, trigger: "DELETE the suite directory with safe=True", response: pending, expect: {"jobs[0].jobId": "integer"}}
+      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", response: pending, expect: {"jobs[0].status": "COMPLETED"}}
     requires: [filesystem]
     mapping: unknown
 
@@ -1280,8 +1298,8 @@ endpoints:
     error_contracts:
       - {condition: path_not_found, match: "File not found", where: status.message}
     scenarios:
-      - {name: ok, http: 200, kind: success, trigger: "owner of the suite directory", sample: pending}
-      - {name: not_found, http: 400, kind: error, trigger: "path csits-nosuch", sample: pending, match: "File not found", where: status.message}
+      - {name: ok, http: 200, kind: success, trigger: "owner of the suite directory", response: pending}
+      - {name: not_found, http: 400, kind: error, trigger: "path csits-nosuch", response: pending, match: "File not found", where: status.message}
     requires: [filesystem]
     mapping: unknown
 
@@ -1300,8 +1318,8 @@ endpoints:
       - {condition: already_exists, match: "EFSSG0762C", where: job.result.stderr}
     job_response_fields: *job_fields
     scenarios:
-      - {name: ok, http: 202, kind: success, trigger: "POST a symlink to the suite directory", sample: pending, expect: {"jobs[0].jobId": "integer"}}
-      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", sample: pending, expect: {"jobs[0].status": "COMPLETED"}}
+      - {name: ok, http: 202, kind: success, trigger: "POST a symlink to the suite directory", response: pending, expect: {"jobs[0].jobId": "integer"}}
+      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", response: pending, expect: {"jobs[0].status": "COMPLETED"}}
     requires: [filesystem]
     mapping: unknown
 
@@ -1318,8 +1336,8 @@ endpoints:
       - {condition: symlink_not_found, match: "EFSSG2006C", where: job.result.stderr}
     job_response_fields: *job_fields
     scenarios:
-      - {name: ok, http: 202, kind: success, trigger: "DELETE the suite symlink", sample: pending, expect: {"jobs[0].jobId": "integer"}}
-      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", sample: pending, expect: {"jobs[0].status": "COMPLETED"}}
+      - {name: ok, http: 202, kind: success, trigger: "DELETE the suite symlink", response: pending, expect: {"jobs[0].jobId": "integer"}}
+      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", response: pending, expect: {"jobs[0].status": "COMPLETED"}}
     requires: [filesystem]
     mapping: unknown
 
@@ -1338,8 +1356,8 @@ endpoints:
       - {condition: already_exists, match: "EFSSP1102C", where: job.result.stderr}
     job_response_fields: *job_fields
     scenarios:
-      - {name: ok, http: 202, kind: success, trigger: "POST a snapshot of the suite fileset", sample: pending, expect: {"jobs[0].jobId": "integer"}}
-      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", sample: pending, expect: {"jobs[0].status": "COMPLETED"}}
+      - {name: ok, http: 202, kind: success, trigger: "POST a snapshot of the suite fileset", response: pending, expect: {"jobs[0].jobId": "integer"}}
+      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", response: pending, expect: {"jobs[0].status": "COMPLETED"}}
     requires: [filesystem]
     mapping: unknown
 
@@ -1359,7 +1377,7 @@ endpoints:
       - {path: "snapshots[].created", type: string, required: false}
     error_contracts: []
     scenarios:
-      - {name: ok, http: 200, kind: success, trigger: "list snapshots of the suite fileset", sample: pending}
+      - {name: ok, http: 200, kind: success, trigger: "list snapshots of the suite fileset", response: pending}
     requires: [filesystem]
     mapping: unknown
 
@@ -1380,8 +1398,8 @@ endpoints:
     error_contracts:
       - {condition: snapshot_not_found, match: "Invalid value in 'snapshotName'", where: status.message, http: 400}
     scenarios:
-      - {name: ok, http: 200, kind: success, trigger: "the suite snapshot", sample: pending}
-      - {name: not_found, http: 400, kind: error, trigger: "snapshot csits-nosuch", sample: pending, match: "Invalid value in 'snapshotName'", where: status.message}
+      - {name: ok, http: 200, kind: success, trigger: "the suite snapshot", response: pending}
+      - {name: not_found, http: 400, kind: error, trigger: "snapshot csits-nosuch", response: pending, match: "Invalid value in 'snapshotName'", where: status.message}
     requires: [filesystem]
     mapping: unknown
 
@@ -1398,7 +1416,7 @@ endpoints:
       - {path: "snapshots[].created", type: string, required: false}
     error_contracts: []
     scenarios:
-      - {name: ok, http: 200, kind: success, trigger: "latest snapshot of the suite fileset", sample: pending}
+      - {name: ok, http: 200, kind: success, trigger: "latest snapshot of the suite fileset", response: pending}
     requires: [filesystem]
     mapping: unknown
 
@@ -1414,8 +1432,8 @@ endpoints:
     error_contracts: []
     job_response_fields: *job_fields
     scenarios:
-      - {name: ok, http: 202, kind: success, trigger: "DELETE the suite snapshot", sample: pending, expect: {"jobs[0].jobId": "integer"}}
-      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", sample: pending, expect: {"jobs[0].status": "COMPLETED"}}
+      - {name: ok, http: 202, kind: success, trigger: "DELETE the suite snapshot", response: pending, expect: {"jobs[0].jobId": "integer"}}
+      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", response: pending, expect: {"jobs[0].status": "COMPLETED"}}
     requires: [filesystem]
     mapping: unknown
 
@@ -1437,8 +1455,8 @@ endpoints:
       - {condition: command_aborted_retry, match: "EFSSG0632C", where: job.result.stderr}
     job_response_fields: *job_fields
     scenarios:
-      - {name: ok, http: 202, kind: success, trigger: "copy a directory of the suite snapshot", sample: pending, expect: {"jobs[0].jobId": "integer"}}
-      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", sample: pending, expect: {"jobs[0].status": "COMPLETED"}}
+      - {name: ok, http: 202, kind: success, trigger: "copy a directory of the suite snapshot", response: pending, expect: {"jobs[0].jobId": "integer"}}
+      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", response: pending, expect: {"jobs[0].status": "COMPLETED"}}
     requires: [filesystem, snapshot_copy_supported]
     mapping: unknown
 
@@ -1460,8 +1478,8 @@ endpoints:
       - {condition: command_aborted_retry, match: "EFSSG0632C", where: job.result.stderr}
     job_response_fields: *job_fields
     scenarios:
-      - {name: ok, http: 202, kind: success, trigger: "copy a directory of the suite fileset", sample: pending, expect: {"jobs[0].jobId": "integer"}}
-      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", sample: pending, expect: {"jobs[0].status": "COMPLETED"}}
+      - {name: ok, http: 202, kind: success, trigger: "copy a directory of the suite fileset", response: pending, expect: {"jobs[0].jobId": "integer"}}
+      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", response: pending, expect: {"jobs[0].status": "COMPLETED"}}
     requires: [filesystem, snapshot_copy_supported]
     mapping: unknown
 
@@ -1483,14 +1501,21 @@ endpoints:
       - {condition: command_aborted_retry, match: "EFSSG0632C", where: job.result.stderr}
     job_response_fields: *job_fields
     scenarios:
-      - {name: ok, http: 202, kind: success, trigger: "copy a directory of the filesystem", sample: pending, expect: {"jobs[0].jobId": "integer"}}
-      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", sample: pending, expect: {"jobs[0].status": "COMPLETED"}}
+      - {name: ok, http: 202, kind: success, trigger: "copy a directory of the filesystem", response: pending, expect: {"jobs[0].jobId": "integer"}}
+      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", response: pending, expect: {"jobs[0].status": "COMPLETED"}}
     requires: [filesystem, snapshot_copy_supported]
     mapping: unknown
 
+  # The driver's only snapshot-clone call (copyVolumeContentWithSnapshotClone). clone.split and clone.childs are
+  #   not used by the driver and are not part of this contract.
+  # Source path = <mount>/<fileset>/.snapshots/<snap>/<dir>; target = <mount>/<target fileset>/<target fileset>-data,
+  #   which the driver creates first. A bad fileset name is refused at once (400); a missing snapshot, source path
+  #   or target directory is accepted (202) and the JOB then fails.
+  # Repeating a finished clone copy is accepted and completes again on GUI 6.0.2, so the driver's EFSSP1102C
+  #   "already exists" branch was not seen.
   - id: clone.copy
     method: PUT
-    path: /filesystems/{fs}/filesets/{fset}/snapshotCloneCopy/{snap}/path/{srcpath}   # [encoded]
+    path: /filesystems/{fs}/filesets/{fset}/snapshotCloneCopy/{snap}/path/{srcpath}   # [encoded] srcpath
     csi_functions: [CreateSnapshotCloneCopy]
     async: true
     request_fields:
@@ -1502,34 +1527,13 @@ endpoints:
       - {path: "jobs[0].jobId", type: integer, required: true}
     error_contracts:
       - {condition: already_exists, match: "EFSSP1102C", where: job.result.stderr}
-    requires: [filesystem, snapshot_copy_supported]
-    mapping: unknown
-
-  - id: clone.split
-    method: PUT
-    path: /filesystems/{fs}/filesets/{fset}/snapshotCloneSplit
-    csi_functions: [CreateSnapshotCloneSplit]
-    async: true
-    request_fields: []
-    query_params: []
-    response_fields:
-      - {path: "jobs[0].jobId", type: integer, required: true}
-    error_contracts:
-      - {condition: already_done, match: "EFSSP1102C", where: job.result.stderr}
-    requires: [filesystem, snapshot_copy_supported]
-    mapping: unknown
-
-  - id: clone.childs
-    method: GET
-    path: /filesystems/{fs}/filesets/{fset}/snapshotCloneChilds/{snap}/path/{srcpath}   # [encoded]
-    csi_functions: [GetSnapshotCloneChild]
-    async: false
-    request_fields: []
-    query_params: []
-    response_fields:
-      - {path: "cloneChildren[0].filesetName", type: string, required: true}
-      - {path: paging, type: object, required: false}
-    error_contracts: []
+      - {condition: target_fileset_not_found, match: "Invalid fileset name", where: status.message, http: 400}
+    job_response_fields: *job_fields
+    scenarios:
+      - {name: ok, http: 202, kind: success, trigger: "clone <suite fileset>/.snapshots/csits-snap/csits-dir into the clone target fileset", response: captured, expect: {"jobs[0].jobId": "integer"}}
+      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", response: captured, expect: {"jobs[0].status": "COMPLETED"}}
+      - {name: target_not_found, http: 400, kind: error, trigger: "targetFileset csits-nosuch-<runid>", response: captured, match: "Invalid fileset name", where: status.message, expect: {"status.code": "integer 400"}}
+      - {name: empty_body, http: 400, kind: error, trigger: "empty request body", response: captured, match: "Target filesystem is required", where: status.message, expect: {"status.code": "integer 400"}}
     requires: [filesystem, snapshot_copy_supported]
     mapping: unknown
 
@@ -1552,8 +1556,8 @@ endpoints:
     error_contracts: []
     job_response_fields: *job_fields
     scenarios:
-      - {name: ok, http: 202, kind: success, trigger: "PUT the user's bucket keys for the suite export map (opt-in)", sample: pending, expect: {"jobs[0].jobId": "integer"}}
-      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", sample: pending, expect: {"jobs[0].status": "COMPLETED"}}
+      - {name: ok, http: 202, kind: success, trigger: "PUT the user's bucket keys for the suite export map (opt-in)", response: pending, expect: {"jobs[0].jobId": "integer"}}
+      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", response: pending, expect: {"jobs[0].status": "COMPLETED"}}
     requires: [afm_cos]
     secret_request_fields: [accessKey, secretKey]
     mapping: unknown
@@ -1570,8 +1574,8 @@ endpoints:
     error_contracts: []
     job_response_fields: *job_fields
     scenarios:
-      - {name: ok, http: 202, kind: success, trigger: "DELETE <bucket>:<export map> keys (opt-in)", sample: pending, expect: {"jobs[0].jobId": "integer"}}
-      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", sample: pending, expect: {"jobs[0].status": "COMPLETED"}}
+      - {name: ok, http: 202, kind: success, trigger: "DELETE <bucket>:<export map> keys (opt-in)", response: pending, expect: {"jobs[0].jobId": "integer"}}
+      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", response: pending, expect: {"jobs[0].status": "COMPLETED"}}
     requires: [afm_cos]
     mapping: unknown
 
@@ -1593,8 +1597,8 @@ endpoints:
       - {condition: mapping_exists_job_alt, match: "EFSSP1102C", where: job.result.stderr}
     job_response_fields: *job_fields
     scenarios:
-      - {name: ok, http: 202, kind: success, trigger: "POST an export map <endpoint host>/<gateway node> (opt-in)", sample: pending, expect: {"jobs[0].jobId": "integer"}}
-      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", sample: pending, expect: {"jobs[0].status": "COMPLETED"}}
+      - {name: ok, http: 202, kind: success, trigger: "POST an export map <endpoint host>/<gateway node> (opt-in)", response: pending, expect: {"jobs[0].jobId": "integer"}}
+      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", response: pending, expect: {"jobs[0].status": "COMPLETED"}}
     requires: [afm_cos, gateway_node]
     mapping: unknown
 
@@ -1611,8 +1615,8 @@ endpoints:
       - {condition: mapping_not_found, match: "Invalid value in 'mappingName'", where: status.message, http: 400}
     job_response_fields: *job_fields
     scenarios:
-      - {name: ok, http: 202, kind: success, trigger: "DELETE the suite export map (opt-in)", sample: pending, expect: {"jobs[0].jobId": "integer"}}
-      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", sample: pending, expect: {"jobs[0].status": "COMPLETED"}}
+      - {name: ok, http: 202, kind: success, trigger: "DELETE the suite export map (opt-in)", response: pending, expect: {"jobs[0].jobId": "integer"}}
+      - {name: job_completed, http: 200, kind: success, trigger: "GET /jobs/{id} after ok", response: pending, expect: {"jobs[0].status": "COMPLETED"}}
     requires: [afm_cos]
     mapping: unknown
 
@@ -1620,7 +1624,7 @@ endpoints:
 # HTTP-level contracts (not tied to one endpoint). Pinned by cases in internal/cases/http.go
 # ----------------------------------------------------------------------------
 http_contracts:
-  # VERIFIED (sample _auth.unauthorized.401.json, wrong password on GET /cluster):
+  # VERIFIED (recorded response _auth.unauthorized.401.json, wrong password on GET /cluster):
   #   HTTP 401, body {"status":{"code":"401","message":"Invalid credentials"}}.
   # On 401 status.code is the STRING "401", whereas on success it is the integer 200 and on 400 it is
   #   an integer. The suite therefore allows status.code to be string OR integer on kind: auth

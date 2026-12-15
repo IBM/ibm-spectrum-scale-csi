@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Save ONE real GUI response (body only) into testdata/gui-samples/<name>.<http>.json
+# Save ONE real GUI response (body only) into testdata/gui-apis/responses/<name>.<http>.json
 #
 # Usage:
 #   TS_URL=https://gui TS_USER=u TS_PASSWORD=p [TS_INSECURE=1] \
-#     ./tools/save-sample.sh <name> <path-with-query> [METHOD] [JSON-BODY]
+#     ./tools/save-gui-response.sh <name> <path-with-query> [METHOD] [JSON-BODY]
 #
 # Examples:
-#   ./tools/save-sample.sh filesystem.get.not_found /filesystems/csits-nosuch
-#   ./tools/save-sample.sh filesystem.mount.ok /filesystems/fs1/mount PUT '{"nodes":["node1"]}'
-#   ./tools/save-sample.sh job.get.ok '/jobs/1234?fields=:all:'
+#   ./tools/save-gui-response.sh filesystem.get.not_found /filesystems/csits-nosuch
+#   ./tools/save-gui-response.sh filesystem.mount.ok /filesystems/fs1/mount PUT '{"nodes":["node1"]}'
+#   ./tools/save-gui-response.sh job.get.ok '/jobs/1234?fields=:all:'
 #
 # METHOD defaults to GET (read-only). Anything else changes the cluster: you are asked to confirm
 # unless TS_YES=1. If the response contains a job id (async call) the script prints the follow-up
@@ -23,7 +23,7 @@ if [ "$#" -lt 2 ]; then
 fi
 name="$1"; path="$2"; method="${3:-GET}"; body="${4:-}"
 base="${TS_URL%/}/scalemgmt/v2"
-dir="$(cd "$(dirname "$0")/.." && pwd)/testdata/gui-samples"; mkdir -p "$dir"
+dir="$(cd "$(dirname "$0")/.." && pwd)/testdata/gui-apis/responses"; mkdir -p "$dir"
 # any value other than empty/0 skips TLS verification (curl -k)
 tls=(); case "${TS_INSECURE:-0}" in 0|"") ;; *) tls=(-k) ;; esac
 
@@ -58,8 +58,8 @@ except Exception: print("")' "$jt")
     done
     jo="$dir/$name.job.$jc.json"; mv "$jt" "$jo"
     echo "job status ${st:-?} -> $jo"; head -c 800 "$jo"; echo
-    [ "$st" = "RUNNING" ] && echo "WARNING: job still RUNNING after polling; the saved file is NOT final. Re-run: ./tools/save-sample.sh $name.job '/jobs/$jid?fields=:all:'"
+    [ "$st" = "RUNNING" ] && echo "WARNING: job still RUNNING after polling; the saved file is NOT final. Re-run: ./tools/save-gui-response.sh $name.job '/jobs/$jid?fields=:all:'"
   else
-    echo "to save the finished job:  ./tools/save-sample.sh $name.job '/jobs/$jid?fields=:all:'"
+    echo "to save the finished job:  ./tools/save-gui-response.sh $name.job '/jobs/$jid?fields=:all:'"
   fi
 fi

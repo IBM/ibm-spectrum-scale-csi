@@ -1,0 +1,28 @@
+{
+  "jobs" : [ {
+    "jobId" : 1000000000042,
+    "status" : "COMPLETED",
+    "submitted" : "2026-12-02 04:44:32,879",
+    "completed" : "2026-12-02 04:44:34,065",
+    "runtime" : 1186,
+    "request" : {
+      "data" : {
+        "force" : true
+      },
+      "type" : "DELETE",
+      "url" : "/scalemgmt/v2/filesystems/fs1/filesets/csits-manual-01/link"
+    },
+    "result" : {
+      "progress" : [ ],
+      "commands" : [ "mmunlinkfileset 'fs1' 'csits-manual-01' -f " ],
+      "stdout" : [ "EFSSG0075I Fileset csits-manual-01 unlinked successfully." ],
+      "stderr" : [ ],
+      "exitCode" : 0
+    },
+    "pids" : [ ]
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

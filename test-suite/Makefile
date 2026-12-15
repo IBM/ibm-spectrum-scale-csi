@@ -40,7 +40,7 @@ help:
 	@echo "  build           go build ./... and produce $(BIN)"
 	@echo "  vet             go vet ./..."
 	@echo "  test            go test ./... (unit tests, no network)"
-	@echo "  manifest-check  drift check: driver REST calls vs manifest/endpoints.yaml"
+	@echo "  manifest-check  drift check: driver REST calls vs manifest/gui-apis.yaml"
 	@echo "  check           build + vet + test + manifest-check"
 	@echo "Targets (need a live GUI; NOT for CI):"
 	@echo "  run             uses ./env.json (or CONFIG=file); TS_* variables override it. [RUN_ARGS='--filter ^fileset']"

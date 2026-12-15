@@ -264,11 +264,8 @@ func filesetCases() []runner.Case {
 		when(asyncCase("copy.directory_path", "ok", "job_completed", withFset("PUT", func(e *runner.Env, f string) (string, any) {
 			return fsBase(e) + "/directoryCopy/" + enc(f+"/"+dirName), copyBody(e, f, "dir")
 		})), needSnapCopy),
-
-		skipCase("clone.copy.ok", "needs a snapshot-clone target fileset; not exercised by the suite yet"),
-		skipCase("clone.split.ok", "needs a clone fileset; not exercised by the suite yet"),
-		skipCase("clone.childs.ok", "needs a clone fileset; not exercised by the suite yet"),
 	}
+	cs = append(cs, cloneCases()...) // snapshot clone copy: the one clone call the driver makes
 	return cs
 }
 
@@ -286,6 +283,7 @@ func copyBody(e *runner.Env, fset, tag string) any {
 // teardownCases remove everything the suite created. They always run, even after earlier failures.
 func teardownCases() []runner.Case {
 	return []runner.Case{
+		cleanupClone(), // first: a clone keeps the snapshot busy until it is split off and deleted
 		asyncCase("snapshot.delete", "ok", "job_completed", onFset("DELETE", "/snapshots/"+snapName, nil)),
 		c("cleanup.copies", func(ctx context.Context, e *runner.Env) error {
 			f, err := need(e, "fsetOK")

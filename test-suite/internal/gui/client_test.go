@@ -79,3 +79,20 @@ func TestRecordMasksBucketKeys(t *testing.T) {
 		t.Errorf("non-secret fields must survive masking: %s", all)
 	}
 }
+
+func TestBasePathComesFromTheManifest(t *testing.T) {
+	var got string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		got = r.URL.Path
+		_, _ = w.Write([]byte(`{}`))
+	}))
+	defer srv.Close()
+	c := New(srv.URL, "u", "p", true)
+	if _, _, err := c.Do(context.Background(), http.MethodGet, "/cluster", nil); err != nil || got != "/scalemgmt/v2/cluster" {
+		t.Fatalf("default base path: %q %v", got, err)
+	}
+	c.BasePath = "/scalemgmt/v3"
+	if _, _, err := c.Do(context.Background(), http.MethodGet, "/cluster", nil); err != nil || got != "/scalemgmt/v3/cluster" {
+		t.Fatalf("v3 base path: %q %v", got, err)
+	}
+}

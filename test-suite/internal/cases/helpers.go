@@ -11,7 +11,7 @@ import (
 	"github.com/IBM/ibm-spectrum-scale-csi/test-suite/internal/runner"
 )
 
-// req is one REST call. path is relative to /scalemgmt/v2. badAuth sends a wrong password (401 scenarios).
+// req is one REST call. path is relative to the manifest base_path. badAuth sends a wrong password (401 scenarios).
 type req struct {
 	method  string
 	path    string
@@ -43,7 +43,7 @@ func send(ctx context.Context, e *runner.Env, r req) (int, []byte, error) {
 	return c.Do(ctx, r.method, r.path, r.body)
 }
 
-// verify saves the response as a sample (once) and checks it against the named manifest scenario.
+// verify saves the response as a recorded GUI response (once) and checks it against the named manifest scenario.
 // Failures name the endpoint, the scenario and the CSI functions that depend on it.
 func verify(e *runner.Env, endpointID, scenario string, code int, body []byte) error {
 	ep := e.Manifest.Find(endpointID)
@@ -59,7 +59,7 @@ func verify(e *runner.Env, endpointID, scenario string, code int, body []byte) e
 	if sc.File != "" {
 		name = strings.TrimSuffix(sc.File, fmt.Sprintf(".%d.json", sc.HTTP))
 	}
-	e.SaveSample(name, code, body)
+	e.SaveResponse(name, code, body)
 	e.Logf("checking the response of %s against the fields CSI uses", endpointID)
 	fails := check.Scenario(ep, sc, code, body)
 	if len(fails) == 0 {

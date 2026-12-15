@@ -1,0 +1,32 @@
+{
+  "_comment" : "TRIMMED real GUI response. The original has ~190 string-valued keys under config.clusterConfig; only keys CSI declares or reads are kept, plus a few representative ones that prove the all-strings / '(undefined)' behaviour.",
+  "config" : {
+    "clusterConfig" : {
+      "FIPS140mode" : "no",
+      "afmAsyncDelay" : "15",
+      "afmHardMemThreshold" : "5368709120",
+      "afmMarkerPrefix" : "(undefined)",
+      "clusterId" : "16613779074409871016",
+      "clusterName" : "remotespectrumscale.ibm.com",
+      "maxFilesToCache" : "4000",
+      "minReleaseLevel" : "6.0.2.0",
+      "subnets" : "(undefined)",
+      "timeZoneOffset" : "-08:00",
+      "uidDomain" : "(undefined)"
+    },
+    "nodeConfig" : [ {
+      "node" : "cesNodes",
+      "config" : {
+        "maxFilesToCache" : "1048576",
+        "maxMBpS" : "5000",
+        "maxStatCache" : "1048576",
+        "numaMemoryInterleave" : "yes",
+        "workerThreads" : "512"
+      }
+    } ]
+  },
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

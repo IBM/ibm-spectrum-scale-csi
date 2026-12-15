@@ -151,6 +151,6 @@ GUI <b>{{.Meta.GUI}}</b> as <b>{{.Meta.User}}</b> &middot; filesystem <b>{{.Meta
 </div>
 </details>
 {{end}}
-<footer>Made with IBM Bob</footer>
+
 </body></html>
 `))

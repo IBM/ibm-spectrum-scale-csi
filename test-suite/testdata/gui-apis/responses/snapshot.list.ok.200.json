@@ -1,0 +1,12 @@
+{
+  "snapshots" : [ {
+    "expirationTime" : "Thu Dec 10 14:58:38 2026",
+    "filesetName" : "csits-20261210t225709",
+    "filesystemName" : "fs1",
+    "snapshotName" : "csits-snap"
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

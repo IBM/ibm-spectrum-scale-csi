@@ -1,0 +1,10 @@
+{
+  "filesystems" : [ {
+    "uuid" : "14240B0A:6B04B7AD",
+    "name" : "fs2"
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

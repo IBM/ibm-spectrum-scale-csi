@@ -1,7 +1,7 @@
 // Package cases holds the test cases the runner executes.
 //
 // Every case calls the live GUI, then checks the response against the manifest scenario of the same name.
-// Only the fields the CSI driver reads are checked (see manifest/endpoints.yaml).
+// Only the fields the CSI driver reads are checked (see manifest/gui-apis.yaml).
 package cases
 
 import (
@@ -15,7 +15,19 @@ import (
 	"github.com/IBM/ibm-spectrum-scale-csi/test-suite/internal/runner"
 )
 
-// All returns every case in execution order. The wrong-password (401) case comes last, so it
+// ForAPI returns the cases of one REST API: "gui" (GUI REST API v2) or "scale" (Scale REST API v3).
+// The Scale v3 cases are not written yet, so "scale" returns an error rather than an empty run.
+func ForAPI(api string) ([]runner.Case, error) {
+	switch api {
+	case "gui":
+		return All(), nil
+	case "scale":
+		return nil, fmt.Errorf("the scale API (v3) has no cases yet: add them in internal/cases and manifest/scale-apis.yaml")
+	}
+	return nil, fmt.Errorf("unknown api %q", api)
+}
+
+// All returns every GUI v2 case in execution order. The wrong-password (401) case comes last, so it
 // shows up at the end of the console output, --list-cases and the reports.
 func All() []runner.Case {
 	var cs []runner.Case
@@ -25,8 +37,9 @@ func All() []runner.Case {
 	cs = append(cs, poolCases()...)
 	cs = append(cs, filesetCases()...)
 	cs = append(cs, teardownCases()...)
-	cs = append(cs, cosCases()...)   // opt-in; skipped unless the user asks for it
-	cs = append(cs, mountCases()...) // opt-in; skipped unless the user asks for it
+	cs = append(cs, cosCases()...)    // opt-in; skipped unless the user asks for it
+	cs = append(cs, mountCases()...)  // opt-in; skipped unless the user asks for it
+	cs = append(cs, policyCases()...) // opt-in; installs a policy partition, then removes it
 	return unauthorizedLast(cs)
 }
 
@@ -87,6 +100,8 @@ func clusterCases() []runner.Case {
 			}
 			e.State["snapCopy"] = bytes.Contains(b, []byte(`"/filesystems/{filesystemName}/filesets/{filesetName}/snapshotCopy/{snapshotName}"`))
 			e.Logf("snapshotCopy route served by this GUI: %v", e.State["snapCopy"])
+			e.State["snapClone"] = bytes.Contains(b, []byte(`"/filesystems/{filesystemName}/filesets/{filesetName}/snapshotCloneCopy/{snapshotName}/path/{sourcePath}"`))
+			e.Logf("snapshotCloneCopy route served by this GUI: %v", e.State["snapClone"])
 		}),
 	}
 }
@@ -198,11 +213,20 @@ func filesystemCases() []runner.Case {
 		simple("filesystem.policy_partition.get", "route_not_served", getf(func(e *runner.Env) string {
 			return fsBase(e) + "/partition/csi-defaultRule"
 		})),
-		simple("filesystem.policy_partition.get", "alt_absent", getf(func(e *runner.Env) string {
-			return fsBase(e) + "/policies/partition/" + nosuch(e)
-		})),
-
-		skipCase("filesystem.set_policy.ok", "skipped for now: it installs a placement-policy partition on the filesystem"),
+		// An unknown partition is 200 with an empty policy while the filesystem has no policy installed, and
+		// 400 "Failed to read policy partition" once one is. Both mean "absent"; the response picks the scenario.
+		c("filesystem.policy_partition.get.alt_absent", func(ctx context.Context, e *runner.Env) error {
+			code, body, err := send(ctx, e, req{method: "GET", path: fsBase(e) + "/policies/partition/" + nosuch(e)})
+			if err != nil {
+				return err
+			}
+			scenario := "alt_absent"
+			if code == 400 {
+				scenario = "alt_absent_policy_installed"
+				e.Logf("the filesystem has a policy installed, so the GUI answers 400 for an unknown partition -> scenario %s", scenario)
+			}
+			return verify(e, "filesystem.policy_partition.get", scenario, code, body)
+		}),
 	}
 }
 

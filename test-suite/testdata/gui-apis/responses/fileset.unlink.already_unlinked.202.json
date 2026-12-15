@@ -1,0 +1,22 @@
+{
+  "jobs" : [ {
+    "jobId" : 1000000000039,
+    "status" : "RUNNING",
+    "submitted" : "2026-12-02 04:44:10,959",
+    "completed" : "N/A",
+    "runtime" : 16,
+    "request" : {
+      "data" : {
+        "force" : false
+      },
+      "type" : "DELETE",
+      "url" : "/scalemgmt/v2/filesystems/fs1/filesets/csits-manual-01/link"
+    },
+    "result" : { },
+    "pids" : [ ]
+  } ],
+  "status" : {
+    "code" : 202,
+    "message" : "The request was accepted for processing."
+  }
+}

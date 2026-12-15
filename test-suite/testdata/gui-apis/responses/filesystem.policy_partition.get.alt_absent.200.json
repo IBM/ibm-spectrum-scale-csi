@@ -1,0 +1,11 @@
+{
+  "policies" : [ {
+    "filesystemName" : "fs1",
+    "partitionName" : "csits-nosuch",
+    "policy" : ""
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

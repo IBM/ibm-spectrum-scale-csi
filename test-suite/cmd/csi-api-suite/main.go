@@ -1,4 +1,6 @@
-// Command csi-api-suite runs the CSI REST API compatibility cases against a live Storage Scale GUI.
+// Command csi-api-suite runs the CSI REST API compatibility cases against a live Storage Scale REST API:
+// the GUI REST API v2 (--api gui, the default) or the Scale REST API v3 (--api scale). One runner serves
+// both; each API has its own manifest (manifest/<api>-apis.yaml) and cases.
 //
 // Settings come from an input file (env.json, see env.example.json), environment variables
 // (TS_URL, TS_USER, TS_PASSWORD, TS_FS, ...) or flags; precedence is flag > environment > file.
@@ -6,12 +8,15 @@
 package main
 
 import (
+	"bufio"
 	"context"
 	"flag"
 	"fmt"
+	"io"
 	"os"
 	"os/signal"
 	"regexp"
+	"strings"
 	"time"
 
 	"github.com/IBM/ibm-spectrum-scale-csi/test-suite/internal/cases"
@@ -27,31 +32,39 @@ func main() {
 
 func run() int {
 	var (
-		cfgPath     = flag.String("config", "", "input file with GUI url/user/password, filesystem and test options (default: TS_CONFIG, else ./env.json if it exists)")
-		fs          = flag.String("filesystem", "", "filesystem under test (TS_FS, or \"filesystem\" in the input file)")
-		mountTest   = flag.Bool("mount-test", false, "also run filesystem.mount/unmount (TS_MOUNT_TEST=1, or mount_test.enabled in the input file); needs --mount-node")
-		cosTest     = flag.Bool("cos-test", false, "also run the AFM/COS cases (TS_COS_TEST=1, or cos.enabled in the input file); needs the cos section of the input file")
-		mountNode   = flag.String("mount-node", "", "node to mount/unmount the filesystem on (TS_MOUNT_NODE, or mount_test.node in the input file)")
-		manifestArg = flag.String("manifest", "", "path to endpoints.yaml (default manifest/endpoints.yaml)")
-		insecure    = flag.Bool("insecure-skip-verify", false, "skip TLS certificate verification (or gui.insecure_skip_verify in the input file)")
-		filter      = flag.String("filter", "", "regexp; only run cases whose id matches")
-		nodeClass   = flag.String("nodeclass", "", "node class used by the nodeclass.get case (TS_NODECLASS, or \"nodeclass\" in the input file; default gatewayNodes)")
-		caps        = flag.String("caps", "", "comma-separated capabilities to enable (none currently in use)")
-		timeout     = flag.String("case-timeout", "", "per-case time limit, e.g. 5m (default 5m)")
-		junit       = flag.String("junit", "", "write a JUnit XML report to this file")
-		jsonOut     = flag.String("json", "", "write a JSON report to this file")
-		reportDir   = flag.String("report-dir", "", "write csi-api-suite-<timestamp>.json and .html here at the end of the run, with every GUI response (default reports; --report-dir \"\" = off)")
-		samplesDir  = flag.String("samples-dir", "", "save each real GUI response here, once per case, never overwriting (default testdata/gui-samples; --samples-dir \"\" = off)")
-		quiet       = flag.Bool("quiet", false, "do not log each REST request/response and check step")
-		debug       = flag.Bool("debug", false, "also dump the raw HTTP request and response (headers, full bodies); credentials are masked")
-		listCases   = flag.Bool("list-cases", false, "list case ids and exit (no GUI needed)")
-		cleanup     = flag.Bool("cleanup-stale", false, "delete leftover csits-* filesets and exit")
+		apiArg       = flag.String("api", "", "REST API under test: gui (GUI REST API v2) or scale (Scale REST API v3) (TS_API, or \"api\" in the input file; default gui)")
+		cfgPath      = flag.String("config", "", "input file with GUI url/user/password, filesystem and test options (default: TS_CONFIG, else ./env.json if it exists)")
+		fs           = flag.String("filesystem", "", "filesystem under test (TS_FS, or \"filesystem\" in the input file)")
+		mountTest    = flag.Bool("mount-test", false, "also run filesystem.mount/unmount (TS_MOUNT_TEST=1, or mount_test.enabled in the input file); needs --mount-node")
+		cosTest      = flag.Bool("cos-test", false, "also run the AFM/COS cases (TS_COS_TEST=1, or cos.enabled in the input file); needs the cos section of the input file")
+		mountNode    = flag.String("mount-node", "", "node to mount/unmount the filesystem on (TS_MOUNT_NODE, or mount_test.node in the input file)")
+		manifestArg  = flag.String("manifest", "", "path to the manifest (default manifest/<api>-apis.yaml)")
+		insecure     = flag.Bool("insecure-skip-verify", false, "skip TLS certificate verification (or gui.insecure_skip_verify in the input file)")
+		filter       = flag.String("filter", "", "regexp; only run cases whose id matches")
+		nodeClass    = flag.String("nodeclass", "", "node class used by the nodeclass.get case (TS_NODECLASS, or \"nodeclass\" in the input file; default gatewayNodes)")
+		caps         = flag.String("caps", "", "comma-separated capabilities to enable (none currently in use)")
+		timeout      = flag.String("case-timeout", "", "per-case time limit, e.g. 5m (default 5m)")
+		junit        = flag.String("junit", "", "write a JUnit XML report to this file")
+		jsonOut      = flag.String("json", "", "write a JSON report to this file")
+		reportDir    = flag.String("report-dir", "", "write csi-api-suite-<timestamp>.json and .html here at the end of the run, with every GUI response (default reports; --report-dir \"\" = off)")
+		responsesDir = flag.String("responses-dir", "", "save each real GUI response here, once per case, never overwriting (default testdata/<api>-apis/responses; --responses-dir \"\" = off)")
+		quiet        = flag.Bool("quiet", false, "do not log each REST request/response and check step")
+		debug        = flag.Bool("debug", false, "also dump the raw HTTP request and response (headers, full bodies); credentials are masked")
+		confirm      = flag.Bool("confirm", false, "after the settings list, ask \"proceed? [y/N]\" and stop unless the answer is y (needs a terminal)")
+		listCases    = flag.Bool("list-cases", false, "list case ids and exit (no GUI needed)")
+		cleanup      = flag.Bool("cleanup-stale", false, "delete leftover csits-* filesets and exit")
 	)
 	flag.Parse()
 
-	all := cases.All()
-
 	if *listCases {
+		api, err := config.ParseAPI(config.First(*apiArg, os.Getenv("TS_API")))
+		if err != nil {
+			return usage("%v", err)
+		}
+		all, err := cases.ForAPI(api)
+		if err != nil {
+			return usage("%v", err)
+		}
 		re, err := compile(*filter)
 		if err != nil {
 			return usage("bad --filter: %v", err)
@@ -84,8 +97,8 @@ func run() int {
 	set := map[string]bool{}
 	flag.Visit(func(f *flag.Flag) { set[f.Name] = true })
 	st, err := config.Resolve(cfg, config.Flags{
-		Filesystem: *fs, Manifest: *manifestArg, Filter: *filter, NodeClass: *nodeClass, Caps: *caps,
-		CaseTimeout: *timeout, Junit: *junit, JSON: *jsonOut, ReportDir: *reportDir, SamplesDir: *samplesDir,
+		API: *apiArg, Filesystem: *fs, Manifest: *manifestArg, Filter: *filter, NodeClass: *nodeClass, Caps: *caps,
+		CaseTimeout: *timeout, Junit: *junit, JSON: *jsonOut, ReportDir: *reportDir, ResponsesDir: *responsesDir,
 		MountNode: *mountNode, Insecure: *insecure, Quiet: *quiet, Debug: *debug, MountTest: *mountTest, COSTest: *cosTest,
 		Set: set,
 	}, os.Getenv)
@@ -98,14 +111,35 @@ func run() int {
 	}
 	url, user, pass := st.URL, st.User, st.Password
 	*fs = st.Filesystem
+	st.WriteSummary(os.Stdout, path)
+
+	all, err := cases.ForAPI(st.API)
+	if err != nil {
+		return usage("%v", err)
+	}
+	m, err := manifest.Load(st.Manifest)
+	if err != nil {
+		return usage("%v", err)
+	}
+
+	if *confirm {
+		if !interactive(os.Stdin) {
+			return usage("--confirm needs a terminal on stdin; drop it for unattended runs")
+		}
+		if !askProceed(os.Stdin, os.Stdout) {
+			fmt.Fprintln(os.Stderr, "stopped: settings not confirmed, nothing was sent")
+			return 1
+		}
+	}
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
 	client := gui.New(url, user, pass, st.Insecure)
+	client.BasePath = m.BasePath
 	if !st.Quiet || st.Debug {
 		client.Log = os.Stdout
 		client.Debug = st.Debug
-		fmt.Printf("GUI %s as user %s, filesystem %s\n", url, user, *fs)
+		fmt.Printf("%s API %s%s as user %s, filesystem %s\n", st.API, url, m.BasePath, user, *fs)
 	}
 
 	if *cleanup {
@@ -114,11 +148,6 @@ func run() int {
 			return 1
 		}
 		return 0
-	}
-
-	m, err := manifest.Load(st.Manifest)
-	if err != nil {
-		return usage("%v", err)
 	}
 
 	capSet := map[string]bool{}
@@ -133,8 +162,8 @@ func run() int {
 			Enabled: st.COS.Enabled, Endpoint: st.COS.Endpoint, Bucket: st.COS.Bucket, AccessKey: st.COS.AccessKey,
 			SecretKey: st.COS.SecretKey, GatewayNode: st.COS.GatewayNode, Mode: st.COS.Mode,
 		},
-		RunID:     time.Now().UTC().Format("20060102t150405"),
-		SampleDir: st.SamplesDir,
+		RunID:        time.Now().UTC().Format("20060102t150405"),
+		ResponsesDir: st.ResponsesDir,
 	}
 	started := time.Now().UTC()
 	results := runner.Run(ctx, env, all, runner.Options{
@@ -178,6 +207,23 @@ func run() int {
 		rc = 1
 	}
 	return rc
+}
+
+// interactive reports whether f is a terminal, so a prompt can be answered.
+func interactive(f *os.File) bool {
+	st, err := f.Stat()
+	return err == nil && st.Mode()&os.ModeCharDevice != 0
+}
+
+// askProceed asks once and returns true only for an explicit y or yes. Anything else, including EOF, is no.
+func askProceed(in io.Reader, out io.Writer) bool {
+	fmt.Fprint(out, "Proceed with these settings? [y/N] ")
+	line, _ := bufio.NewReader(in).ReadString('\n')
+	switch strings.ToLower(strings.TrimSpace(line)) {
+	case "y", "yes":
+		return true
+	}
+	return false
 }
 
 func compile(expr string) (*regexp.Regexp, error) {

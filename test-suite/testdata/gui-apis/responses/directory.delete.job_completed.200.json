@@ -1,0 +1,25 @@
+{
+  "jobs" : [ {
+    "jobId" : 1000000000061,
+    "status" : "COMPLETED",
+    "submitted" : "2026-12-10 14:58:55,041",
+    "completed" : "2026-12-10 14:58:55,258",
+    "runtime" : 217,
+    "request" : {
+      "type" : "DELETE",
+      "url" : "/scalemgmt/v2/filesystems/fs1/directory/csits-20261210t225709%2Fcsits-dir"
+    },
+    "result" : {
+      "progress" : [ ],
+      "commands" : [ "rmdir '/ibm/fs1/csits-20261210t225709/csits-dir' " ],
+      "stdout" : [ "info: " ],
+      "stderr" : [ ],
+      "exitCode" : 0
+    },
+    "pids" : [ ]
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

@@ -30,14 +30,14 @@ type COS struct {
 
 // Output controls logging and what is written at the end of the run.
 type Output struct {
-	Quiet      bool   `json:"quiet"`       // true = do not log each REST request/response and check step
-	Debug      bool   `json:"debug"`       // true = also dump the raw HTTP exchange (credentials masked)
-	ReportDir  string `json:"report_dir"`  // empty = reports
-	NoReport   bool   `json:"no_report"`   // true = write no timestamped report
-	SamplesDir string `json:"samples_dir"` // where samples go when recording is on; empty = testdata/gui-samples
-	NoSamples  *bool  `json:"no_samples"`  // default true (absent or null) = do not record samples; false = record them
-	JUnit      string `json:"junit"`       // empty = no JUnit file
-	JSON       string `json:"json"`        // empty = no short JSON summary file
+	Quiet           bool   `json:"quiet"`            // true = do not log each REST request/response and check step
+	Debug           bool   `json:"debug"`            // true = also dump the raw HTTP exchange (credentials masked)
+	ReportDir       string `json:"report_dir"`       // empty = reports
+	NoReport        bool   `json:"no_report"`        // true = write no timestamped report
+	ResponsesDir    string `json:"responses_dir"`    // where recorded GUI responses go when recording is on; empty = testdata/<api>-apis/responses
+	RecordResponses *bool  `json:"record_responses"` // default false (absent or null) = do not record GUI responses; true = record them
+	JUnit           string `json:"junit"`            // empty = no JUnit file
+	JSON            string `json:"json"`             // empty = no short JSON summary file
 }
 
 // GUI is how to reach the Storage Scale GUI.
@@ -51,9 +51,10 @@ type GUI struct {
 // File is the whole env.json.
 type File struct {
 	GUI         GUI       `json:"gui"`
+	API         string    `json:"api"` // gui (GUI REST API v2) or scale (Scale REST API v3); empty = gui
 	Filesystem  string    `json:"filesystem"`
 	NodeClass   string    `json:"nodeclass"`    // empty = gatewayNodes
-	Manifest    string    `json:"manifest"`     // empty = manifest/endpoints.yaml
+	Manifest    string    `json:"manifest"`     // empty = manifest/<api>-apis.yaml
 	Filter      string    `json:"filter"`       // regexp; empty = run every case
 	CaseTimeout string    `json:"case_timeout"` // e.g. 5m; empty = 5m
 	Caps        []string  `json:"caps"`

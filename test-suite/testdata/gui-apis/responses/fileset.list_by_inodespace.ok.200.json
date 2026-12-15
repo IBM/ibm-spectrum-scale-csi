@@ -1,0 +1,13 @@
+{
+  "filesets" : [ {
+    "config" : {
+      "inodeSpace" : 9
+    },
+    "filesetName" : "csits-manual-01",
+    "filesystemName" : "fs1"
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

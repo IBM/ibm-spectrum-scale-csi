@@ -1,0 +1,36 @@
+{
+  "cluster" : {
+    "clusterSummary" : {
+      "clusterId" : 16613779074409871016,
+      "clusterName" : "remotespectrumscale.ibm.com",
+      "primaryServer" : "scale-cluster-1-scalegui.fyre.ibm.com",
+      "rcpPath" : "/usr/bin/scp",
+      "rcpSudoWrapper" : false,
+      "repositoryType" : "CCR",
+      "rshPath" : "/usr/bin/ssh",
+      "rshSudoWrapper" : false,
+      "uidDomain" : "remotespectrumscale.ibm.com"
+    },
+    "capacityLicensing" : {
+      "liableCapacity" : 1099511627776,
+      "liableNsdCount" : 4,
+      "liableNsds" : [ {
+        "nsdName" : "nsd1",
+        "liableCapacity" : 274877906944
+      }, {
+        "nsdName" : "nsd2",
+        "liableCapacity" : 274877906944
+      }, {
+        "nsdName" : "nsd3",
+        "liableCapacity" : 274877906944
+      }, {
+        "nsdName" : "nsd4",
+        "liableCapacity" : 274877906944
+      } ]
+    }
+  },
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

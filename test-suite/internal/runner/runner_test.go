@@ -36,11 +36,11 @@ func TestRun(t *testing.T) {
 	}
 }
 
-func TestSaveSampleWritesOnce(t *testing.T) {
+func TestSaveResponseWritesOnce(t *testing.T) {
 	dir := t.TempDir()
-	e := &Env{SampleDir: dir}
+	e := &Env{ResponsesDir: dir}
 
-	e.SaveSample("cluster.get.ok", 200, []byte(`{"v":1,"secretKey":"s3cr3t"}`))
+	e.SaveResponse("cluster.get.ok", 200, []byte(`{"v":1,"secretKey":"s3cr3t"}`))
 	path := filepath.Join(dir, "cluster.get.ok.200.json")
 	got, err := os.ReadFile(path)
 	if err != nil {
@@ -50,11 +50,11 @@ func TestSaveSampleWritesOnce(t *testing.T) {
 		t.Errorf("secret saved: %s", got)
 	}
 
-	e.SaveSample("cluster.get.ok", 200, []byte(`{"v":2}`)) // a later run must not change the baseline
+	e.SaveResponse("cluster.get.ok", 200, []byte(`{"v":2}`)) // a later run must not change the baseline
 	again, _ := os.ReadFile(path)
 	if string(again) != string(got) {
-		t.Errorf("sample overwritten: %s -> %s", got, again)
+		t.Errorf("recorded response overwritten: %s -> %s", got, again)
 	}
 
-	(&Env{}).SaveSample("x", 200, []byte(`{}`)) // SampleDir empty: no-op, no panic
+	(&Env{}).SaveResponse("x", 200, []byte(`{}`)) // ResponsesDir empty: no-op, no panic
 }

@@ -69,9 +69,10 @@ func rawJSON(b []byte) json.RawMessage {
 	return s
 }
 
-// Client talks to one GUI endpoint. Paths are relative to /scalemgmt/v2.
+// Client talks to one REST endpoint. Paths are relative to BasePath.
 type Client struct {
 	BaseURL  string // https://host:port
+	BasePath string // API prefix from the manifest, e.g. /scalemgmt/v2; New sets the GUI v2 default
 	User     string
 	Password string
 	HTTP     *http.Client
@@ -85,11 +86,14 @@ type Client struct {
 	MaxPolls int
 }
 
+// DefaultBasePath is the GUI REST API v2 prefix, used until the manifest sets another one.
+const DefaultBasePath = "/scalemgmt/v2"
+
 // New builds a client; insecure skips TLS verification.
 func New(baseURL, user, password string, insecure bool) *Client {
 	tr := &http.Transport{TLSClientConfig: &tls.Config{MinVersion: tls.VersionTLS12, InsecureSkipVerify: insecure}} //nolint:gosec
 	return &Client{
-		BaseURL: strings.TrimRight(baseURL, "/"), User: user, Password: password,
+		BaseURL: strings.TrimRight(baseURL, "/"), BasePath: DefaultBasePath, User: user, Password: password,
 		HTTP:     &http.Client{Transport: tr, Timeout: 60 * time.Second},
 		PollBase: 2 * time.Second, PollMax: 16 * time.Second, MaxPolls: 60,
 	}
@@ -143,7 +147,7 @@ func (c *Client) Do(ctx context.Context, method, path string, body any) (int, []
 }
 
 func (c *Client) send(ctx context.Context, method, path string, rd io.Reader, hasBody bool) (int, []byte, error) {
-	req, err := http.NewRequestWithContext(ctx, method, c.BaseURL+"/scalemgmt/v2"+path, rd)
+	req, err := http.NewRequestWithContext(ctx, method, c.BaseURL+c.BasePath+path, rd)
 	if err != nil {
 		return 0, nil, err
 	}

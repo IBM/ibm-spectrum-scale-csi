@@ -1,0 +1,13 @@
+{
+  "nodeclasses" : [ {
+    "nodeclassName" : "gatewayNodes",
+    "type" : "SYSTEM",
+    "memberNodes" : [ "scale-cluster-1-worker-1.fyre.ibm.com" ],
+    "memberClasses" : [ ],
+    "allMembers" : [ "scale-cluster-1-worker-1.fyre.ibm.com" ]
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

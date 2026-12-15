@@ -1,0 +1,14 @@
+{
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  },
+  "storagePool" : [ {
+    "storagePoolName" : "system",
+    "filesystemName" : "fs1",
+    "totalDataInKB" : 536870912,
+    "freeDataInKB" : 532852736,
+    "totalMetaInKB" : 536870912,
+    "freeMetaInKB" : 532881408
+  } ]
+}

@@ -1,0 +1,63 @@
+{
+  "_comment" : "TRIMMED real GUI response (18 items -> 6). Kept: a NODE item, a NIC item with parentName, a FILESYSTEM child, the GPFS item in state TIPS with non-empty reasons, a NODE item in state TIPS, and one more HEALTHY NODE item.",
+  "states" : [ {
+    "activeSince" : "2026-11-23 13:57:33,705",
+    "component" : "NETWORK",
+    "entityName" : "scale-cluster-1-worker-1.fyre.ibm.com",
+    "entityType" : "NODE",
+    "oid" : 3,
+    "reasons" : [ ],
+    "reportingNode" : "scale-cluster-1-worker-1.fyre.ibm.com",
+    "state" : "HEALTHY"
+  }, {
+    "activeSince" : "2026-11-23 13:57:33,718",
+    "component" : "NETWORK",
+    "entityName" : "eth0",
+    "entityType" : "NIC",
+    "oid" : 4,
+    "parentName" : "scale-cluster-1-worker-1.fyre.ibm.com",
+    "reasons" : [ ],
+    "reportingNode" : "scale-cluster-1-worker-1.fyre.ibm.com",
+    "state" : "HEALTHY"
+  }, {
+    "activeSince" : "2026-11-23 14:01:33,301",
+    "component" : "FILESYSTEM",
+    "entityName" : "fs1",
+    "entityType" : "FILESYSTEM",
+    "oid" : 36,
+    "reasons" : [ ],
+    "reportingNode" : "scale-cluster-1-worker-1.fyre.ibm.com",
+    "state" : "HEALTHY"
+  }, {
+    "activeSince" : "2026-11-23 14:12:33,558",
+    "component" : "GPFS",
+    "entityName" : "scale-cluster-1-worker-1.fyre.ibm.com",
+    "entityType" : "NODE",
+    "oid" : 34,
+    "reasons" : [ "There are fewer quorum nodes than the recommended (>=3) for the current cluster size of 3 nodes.", "No tiebreaker disk is defined with an even number of quorum nodes." ],
+    "reportingNode" : "scale-cluster-1-worker-1.fyre.ibm.com",
+    "state" : "TIPS"
+  }, {
+    "activeSince" : "2026-12-02 02:45:41,532",
+    "component" : "AFM",
+    "entityName" : "scale-cluster-1-worker-1.fyre.ibm.com",
+    "entityType" : "NODE",
+    "oid" : 59,
+    "reasons" : [ ],
+    "reportingNode" : "scale-cluster-1-worker-1.fyre.ibm.com",
+    "state" : "HEALTHY"
+  }, {
+    "activeSince" : "2026-12-02 02:46:03,504",
+    "component" : "NODE",
+    "entityName" : "scale-cluster-1-worker-1.fyre.ibm.com",
+    "entityType" : "NODE",
+    "oid" : 63,
+    "reasons" : [ ],
+    "reportingNode" : "scale-cluster-1-worker-1.fyre.ibm.com",
+    "state" : "TIPS"
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

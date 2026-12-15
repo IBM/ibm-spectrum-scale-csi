@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # READ-ONLY capture of real GUI v2 responses, used to pin the contract in
-# manifest/endpoints.yaml (field names, JSON types, error text, job id wire name).
+# manifest/gui-apis.yaml (field names, JSON types, error text, job id wire name).
 #
 # Only HTTP GET is issued. Nothing is created, changed or deleted on the cluster.
 #
@@ -8,10 +8,10 @@
 #   TS_URL=https://gui.example.com TS_USER=admin TS_PASSWORD=... \
 #   TS_FS=fs1 [TS_FILESET=existing-fileset] [TS_SNAPSHOT=existing-snap] \
 #   [TS_NODE=gpfs-node-admin-name] [TS_DIR=relative/dir/in/fs] \
-#   ./capture-samples.sh [outdir]
+#   ./capture-gui-responses.sh [outdir]
 #
 # TS_FILESET / TS_SNAPSHOT / TS_NODE / TS_DIR are optional: without them the
-# corresponding positive samples are skipped (negative samples still run).
+# corresponding positive responses are skipped (negative responses still run).
 # TLS: set TS_INSECURE=1 to skip verification, or TS_CACERT=/path/ca.pem.
 # The password is passed to curl through a config file on a pipe, never on argv.
 # Output files are plain JSON/text; review before sharing (they contain host/cluster names).
@@ -19,7 +19,7 @@ set -u
 
 : "${TS_URL:?set TS_URL}"; : "${TS_USER:?set TS_USER}"; : "${TS_PASSWORD:?set TS_PASSWORD}"
 : "${TS_FS:?set TS_FS (filesystem name)}"
-OUT="${1:-./gui-samples}"
+OUT="${1:-./gui-apis/responses}"
 BASE="${TS_URL%/}/scalemgmt/v2"
 mkdir -p "$OUT"
 
@@ -41,7 +41,7 @@ get() {
 : > "$OUT/_index.txt"
 NOSUCH="csits-nosuch-$$"
 
-# ---- positive samples (shape + types) --------------------------------------
+# ---- positive responses (shape + types) --------------------------------------
 get cluster                    "/cluster"
 get config                     "/config"
 get info                       "/info"
@@ -59,7 +59,7 @@ get filesets_afm               "/filesystems/$TS_FS/filesets?fields=afm&filter=c
 get filesets_csi_independent   "/filesystems/$TS_FS/filesets?filter=config.isInodeSpaceOwner=true,config.comment='''Fileset%20created%20by%20IBM%20Container%20Storage%20Interface%20driver.*'''"
 get filesets_inodespace_0      "/filesystems/$TS_FS/filesets?filter=config.inodeSpace=0"
 get filesets_by_id_0           "/filesystems/$TS_FS/filesets?filter=config.id=0"
-get jobs_recent                "/jobs?fields=:all:"          # shows jobs[] shape incl. jobId wire name, FAILED/COMPLETED samples
+get jobs_recent                "/jobs?fields=:all:"          # shows jobs[] shape incl. jobId wire name, FAILED/COMPLETED responses
 if [ -n "${TS_NODE:-}" ]; then
   get node_health            "/nodes/$TS_NODE/health/states?filter=state=HEALTHY,entityType=NODE,component=GPFS"
 fi
@@ -80,7 +80,7 @@ if [ -n "${TS_DIR:-}" ]; then
   [ -n "$JID" ] && { sleep 3; get directory_stat_job "/jobs/$JID?fields=:all:"; }
 fi
 
-# ---- negative samples (error text CSI matches) -----------------------------
+# ---- negative responses (error text CSI matches) -----------------------------
 get err_filesystem_missing     "/filesystems/$NOSUCH"
 get err_fileset_missing        "/filesystems/$TS_FS/filesets/$NOSUCH"
 get err_snapshot_missing       "/filesystems/$TS_FS/filesets/${TS_FILESET:-$NOSUCH}/snapshots/$NOSUCH"

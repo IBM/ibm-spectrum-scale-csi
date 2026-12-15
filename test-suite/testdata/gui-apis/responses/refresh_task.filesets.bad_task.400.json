@@ -1,0 +1,6 @@
+{
+  "status" : {
+    "code" : 400,
+    "message" : "Input validation failed: No enum constant com.ibm.fscc.common.newscheduler.RefreshTaskIds.NOSUCHTASK"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "jobs" : [ {
+    "jobId" : 1000000000057,
+    "status" : "RUNNING",
+    "submitted" : "2026-12-10 14:58:47,909",
+    "completed" : "N/A",
+    "runtime" : 9,
+    "request" : {
+      "type" : "DELETE",
+      "url" : "/scalemgmt/v2/filesystems/fs1/filesets/csits-20261210t225709/snapshots/csits-snap"
+    },
+    "result" : { },
+    "pids" : [ ]
+  } ],
+  "status" : {
+    "code" : 202,
+    "message" : "The request was accepted for processing."
+  }
+}

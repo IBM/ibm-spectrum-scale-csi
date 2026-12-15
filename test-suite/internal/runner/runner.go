@@ -38,25 +38,25 @@ type Env struct {
 	cur       []gui.Exchange // exchanges of the case that is running
 	Out       io.Writer      // live log; set by Run from Options.Out (may be nil)
 
-	SampleDir string // when set, a real GUI response is saved here as <name>.<http>.json the first time only
+	ResponsesDir string // when set, a real GUI response is saved here as <name>.<http>.json the first time only
 }
 
-// SaveSample stores one real GUI response body as <SampleDir>/<name>.<code>.json, once.
+// SaveResponse stores one real GUI response body as <ResponsesDir>/<name>.<code>.json, once.
 // An existing file is the recorded baseline and is never overwritten, so later runs (for example
 // against a newer GUI) do not change it. Secrets are masked. A write error is logged, never fails the case.
-func (e *Env) SaveSample(name string, code int, body []byte) {
-	if e.SampleDir == "" {
+func (e *Env) SaveResponse(name string, code int, body []byte) {
+	if e.ResponsesDir == "" {
 		return
 	}
-	path := filepath.Join(e.SampleDir, fmt.Sprintf("%s.%d.json", name, code))
-	if err := os.MkdirAll(e.SampleDir, 0o755); err != nil { //nolint:gosec // sample files are not secret
-		e.Logf("could not save sample %s: %v", path, err)
+	path := filepath.Join(e.ResponsesDir, fmt.Sprintf("%s.%d.json", name, code))
+	if err := os.MkdirAll(e.ResponsesDir, 0o755); err != nil { //nolint:gosec // recorded response files are not secret
+		e.Logf("could not save response %s: %v", path, err)
 		return
 	}
 	// O_EXCL: create only if absent, atomically.
-	f, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644) //nolint:gosec // sample files are not secret
+	f, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644) //nolint:gosec // recorded response files are not secret
 	if errors.Is(err, os.ErrExist) {
-		e.Logf("sample %s already exists, kept as is", path)
+		e.Logf("recorded response %s already exists, kept as is", path)
 		return
 	}
 	if err == nil {
@@ -66,10 +66,10 @@ func (e *Env) SaveSample(name string, code int, body []byte) {
 		}
 	}
 	if err != nil {
-		e.Logf("could not save sample %s: %v", path, err)
+		e.Logf("could not save response %s: %v", path, err)
 		return
 	}
-	e.Logf("saved new sample %s", path)
+	e.Logf("saved new response %s", path)
 }
 
 // Logf writes one indented step line to the live log, if enabled.

@@ -1,0 +1,70 @@
+{
+  "filesets" : [ {
+    "config" : {
+      "comment" : "Fileset created by IBM Container Storage Interface driver",
+      "isInodeSpaceOwner" : true
+    },
+    "filesetName" : "spectrum-scale-csi-volume-store",
+    "filesystemName" : "fs1"
+  }, {
+    "config" : {
+      "comment" : "Fileset created by IBM Container Storage Interface driver for PVC [ scale-fset-pvc ] in the namespace [ ibm-spectrum-scale-csi-driver ]",
+      "isInodeSpaceOwner" : true
+    },
+    "filesetName" : "pvc-73846723-ac4f-4bfc-96f0-7440e7c8fc6b",
+    "filesystemName" : "fs1"
+  }, {
+    "config" : {
+      "comment" : "Fileset created by IBM Container Storage Interface driver for PVC [ scale-fset-pvc-1 ] in the namespace [ ibm-spectrum-scale-csi-driver ]",
+      "isInodeSpaceOwner" : true
+    },
+    "filesetName" : "pvc-2ca1d592-e5db-4c1b-852c-f4fa9ff7371a",
+    "filesystemName" : "fs1"
+  }, {
+    "config" : {
+      "comment" : "Fileset created by IBM Container Storage Interface driver for PVC [ scale-fset-pvc-3 ] in the namespace [ ibm-spectrum-scale-csi-driver ]",
+      "isInodeSpaceOwner" : true
+    },
+    "filesetName" : "pvc-7493ca22-5749-47e9-9090-330712bb4378",
+    "filesystemName" : "fs1"
+  }, {
+    "config" : {
+      "comment" : "Fileset created by IBM Container Storage Interface driver for PVC [ scale-fset-pvc-2 ] in the namespace [ ibm-spectrum-scale-csi-driver ]",
+      "isInodeSpaceOwner" : true
+    },
+    "filesetName" : "pvc-4b0af753-2b16-44aa-9be2-9b8fab2c2d72",
+    "filesystemName" : "fs1"
+  }, {
+    "config" : {
+      "comment" : "Fileset created by IBM Container Storage Interface driver for PVC [ scale-fset-pvc-4 ] in the namespace [ ibm-spectrum-scale-csi-driver ]",
+      "isInodeSpaceOwner" : true
+    },
+    "filesetName" : "pvc-abee11b5-298d-4b79-b62c-59a94ec79410",
+    "filesystemName" : "fs1"
+  }, {
+    "config" : {
+      "comment" : "Fileset created by IBM Container Storage Interface driver for PVC [ scale-fset-pvc-5 ] in the namespace [ ibm-spectrum-scale-csi-driver ]",
+      "isInodeSpaceOwner" : true
+    },
+    "filesetName" : "pvc-29386ef8-00b5-44c7-af9f-9a4c978f39d5",
+    "filesystemName" : "fs1"
+  }, {
+    "config" : {
+      "comment" : "Fileset created by IBM Container Storage Interface driver for PVC [ scale-fset-pvc ] in the namespace [ ibm-spectrum-scale-csi-driver ]",
+      "isInodeSpaceOwner" : true
+    },
+    "filesetName" : "pvc-e4dc990f-f907-4e70-886b-c310176f2bc7",
+    "filesystemName" : "fs1"
+  }, {
+    "config" : {
+      "comment" : "Fileset created by IBM Container Storage Interface driver.",
+      "isInodeSpaceOwner" : true
+    },
+    "filesetName" : "csits-manual-01",
+    "filesystemName" : "fs1"
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "_comment" : "Captured live (curl on the cluster master): GET /scalemgmt/v2/filesystems/fs1/partition/csi-defaultRule and the same on fs2 both returned this body with HTTP 404. The route is not served by this GUI; it is not a missing-partition error.",
+  "status" : {
+    "code" : 404,
+    "message" : "The requested URL was not found."
+  }
+}

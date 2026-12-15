@@ -1,0 +1,25 @@
+{
+  "jobs" : [ {
+    "jobId" : 1000000000082,
+    "status" : "FAILED",
+    "submitted" : "2026-12-10 15:04:57,137",
+    "completed" : "2026-12-10 15:04:57,362",
+    "runtime" : 225,
+    "request" : {
+      "type" : "PUT",
+      "url" : "/scalemgmt/v2/filesystems/fs1/directoryCopy/csits-20261210t230301%2Fcsits-dir"
+    },
+    "result" : {
+      "progress" : [ ],
+      "commands" : [ ],
+      "stdout" : [ ],
+      "stderr" : [ "EFSSG0264C The path /ibm/fs1/csits-20261210t230301/csits-copy-dir does not exist." ],
+      "exitCode" : 6
+    },
+    "pids" : [ ]
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

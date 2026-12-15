@@ -1,4 +1,4 @@
-// Package manifest loads manifest/endpoints.yaml, the contract the suite checks the GUI against.
+// Package manifest loads manifest/gui-apis.yaml, the contract the suite checks the GUI against.
 package manifest
 
 import (
@@ -19,15 +19,15 @@ type Field struct {
 
 // Scenario is one distinct response an endpoint can produce; it is one test case.
 type Scenario struct {
-	Name    string         `yaml:"name"`
-	HTTP    int            `yaml:"http"`
-	Kind    string         `yaml:"kind"`
-	Trigger string         `yaml:"trigger"`
-	Sample  string         `yaml:"sample"`
-	File    string         `yaml:"file"` // sample file name when it differs from <id>.<name>.<http>.json
-	Match   string         `yaml:"match"`
-	Where   string         `yaml:"where"`
-	Expect  map[string]any `yaml:"expect"`
+	Name     string         `yaml:"name"`
+	HTTP     int            `yaml:"http"`
+	Kind     string         `yaml:"kind"`
+	Trigger  string         `yaml:"trigger"`
+	Response string         `yaml:"response"`
+	File     string         `yaml:"file"` // recorded response file name when it differs from <id>.<name>.<http>.json
+	Match    string         `yaml:"match"`
+	Where    string         `yaml:"where"`
+	Expect   map[string]any `yaml:"expect"`
 }
 
 // Endpoint is one REST call the CSI driver (or the suite) makes.
@@ -46,9 +46,10 @@ type Endpoint struct {
 
 // Manifest is the whole file.
 type Manifest struct {
-	Version   int        `yaml:"version"`
-	BasePath  string     `yaml:"base_path"`
-	Endpoints []Endpoint `yaml:"endpoints"`
+	Version    int        `yaml:"version"`
+	APIVersion string     `yaml:"api_version"` // v2 for the GUI REST API, v3 for the Scale REST API
+	BasePath   string     `yaml:"base_path"`   // URL prefix of every endpoint path, e.g. /scalemgmt/v2
+	Endpoints  []Endpoint `yaml:"endpoints"`
 }
 
 var knownTypes = map[string]bool{
@@ -73,6 +74,9 @@ func Load(path string) (*Manifest, error) {
 }
 
 func (m *Manifest) validate() error {
+	if m.BasePath == "" || m.BasePath[0] != '/' {
+		return fmt.Errorf("base_path must be set and start with /, got %q", m.BasePath)
+	}
 	ids := map[string]bool{}
 	for i := range m.Endpoints {
 		e := &m.Endpoints[i]

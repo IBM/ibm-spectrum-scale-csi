@@ -22,9 +22,9 @@ func TestExampleFileHasEveryKeyAndEmptyMeansDefault(t *testing.T) {
 	}
 	// Every json tag of File and its sections must appear in the example.
 	for _, key := range []string{
-		`"gui"`, `"url"`, `"user"`, `"password"`, `"insecure_skip_verify"`, `"filesystem"`, `"nodeclass"`, `"manifest"`,
+		`"api"`, `"gui"`, `"url"`, `"user"`, `"password"`, `"insecure_skip_verify"`, `"filesystem"`, `"nodeclass"`, `"manifest"`,
 		`"filter"`, `"case_timeout"`, `"caps"`, `"output"`, `"quiet"`, `"debug"`, `"report_dir"`, `"no_report"`,
-		`"samples_dir"`, `"no_samples"`, `"junit"`, `"json"`, `"mount_test"`, `"enabled"`, `"node"`, `"cos"`,
+		`"responses_dir"`, `"record_responses"`, `"junit"`, `"json"`, `"mount_test"`, `"enabled"`, `"node"`, `"cos"`,
 		`"endpoint"`, `"bucket"`, `"access_key"`, `"secret_key"`, `"gateway_node"`, `"mode"`,
 	} {
 		if !strings.Contains(string(raw), key) {
@@ -39,7 +39,7 @@ func TestExampleFileHasEveryKeyAndEmptyMeansDefault(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if st.NodeClass != DefaultNodeClass || st.Manifest != DefaultManifest || st.CaseTimeout != DefaultTimeout ||
+	if st.NodeClass != DefaultNodeClass || st.Manifest != DefaultManifest(APIGUI) || st.CaseTimeout != DefaultTimeout ||
 		st.ReportDir != DefaultReportDir || st.COS.Mode != DefaultCOSMode {
 		t.Errorf("empty values must fall back to the defaults: %+v", st)
 	}
@@ -52,8 +52,8 @@ func TestNonEmptyFileValuesAreUsed(t *testing.T) {
 	f := base()
 	f.NodeClass, f.Manifest, f.Filter, f.CaseTimeout = "myclass", "m.yaml", "^fileset", "90s"
 	f.Caps = []string{"auth_negative"}
-	record := false
-	f.Output = Output{Quiet: true, ReportDir: "out", SamplesDir: "smp", NoSamples: &record, JUnit: "j.xml", JSON: "s.json"}
+	record := true
+	f.Output = Output{Quiet: true, ReportDir: "out", ResponsesDir: "smp", RecordResponses: &record, JUnit: "j.xml", JSON: "s.json"}
 	f.MountTest = MountTest{Enabled: true, Node: "n1", Filesystem: "fs9"}
 	f.COS = COS{Enabled: true, Endpoint: "https://s3", Bucket: "b", AccessKey: "a", SecretKey: "s", GatewayNode: "gw", Mode: "sw"}
 	st, err := Resolve(f, Flags{Set: map[string]bool{}}, env(nil))
@@ -61,7 +61,7 @@ func TestNonEmptyFileValuesAreUsed(t *testing.T) {
 		t.Fatal(err)
 	}
 	if st.NodeClass != "myclass" || st.Manifest != "m.yaml" || st.Filter != "^fileset" || st.CaseTimeout != 90*time.Second ||
-		st.ReportDir != "out" || st.SamplesDir != "smp" || st.Junit != "j.xml" || st.JSON != "s.json" || !st.Quiet ||
+		st.ReportDir != "out" || st.ResponsesDir != "smp" || st.Junit != "j.xml" || st.JSON != "s.json" || !st.Quiet ||
 		!st.MountTest || st.MountNode != "n1" || st.MountFS != "fs9" ||
 		!st.COS.Enabled || st.COS.Endpoint != "https://s3" || st.COS.Mode != "sw" || st.COS.GatewayNode != "gw" ||
 		len(st.Caps) != 1 || st.Caps[0] != "auth_negative" {
@@ -85,55 +85,55 @@ func TestPrecedenceFlagThenEnvThenFile(t *testing.T) {
 func TestEmptyFlagSwitchesOutputOff(t *testing.T) {
 	f := base()
 	f.Output.ReportDir = "out"
-	st, err := Resolve(f, Flags{ReportDir: "", SamplesDir: "", Set: map[string]bool{"report-dir": true, "samples-dir": true}}, env(nil))
+	st, err := Resolve(f, Flags{ReportDir: "", ResponsesDir: "", Set: map[string]bool{"report-dir": true, "responses-dir": true}}, env(nil))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if st.ReportDir != "" || st.SamplesDir != "" {
-		t.Errorf("--report-dir \"\" and --samples-dir \"\" must turn the outputs off: %+v", st)
+	if st.ReportDir != "" || st.ResponsesDir != "" {
+		t.Errorf("--report-dir \"\" and --responses-dir \"\" must turn the outputs off: %+v", st)
 	}
 }
 
-func TestNoReportAndNoSamplesInFile(t *testing.T) {
+func TestNoReportAndNoRecordingInFile(t *testing.T) {
 	f := base()
-	off := true
-	f.Output.NoReport, f.Output.NoSamples = true, &off
+	off := false
+	f.Output.NoReport, f.Output.RecordResponses = true, &off
 	st, _ := Resolve(f, Flags{Set: map[string]bool{}}, env(nil))
-	if st.ReportDir != "" || st.SamplesDir != "" {
-		t.Errorf("no_report/no_samples must turn the outputs off: %+v", st)
+	if st.ReportDir != "" || st.ResponsesDir != "" {
+		t.Errorf("no_report/record_responses=false must turn the outputs off: %+v", st)
 	}
 }
 
-func TestSamplesAreOffByDefault(t *testing.T) {
-	// key absent: no_samples defaults to true
+func TestResponsesAreNotRecordedByDefault(t *testing.T) {
+	// key absent: record_responses defaults to false
 	st, err := Resolve(base(), Flags{Set: map[string]bool{}}, env(nil))
-	if err != nil || st.SamplesDir != "" {
-		t.Fatalf("samples must not be recorded unless asked for: %v %q", err, st.SamplesDir)
+	if err != nil || st.ResponsesDir != "" {
+		t.Fatalf("GUI responses must not be recorded unless asked for: %v %q", err, st.ResponsesDir)
 	}
-	// a samples_dir alone does not switch recording on
+	// a responses_dir alone does not switch recording on
 	f := base()
-	f.Output.SamplesDir = "smp"
-	if st, _ = Resolve(f, Flags{Set: map[string]bool{}}, env(nil)); st.SamplesDir != "" {
-		t.Errorf("samples_dir without no_samples=false must stay off, got %q", st.SamplesDir)
+	f.Output.ResponsesDir = "smp"
+	if st, _ = Resolve(f, Flags{Set: map[string]bool{}}, env(nil)); st.ResponsesDir != "" {
+		t.Errorf("responses_dir without record_responses=true must stay off, got %q", st.ResponsesDir)
 	}
-	// "no_samples": false switches recording on, in the default directory
-	no := false
+	// "record_responses": true switches recording on, in the default directory
+	yes := true
 	f = base()
-	f.Output.NoSamples = &no
-	if st, _ = Resolve(f, Flags{Set: map[string]bool{}}, env(nil)); st.SamplesDir != DefaultSamplesDir {
-		t.Errorf("no_samples=false must record into %s, got %q", DefaultSamplesDir, st.SamplesDir)
+	f.Output.RecordResponses = &yes
+	if st, _ = Resolve(f, Flags{Set: map[string]bool{}}, env(nil)); st.ResponsesDir != DefaultResponsesDir(APIGUI) {
+		t.Errorf("record_responses=true must record into %s, got %q", DefaultResponsesDir(APIGUI), st.ResponsesDir)
 	}
-	// a typed --samples-dir switches it on although the file leaves it off
-	if st, _ = Resolve(base(), Flags{SamplesDir: "mine", Set: map[string]bool{"samples-dir": true}}, env(nil)); st.SamplesDir != "mine" {
-		t.Errorf("--samples-dir must switch recording on, got %q", st.SamplesDir)
+	// a typed --responses-dir switches it on although the file leaves it off
+	if st, _ = Resolve(base(), Flags{ResponsesDir: "mine", Set: map[string]bool{"responses-dir": true}}, env(nil)); st.ResponsesDir != "mine" {
+		t.Errorf("--responses-dir must switch recording on, got %q", st.ResponsesDir)
 	}
 }
 
-func TestNoSamplesAcceptsNullAndAbsent(t *testing.T) {
-	for _, body := range []string{`{"output":{}}`, `{"output":{"no_samples":null}}`} {
+func TestRecordResponsesAcceptsNullAndAbsent(t *testing.T) {
+	for _, body := range []string{`{"output":{}}`, `{"output":{"record_responses":null}}`} {
 		c, err := Load(write(t, body, 0o600))
-		if err != nil || c.Output.NoSamples != nil {
-			t.Errorf("%s: want nil (= default true), got %v %v", body, c, err)
+		if err != nil || c.Output.RecordResponses != nil {
+			t.Errorf("%s: want nil (= default false), got %v %v", body, c, err)
 		}
 	}
 }
@@ -151,5 +151,28 @@ func TestResolveErrors(t *testing.T) {
 	f.CaseTimeout = "soon"
 	if _, err := Resolve(f, Flags{Set: map[string]bool{}}, env(nil)); err == nil || !strings.Contains(err.Error(), "case_timeout") {
 		t.Errorf("a malformed timeout must be an error, got %v", err)
+	}
+}
+
+func TestAPISelectsPerAPIDefaults(t *testing.T) {
+	yes := true
+	for _, c := range []struct{ file, flag, env, want string }{
+		{"", "", "", APIGUI}, {"scale", "", "", APIScale}, {"scale", "gui", "", APIGUI}, {"gui", "", "scale", APIScale},
+	} {
+		f := base()
+		f.API = c.file
+		f.Output.RecordResponses = &yes
+		st, err := Resolve(f, Flags{API: c.flag, Set: map[string]bool{}}, env(map[string]string{"TS_API": c.env}))
+		if err != nil || st.API != c.want {
+			t.Fatalf("%+v: api=%q err=%v", c, st.API, err)
+		}
+		if st.Manifest != "manifest/"+c.want+"-apis.yaml" || st.ResponsesDir != "testdata/"+c.want+"-apis/responses" {
+			t.Errorf("%+v: wrong per-API defaults: %q %q", c, st.Manifest, st.ResponsesDir)
+		}
+	}
+	f := base()
+	f.API = "v3"
+	if _, err := Resolve(f, Flags{Set: map[string]bool{}}, env(nil)); err == nil {
+		t.Error("an unknown api must be rejected")
 	}
 }
