@@ -184,7 +184,7 @@ spec:
       serviceAccountName: ibm-spectrum-scale-csi-operator
       containers:
       - name: operator
-        image: quay.io/ibm-spectrum-scale/ibm-spectrum-scale-csi-operator@sha256:f42d124a6725d9f424596662d88b9fcd2c5304dfea3ef7d9934653f72d2ddb12
+        image: quay.io/ibm-spectrum-scale/ibm-spectrum-scale-csi-operator@sha256:3b76a4155e2947a7d3497b16880bcd48d54fe4be90c8d279eb63138420542b29
         args:
         - --leaderElection=true
         env:
@@ -195,7 +195,7 @@ spec:
             fieldRef:
               fieldPath: metadata.namespace
         - name: CSI_DRIVER_IMAGE
-          value: quay.io/ibm-spectrum-scale/ibm-spectrum-scale-csi-driver@sha256:af881f737ecdebd62f821e2958204b56ffb2bbd6a945bd12ba6d1e571cb3bdbc
+          value: quay.io/ibm-spectrum-scale/ibm-spectrum-scale-csi-driver@sha256:038187a8f3823490fd39b392cd93c5e9123e2c66311fcc5d66c7ea466b94bed5
         - name: CSI_SNAPSHOTTER_IMAGE
           value: registry.k8s.io/sig-storage/csi-snapshotter@sha256:42af0929bcd60a43499825c078a60ff0534e08af8fbeb283aa391be40feb9f3e
         - name: CSI_ATTACHER_IMAGE
