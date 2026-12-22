@@ -1338,6 +1338,13 @@ spec:
               driverRegistrar:
                 type: string
                 description: driverRegistrar is the Sidecar container image for the IBM Storage Scale CSI plugin pods.
+              fsGroupPolicy:
+                type: string
+                description: |-
+                  fsGroupPolicy defines whether Kubernetes changes the ownership and permissions of a volume
+                  to match the pod's fsGroup before mounting it. The value is set on the CSIDriver object
+                  when it is created. If the CSIDriver object already exists, it is not changed.
+                  If not set, the CSIDriver is created without a policy and Kubernetes uses its default, ReadWriteOnceWithFSType.
               kubeletRootDirPath:
                 type: string
                 description: kubeletRootDirPath is the path for kubelet root directory.

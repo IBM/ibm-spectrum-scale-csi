@@ -1073,6 +1073,13 @@ spec:
                 description: driverRegistrar is the Sidecar container image for the
                   IBM Storage Scale CSI plugin pods.
                 type: string
+              fsGroupPolicy:
+                description: |-
+                  fsGroupPolicy defines whether Kubernetes changes the ownership and permissions of a volume
+                  to match the pod's fsGroup before mounting it. The value is set on the CSIDriver object
+                  when it is created. If the CSIDriver object already exists, it is not changed.
+                  If not set, the CSIDriver is created without a policy and Kubernetes uses its default, ReadWriteOnceWithFSType.
+                type: string
               imagePullSecrets:
                 description: |-
                   A passthrough option that distributes an imagePullSecrets array to the
