@@ -118,3 +118,11 @@ spec:
 # root directory path.
 # ==================================================================================
 #  kubeletRootDirPath: "/var/lib/kubelet"
+
+# fsGroupPolicy defines whether Kubernetes changes the ownership and permissions of a
+# volume to match the pod's fsGroup before mounting it. Supported values are
+# "None", "File" and "ReadWriteOnceWithFSType". It is set on the CSIDriver object only
+# when the CSIDriver is created; an existing CSIDriver is not changed.
+# If not set, Kubernetes uses its default, "ReadWriteOnceWithFSType".
+# ==================================================================================
+#  fsGroupPolicy: "ReadWriteOnceWithFSType"
