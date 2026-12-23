@@ -18,6 +18,7 @@ package v1
 
 import (
 	corev1 "k8s.io/api/core/v1"
+	storagev1 "k8s.io/api/storage/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
@@ -138,6 +139,13 @@ type CSIScaleOperatorSpec struct {
 	// +kubebuilder:validation:XValidation:rule="self == '' || (size(self) == 36 && !self.startsWith('-'))",message="consistencyGroupPrefix must be either empty or exactly 36 characters and must not start with hyphen"
 	//+operator-sdk:csv:customresourcedefinitions:type=spec,displayName="Consistency Group Prefix",xDescriptors="urn:alm:descriptor:com.tectonic.ui:hidden"
 	CGPrefix string `json:"consistencyGroupPrefix,omitempty"`
+
+	// fsGroupPolicy defines whether Kubernetes changes the ownership and permissions of a volume
+	// to match the pod's fsGroup before mounting it. The value is set on the CSIDriver object
+	// when it is created. If the CSIDriver object already exists, it is not changed.
+	// If not set, the CSIDriver is created without a policy and Kubernetes uses its default, ReadWriteOnceWithFSType.
+	// +optional
+	FSGroupPolicy storagev1.FSGroupPolicy `json:"fsGroupPolicy,omitempty"`
 }
 
 // CSIScaleOperatorStatus defines the observed state of CSIScaleOperator
