@@ -1883,6 +1883,9 @@ func (s *SpectrumRestV2) StatDirectory(ctx context.Context, filesystemName strin
 		return "", fmt.Errorf("unable to stat dir %v:%v", dirName, err)
 	}
 
+	if len(jobResp.Jobs) == 0 || len(jobResp.Jobs[0].Result.Stdout) == 0 {
+		return "", fmt.Errorf("unable to stat dir %v: empty response from job", dirName)
+	}
 	statInfo := jobResp.Jobs[0].Result.Stdout[0]
 
 	return statInfo, nil

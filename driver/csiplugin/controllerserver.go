@@ -3929,6 +3929,9 @@ func (cs *ScaleControllerServer) DelSnapMetadataDir(ctx context.Context, conn co
 
 func parseStatDirInfo(statInfo string) (int, error) {
 	statSplit := strings.Split(statInfo, "\n")
+	if len(statSplit) < 3 {
+		return 0, fmt.Errorf("unexpected stat output [%s]", statInfo)
+	}
 	thirdLineSplit := strings.Split(statSplit[2], " ")
 	lenSplit := len(thirdLineSplit)
 	linkStr := strings.TrimRight(thirdLineSplit[lenSplit-1], "\n")
@@ -4103,8 +4106,10 @@ func (cs *ScaleControllerServer) DeleteSnapshot(newctx context.Context, req *csi
 					klog.Errorf("[%s] error while checking shallow copy reference path for new csi metadata path [%s] for snapshot %s: Error: %v", loggerId, shallowCopyRefPathNewMetadata, snapIdMembers.SnapName, err)
 					return nil, err
 				}
-				if deleteSnapshotOldPath && deleteSnapshotNewPath {
-					deleteSnapshot = true
+				if !(deleteSnapshotOldPath && deleteSnapshotNewPath) {
+					// reference check could not be completed, do not delete the snapshot
+					klog.Errorf("[%s] DeleteSnapshot - unable to verify shallow copy/clone reference for snapshot [%s], old path check [%t], new path check [%t]. Snapshot is not deleted", loggerId, snapIdMembers.SnapName, deleteSnapshotOldPath, deleteSnapshotNewPath)
+					return nil, status.Error(codes.Internal, fmt.Sprintf("DeleteSnapshot - unable to delete snapshot [%s] as the check for reference of shallowcopy/clone volume could not be completed", snapIdMembers.SnapName))
 				}
 			}
 			if deleteSnapshot {
