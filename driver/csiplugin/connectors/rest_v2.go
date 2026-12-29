@@ -168,8 +168,9 @@ func (s *SpectrumRestV2) AsyncJobCompletion(ctx context.Context, jobURL string) 
 	if jobQueryResponse.Jobs[0].Status == "COMPLETED" || jobQueryResponse.Jobs[0].Status == "UNKNOWN" {
 		return jobQueryResponse, nil
 	} else {
-		klog.Errorf("[%s] Async Job failed: %v", utils.GetLoggerId(ctx), jobQueryResponse)
-		return GenericResponse{}, fmt.Errorf("%v", jobQueryResponse.Jobs[0].Result.Stderr)
+		job := jobQueryResponse.Jobs[0]
+		klog.Errorf("[%s] Async Job failed: jobID: %d, status: %s, stderr: %v", utils.GetLoggerId(ctx), job.JobID, job.Status, job.Result.Stderr)
+		return GenericResponse{}, fmt.Errorf("%v", job.Result.Stderr)
 	}
 }
 
