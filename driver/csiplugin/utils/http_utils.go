@@ -87,6 +87,8 @@ func HttpExecuteUserAuth(ctx context.Context, httpClient *http.Client, requestTy
 	request.SetBasicAuth(user, password)
 
 	requestToLog := *request
+	requestToLog.Header = request.Header.Clone()
+	requestToLog.Header.Del("Authorization")
 	if strings.Contains(requestURL, BucketKeysURL) && request != nil {
 		requestToLog.Body = nil
 	}

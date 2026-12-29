@@ -64,7 +64,7 @@ func main() {
 
 	defer func() {
 		if r := recover(); r != nil {
-			klog.Infof("Recovered from panic: [%v]", r)
+			klog.Errorf("Recovered from panic: [%v]", r)
 		}
 	}()
 	if persistentLogEnabled == "ENABLED" {
