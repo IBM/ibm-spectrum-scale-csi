@@ -3,12 +3,12 @@
 Runs against a **live IBM Storage Scale REST API** and tells the API developers when a new version changes a
 response in a way that affects the CSI driver.
 
-One runner serves two APIs, chosen with `api` (or `--api`, `TS_API`):
+One runner serves two APIs, both complete, chosen with `api` (or `--api`, `TS_API`):
 
 | `api` | REST API | Base path | Manifest | Recorded responses | Status |
 | --- | --- | --- | --- | --- | --- |
-| `gui` (default) | GUI REST API v2 | `/scalemgmt/v2` | `manifest/gui-apis.yaml` | `testdata/gui-apis/responses/` | cases available |
-| `scale` | Scale REST API v3 (endpoints differ from v2) | set in its manifest | `manifest/scale-apis.yaml` | `testdata/scale-apis/responses/` | cases available |
+| `gui` (default) | GUI REST API v2 | `/scalemgmt/v2` | `manifest/gui-apis.yaml` | `testdata/gui-apis/responses/` | complete |
+| `scale` | Scale REST API v3 (endpoints differ from v2) | set in its manifest | `manifest/scale-apis.yaml` | `testdata/scale-apis/responses/` | complete: every connector function is tested or listed as having no v3 call |
 
 The base path is read from the manifest's `base_path`, so nothing in the runner is tied to `v2`.
 
@@ -30,7 +30,7 @@ There is no offline mode. The files in `testdata/gui-apis/responses/` are record
 
 ```bash
 cd test-suite
-cp env.example.json env.json      # then fill in gui.url, gui.user, gui.password, filesystem
+cp env.example.json env.json      # then fill in gui (or scale) url, user, password, and filesystem
 chmod 600 env.json                # it holds a password; it is git-ignored
 make run
 ```
@@ -42,7 +42,10 @@ Pick the API under test with `RUN_ARGS`:
 ```bash
 make run RUN_ARGS='--api gui'      # GUI REST API v2 (the default)
 make run RUN_ARGS='--api scale'    # Scale REST API v3
+make run RUN_ARGS='--api scale --filter ^scaleapi-fset'   # only some cases
 ```
+
+`--api gui` reads the `gui` block of `env.json`, `--api scale` reads the `scale` block.
 
 Without a file, everything can come from the environment:
 
@@ -92,6 +95,12 @@ Precedence: **flag > environment variable > file > default**. An unknown key is 
 | `insecure_skip_verify` | `true` skips TLS certificate checks (self-signed certificate) | `false` |
 
 Environment: `TS_URL`, `TS_USER`, `TS_PASSWORD`, `TS_INSECURE=1`, `TS_FS`, `TS_NODECLASS`, `TS_CONFIG` (path of the input file).
+
+### `scale`
+
+Used with `--api scale`. Same keys as `gui`: `url` (the Scale REST API v3 address, port `46443`, for example `https://scale.example.com:46443`), `user`, `password` and `insecure_skip_verify`.
+
+Environment: `TS_SCALE_URL`, `TS_SCALE_USER`, `TS_SCALE_PASSWORD`. `TS_INSECURE=1`, `TS_FS` and `TS_CONFIG` apply to both APIs.
 
 ### `output`
 
@@ -197,6 +206,24 @@ Only `y` or `yes` continues; anything else, including Enter, exits with code 1 b
 The suite changes the cluster while it runs (fileset, directory, symlink, snapshot, quota). Everything it creates is named `csits-<RunID>...`
 and is removed at the end, also after a failure. If a run is killed half-way, `make cleanup-stale` removes the leftover `csits-*` filesets.
 
+## What runs for the Scale API (v3)
+
+`--api scale` runs the cases in `internal/cases/scale_cases.go`, `scale_lifecycle_cases.go` and `scale_functions.go` against `manifest/scale-apis.yaml`. The manifest is endpoint based: each v3 call has its request fields, the response fields the driver reads, and its scenarios, including the error cases. The `apis:` section only maps the v2 fields to the v3 ones.
+
+| Group | What is tested |
+| --- | --- |
+| Cluster and info | cluster id and name, time zone offset, version, copy (xcp) support, gateway nodes, node class, node health, operation polling (`/operations/{id}`, also a failed operation) |
+| Filesystem and pools | list, get, find by uid, mount state, storage pools; a missing filesystem or pool |
+| Fileset life cycle | one `csits-<RunID>-lc` fileset: create, get, update, quota set and read, snapshot create, get, list and delete, copy of a directory and of a snapshot path, unlink, link, delete (also delete while linked, which has to fail) |
+| Dependent and AFM filesets | independent, dependent, AFM NFS and error scenarios of the create call |
+| AFM / COS (needs `cos`) | export map, bucket keys, COS cache fileset and its state; then removed in reverse order |
+| Functions with no v3 call | one `scaleapi-function.<name>` case each, listed last. **FAIL**: the driver needs it and v3 cannot do it (symlink create and delete, clone copy, policy partition check and set). **SKIP**: the driver does not need it (mount, unmount, refresh task, clone split, clone child) |
+
+The 5 FAIL cases are expected for now, so a clean scale run exits with `1` until v3 offers an equivalent.
+A unit test (`scale_coverage_test.go`) reads the connector interface of the driver and fails when a function is neither in the manifest nor in `scale_functions.go`.
+
+Every v3 object is named `csits-<RunID>...` and is removed at the end, also after a failure.
+
 ## The policy case
 
 `filesystem.set_policy.ok` does what the driver's `checkVolTierAndSetFilesystemPolicy` does, with the same requests:
@@ -268,7 +295,11 @@ tools/                    curl helpers to capture a GUI response by hand
 - **F5**: the route the driver calls for `filesystem.policy_partition.get` (`/filesystems/{fs}/partition/{name}`) is not served by the GUI (HTTP 404); the GUI serves `/policies/partition/{name}`.
   The case passes while the GUI keeps answering 404 and fails if that changes.
 - The unknown-field filter on `GET /filesets` returns HTTP 200 with an empty list, unlike `/filesystems` and `/quotas`, which return 400. The manifest records the observed behaviour.
-- The AFM/COS cases were built from the driver code and have not been run against a real object store.
+- The GUI AFM/COS cases were built from the driver code and have not been run against a real object store. The Scale (v3) AFM/COS cases have been run against a live cluster with an S3 endpoint.
+- **Scale API (v3) gaps** (the driver needs these, v3 cannot do them): symlink create and delete, clone copy (`xcp:enable` has no clone flag, so a copy from a snapshot path is a full copy), and the policy partition check and set (v3 replaces the whole policy). They show as FAIL in every scale run.
+- v3 `GET /filesystems/{fs}` has no local/remote `type` field; the driver reads it.
+- v3 has no server side filter on fileset or quota lists (the quota filter also matches user and group entries); callers filter on the client. A v3 quota limit is plain bytes, a unit suffix is HTTP 400.
+- The v3 COS cache fileset call fails with `verify_keys` and `tmpdir`, which the v2 call accepts; the suite leaves them out.
 - `routes.served`, `cross_checks`, `info.paths` route checks and the `http.*` cases described in the manifest header are not implemented.
 
 ## Adding a case
@@ -282,10 +313,10 @@ Cases live in `internal/cases/`. The helpers in `helpers.go` cover the common sh
 
 Add the scenario to the endpoint in the manifest, register the case in `All()`, and run `make test` and a live `make run`.
 
-## Adding the Scale API (v3)
+## Adding a case for the Scale API (v3)
 
-1. Write `manifest/scale-apis.yaml` in the same format as `gui-apis.yaml`, with `api_version: v3` and the v3 `base_path`.
-2. Write the cases in `internal/cases` and return them from `cases.ForAPI("scale")`.
-3. Run with `--api scale`. Recorded responses then go to `testdata/scale-apis/responses/`.
+1. Add the endpoint (method, path, `csi_functions`, `request_fields`, `response_fields`, `scenarios`) to `manifest/scale-apis.yaml`. A call that answers with an operation is `async: true`; a failed operation is HTTP 200 with `kind: async_failed` and `expect: {metadata.status: FAILED, error.httpcode: ..., error.status: ...}`.
+2. Write the case in `internal/cases/scale_cases.go` or `scale_lifecycle_cases.go`. `simple` sends one request, `opCase` / `opStep` wait for the operation, `rawOp` is for set-up and clean-up without a check.
+3. Add the call to `ScaleAll()` and run `make test` and `make run RUN_ARGS='--api scale'`. Recorded responses go to `testdata/scale-apis/responses/` when recording is on.
 
-The client, the checker, the report writers and the recording code are shared and need no change.
+The client, the checker, the report writers and the recording code are shared with the GUI API.
