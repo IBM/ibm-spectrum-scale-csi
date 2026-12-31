@@ -8,7 +8,7 @@ One runner serves two APIs, chosen with `api` (or `--api`, `TS_API`):
 | `api` | REST API | Base path | Manifest | Recorded responses | Status |
 | --- | --- | --- | --- | --- | --- |
 | `gui` (default) | GUI REST API v2 | `/scalemgmt/v2` | `manifest/gui-apis.yaml` | `testdata/gui-apis/responses/` | cases available |
-| `scale` | Scale REST API v3 (endpoints differ from v2) | set in its manifest | `manifest/scale-apis.yaml` | `testdata/scale-apis/responses/` | no cases yet; the run stops with a clear message |
+| `scale` | Scale REST API v3 (endpoints differ from v2) | set in its manifest | `manifest/scale-apis.yaml` | `testdata/scale-apis/responses/` | cases available |
 
 The base path is read from the manifest's `base_path`, so nothing in the runner is tied to `v2`.
 
@@ -36,6 +36,13 @@ make run
 ```
 
 `make run` reads `./env.json`, runs every case that is on by default, and writes a timestamped report to `reports/`.
+
+Pick the API under test with `RUN_ARGS`:
+
+```bash
+make run RUN_ARGS='--api gui'      # GUI REST API v2 (the default)
+make run RUN_ARGS='--api scale'    # Scale REST API v3
+```
 
 Without a file, everything can come from the environment:
 
