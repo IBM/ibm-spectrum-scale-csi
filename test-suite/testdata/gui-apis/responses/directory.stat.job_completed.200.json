@@ -1,0 +1,25 @@
+{
+  "jobs" : [ {
+    "jobId" : 1000000000053,
+    "status" : "COMPLETED",
+    "submitted" : "2026-12-10 14:58:32,074",
+    "completed" : "2026-12-10 14:58:32,271",
+    "runtime" : 197,
+    "request" : {
+      "type" : "GET",
+      "url" : "/scalemgmt/v2/filesystems/fs1/directory/csits-20261210t225709%2Fcsits-dir"
+    },
+    "result" : {
+      "progress" : [ ],
+      "commands" : [ "/usr/bin/stat '/ibm/fs1/csits-20261210t225709/csits-dir' " ],
+      "stdout" : [ "info:   File: /ibm/fs1/csits-20261210t225709/csits-dir\n  Size: 4096      \tBlocks: 1          IO Block: 262144 directory\nDevice: 2dh/45d\tInode: 230400      Links: 2\nAccess: (0755/drwxr-xr-x)  Uid: (    0/    root)   Gid: (    0/    root)\nAccess: 2026-12-10 14:58:29.795141758 -0800\nModify: 2026-12-10 14:58:29.595030000 -0800\nChange: 2026-12-10 14:58:30.111388000 -0800\n Birth: -\n" ],
+      "stderr" : [ ],
+      "exitCode" : 0
+    },
+    "pids" : [ ]
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

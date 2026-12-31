@@ -1,0 +1,35 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/filesystems/fs1/filesets/root/usage   # long-running: then poll GET /operations/<url-encoded name> until done",
+  "http_status": 200,
+  "kind": "lro",
+  "response": {
+    "name": "MTo2YzZkZWJkMS0xMDliLTQ1ZjItYmZiOS0wOWE4M2UzOTNiZWU=",
+    "metadata": {
+      "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+      "job_id": "MTo2YzZkZWJkMS0xMDliLTQ1ZjItYmZiOS0wOWE4M2UzOTNiZWU=",
+      "operation_details": {
+        "@type": "type.googleapis.com/fileset.v3.GetUsageRequest",
+        "filesystem": "fs1",
+        "fileset_name": "root",
+        "view": "USAGE_VIEW_UNSPECIFIED"
+      },
+      "status": "DONE",
+      "check_point": "",
+      "request_time": "2026-12-17T20:00:40.079338492Z",
+      "completion_time": "2026-12-17T20:00:41.039290806Z",
+      "last_update_time": "2026-12-17T20:00:41.039290806Z",
+      "output": "",
+      "domain_ids": [
+        0
+      ]
+    },
+    "done": true,
+    "response": {
+      "@type": "type.googleapis.com/fileset.v3.FilesetUsage",
+      "fileset_name": "root",
+      "status": "FILESETSTATUS_LINKED",
+      "path": "/ibm/fs1",
+      "data_in_kb": "1318912KiB"
+    }
+  }
+}

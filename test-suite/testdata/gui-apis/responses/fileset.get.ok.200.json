@@ -1,0 +1,34 @@
+{
+  "filesets" : [ {
+    "config" : {
+      "comment" : "Fileset created by IBM Container Storage Interface driver.",
+      "created" : "2026-12-02 04:11:35,000",
+      "iamMode" : "off",
+      "id" : 9,
+      "inodeSpace" : 9,
+      "inodeSpaceMask" : 7680,
+      "isInodeSpaceOwner" : true,
+      "maxNumInodes" : 100352,
+      "oid" : 11,
+      "parentId" : 0,
+      "path" : "/ibm/fs1/csits-manual-01",
+      "permissionChangeMode" : "chmodAndSetacl",
+      "rootInode" : 4718595,
+      "snapId" : 0,
+      "status" : "Linked"
+    },
+    "filesetName" : "csits-manual-01",
+    "filesystemName" : "fs1",
+    "usage" : {
+      "allocatedInodes" : 10240,
+      "inodeSpaceFreeInodes" : 0,
+      "inodeSpaceUsedInodes" : 0,
+      "usedBytes" : 4194304,
+      "usedInodes" : 0
+    }
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/licenses/capacity",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "cluster_capacity_bytes": "687194767360",
+    "nsd_capacities": [
+      {
+        "name": "nsd1",
+        "nsd_size_bytes": "274877906944"
+      },
+      {
+        "name": "nsd2",
+        "nsd_size_bytes": "68719476736"
+      },
+      {
+        "name": "nsd3",
+        "nsd_size_bytes": "68719476736"
+      },
+      {
+        "name": "nsd4",
+        "nsd_size_bytes": "274877906944"
+      }
+    ]
+  }
+}

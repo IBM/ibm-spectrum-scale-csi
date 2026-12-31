@@ -1,0 +1,16 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/keyserv/servers/none/roles",
+  "http_status": 409,
+  "kind": "sync",
+  "response": {
+    "httpcode": 409,
+    "message": "\nmmkeyserv: Incorrect node none specified for command.\nmmkeyserv: Command failed. Examine previous error messages to determine cause.\nexit status 22\n",
+    "status": "ABORTED",
+    "details": [
+      {
+        "@type": "ibm.storage.scaleapi.com/errorpb.v3.RequestId",
+        "id": "8fba33ed-04f0-4d75-b013-b17813d7018f"
+      }
+    ]
+  }
+}

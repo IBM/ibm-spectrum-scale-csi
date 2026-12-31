@@ -1,0 +1,39 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/operations/MTphYzA4MDg0NC01OWI2LTRlMjgtOTljOS04YmRiZmQwODBlZTc%3D   # long-running: then poll GET /operations/<url-encoded name> until done",
+  "http_status": 200,
+  "kind": "lro",
+  "response": {
+    "name": "MTphYzA4MDg0NC01OWI2LTRlMjgtOTljOS04YmRiZmQwODBlZTc=",
+    "metadata": {
+      "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+      "job_id": "MTphYzA4MDg0NC01OWI2LTRlMjgtOTljOS04YmRiZmQwODBlZTc=",
+      "operation_details": {
+        "@type": "type.googleapis.com/node.v3.StartNodeRequest",
+        "env_var": [],
+        "target_nodes": [
+          "bnp-moscluster-scalegui.fyre.ibm.com",
+          "bnp-moscluster-worker-1.fyre.ibm.com",
+          "bnp-moscluster-worker-2.fyre.ibm.com"
+        ],
+        "no_lock": false,
+        "force_extensions": false,
+        "force_trace_records": false,
+        "trace_at_startup": false,
+        "trace_mm_cmd": ""
+      },
+      "status": "DONE",
+      "check_point": "",
+      "request_time": "2026-12-15T15:00:15.590606921Z",
+      "completion_time": "2026-12-15T15:00:16.567340094Z",
+      "last_update_time": "2026-12-15T15:00:16.567340094Z",
+      "output": "",
+      "domain_ids": [
+        0
+      ]
+    },
+    "done": true,
+    "response": {
+      "@type": "type.googleapis.com/node.v3.StartNodeResponse"
+    }
+  }
+}

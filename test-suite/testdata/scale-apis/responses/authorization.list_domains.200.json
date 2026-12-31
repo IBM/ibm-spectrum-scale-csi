@@ -1,0 +1,196 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/authorization/domains",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "domains": [
+      {
+        "id": 0,
+        "name": "StorageScaleDomain",
+        "permissions": {
+          "ScaleMGMT": {
+            "role": "ScaleMGMT",
+            "policies": [
+              {
+                "resource": "guiMgmtCreateEndpoints",
+                "action": "create",
+                "effect": "allow"
+              },
+              {
+                "resource": "guiMgmtDeleteEndpoints",
+                "action": "delete",
+                "effect": "allow"
+              },
+              {
+                "resource": "guiMgmtGetEndpoints",
+                "action": "get",
+                "effect": "allow"
+              }
+            ]
+          },
+          "SecurityAdmin": {
+            "role": "SecurityAdmin",
+            "policies": [
+              {
+                "resource": "allEndpoints",
+                "action": "create",
+                "effect": "allow"
+              },
+              {
+                "resource": "allEndpoints",
+                "action": "delete",
+                "effect": "allow"
+              },
+              {
+                "resource": "allEndpoints",
+                "action": "get",
+                "effect": "allow"
+              },
+              {
+                "resource": "allEndpoints",
+                "action": "update",
+                "effect": "allow"
+              },
+              {
+                "resource": "allEndpoints",
+                "action": "link",
+                "effect": "allow"
+              },
+              {
+                "resource": "allEndpoints",
+                "action": "unlink",
+                "effect": "allow"
+              },
+              {
+                "resource": "allEndpoints",
+                "action": "cani",
+                "effect": "allow"
+              },
+              {
+                "resource": "allEndpoints",
+                "action": "unmount",
+                "effect": "allow"
+              },
+              {
+                "resource": "allEndpoints",
+                "action": "mount",
+                "effect": "allow"
+              },
+              {
+                "resource": "allEndpoints",
+                "action": "impersonate",
+                "effect": "allow"
+              },
+              {
+                "resource": "allEndpoints",
+                "action": "start",
+                "effect": "allow"
+              },
+              {
+                "resource": "allEndpoints",
+                "action": "stop",
+                "effect": "allow"
+              },
+              {
+                "resource": "allEndpoints",
+                "action": "restripe",
+                "effect": "allow"
+              },
+              {
+                "resource": "privateEndpoints",
+                "action": "execute",
+                "effect": "allow"
+              },
+              {
+                "resource": "privateEndpoints",
+                "action": "transfer",
+                "effect": "allow"
+              }
+            ]
+          }
+        },
+        "memberships": {
+          "root": {
+            "name": "root",
+            "roles": [
+              "SecurityAdmin"
+            ]
+          }
+        },
+        "resource_groups": {
+          "allEndpoints": {
+            "name": "allEndpoints",
+            "resources": [
+              "/scalemgmt/**"
+            ]
+          },
+          "guiMgmtCreateEndpoints": {
+            "name": "guiMgmtCreateEndpoints",
+            "resources": [
+              "/scalemgmt/*/authentication/servicetokens",
+              "/scalemgmt/*/authentication/usertokens"
+            ]
+          },
+          "guiMgmtDeleteEndpoints": {
+            "name": "guiMgmtDeleteEndpoints",
+            "resources": [
+              "/scalemgmt/*/authentication/servicetokens/*",
+              "/scalemgmt/*/authentication/usertokens/*"
+            ]
+          },
+          "guiMgmtGetEndpoints": {
+            "name": "guiMgmtGetEndpoints",
+            "resources": [
+              "/scalemgmt/*/authentication/servicetokens/revoked",
+              "/scalemgmt/*/authentication/usertokens/revoked",
+              "/scalemgmt/*/apihealth",
+              "/scalemgmt/*/apihealth/*"
+            ]
+          },
+          "privateEndpoints": {
+            "name": "privateEndpoints",
+            "resources": [
+              "/scalemgmt/*/private/remoteexecute",
+              "/scalemgmt/*/private/remotetransfer"
+            ]
+          }
+        },
+        "attributes": {}
+      },
+      {
+        "id": 796881247,
+        "name": "StorageScaleGUI",
+        "permissions": {
+          "SecurityAdmin": {
+            "role": "SecurityAdmin",
+            "policies": [
+              {
+                "resource": "allEndpoints",
+                "action": "get",
+                "effect": "allow"
+              }
+            ]
+          }
+        },
+        "memberships": {
+          "scalemgmt": {
+            "name": "scalemgmt",
+            "roles": [
+              "SecurityAdmin"
+            ]
+          }
+        },
+        "resource_groups": {
+          "allEndpoints": {
+            "name": "allEndpoints",
+            "resources": [
+              "/scalemgmt/*/apihealth"
+            ]
+          }
+        },
+        "attributes": {}
+      }
+    ],
+    "next_page_token": ""
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/nsds/nsd1",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "nsds": [
+      {
+        "name": "nsd1",
+        "volume_id": "",
+        "nsd_servers": [
+          "bnp-moscluster-worker-1.fyre.ibm.com"
+        ],
+        "file_system": "fs1",
+        "size": "0",
+        "dev_type": "SUBTYPE_UNSPECIFIED",
+        "local_disk_name": "",
+        "device_name": "",
+        "thin_disk": "THIN_DISK_UNSPECIFIED",
+        "remarks": "",
+        "disk_usage": "UNSPECIFIED",
+        "failure_group": "",
+        "storage_pool": "",
+        "nsd_version": "",
+        "partition_type": "generic",
+        "node_name": "",
+        "disk_subtype": "DISK_SUBTYPE_UNSPECIFIED",
+        "domain_id": 0,
+        "slot_info": ""
+      }
+    ]
+  }
+}

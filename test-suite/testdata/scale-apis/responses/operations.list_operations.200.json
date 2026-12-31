@@ -1,0 +1,4275 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/operations",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "operations": [
+      {
+        "name": "MTphYzA4MDg0NC01OWI2LTRlMjgtOTljOS04YmRiZmQwODBlZTc=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTphYzA4MDg0NC01OWI2LTRlMjgtOTljOS04YmRiZmQwODBlZTc=",
+          "operation_details": {
+            "@type": "type.googleapis.com/node.v3.StartNodeRequest",
+            "env_var": [],
+            "target_nodes": [
+              "bnp-moscluster-scalegui.fyre.ibm.com",
+              "bnp-moscluster-worker-1.fyre.ibm.com",
+              "bnp-moscluster-worker-2.fyre.ibm.com"
+            ],
+            "no_lock": false,
+            "force_extensions": false,
+            "force_trace_records": false,
+            "trace_at_startup": false,
+            "trace_mm_cmd": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-15T15:00:15.590606921Z",
+          "completion_time": "2026-12-15T15:00:16.567340094Z",
+          "last_update_time": "2026-12-15T15:00:16.567340094Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/node.v3.StartNodeResponse"
+        }
+      },
+      {
+        "name": "MTpkZmVlMGUzNS1iMWUxLTQ5NDMtOTRmNS0yM2RmYjJiODllYTY=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpkZmVlMGUzNS1iMWUxLTQ5NDMtOTRmNS0yM2RmYjJiODllYTY=",
+          "operation_details": {
+            "@type": "type.googleapis.com/nsd.v3.BatchCreateNSDsRequest",
+            "no_verify": false,
+            "requests": [
+              {
+                "name": "nsd1",
+                "volume_id": "",
+                "nsd_servers": [
+                  "bnp-moscluster-worker-1.fyre.ibm.com"
+                ],
+                "file_system": "",
+                "size": "0",
+                "dev_type": "SUBTYPE_UNSPECIFIED",
+                "local_disk_name": "",
+                "device_name": "/dev/vdb",
+                "thin_disk": "THIN_DISK_UNSPECIFIED",
+                "remarks": "",
+                "disk_usage": "DATA_AND_METADATA",
+                "failure_group": "1",
+                "storage_pool": "system",
+                "nsd_version": "",
+                "partition_type": "",
+                "node_name": "",
+                "disk_subtype": "DISK_SUBTYPE_UNSPECIFIED",
+                "slot_info": ""
+              },
+              {
+                "name": "nsd2",
+                "volume_id": "",
+                "nsd_servers": [
+                  "bnp-moscluster-worker-2.fyre.ibm.com"
+                ],
+                "file_system": "",
+                "size": "0",
+                "dev_type": "SUBTYPE_UNSPECIFIED",
+                "local_disk_name": "",
+                "device_name": "/dev/vdc",
+                "thin_disk": "THIN_DISK_UNSPECIFIED",
+                "remarks": "",
+                "disk_usage": "DATA_AND_METADATA",
+                "failure_group": "1",
+                "storage_pool": "system",
+                "nsd_version": "",
+                "partition_type": "",
+                "node_name": "",
+                "disk_subtype": "DISK_SUBTYPE_UNSPECIFIED",
+                "slot_info": ""
+              },
+              {
+                "name": "nsd3",
+                "volume_id": "",
+                "nsd_servers": [
+                  "bnp-moscluster-worker-1.fyre.ibm.com"
+                ],
+                "file_system": "",
+                "size": "0",
+                "dev_type": "SUBTYPE_UNSPECIFIED",
+                "local_disk_name": "",
+                "device_name": "/dev/vdc",
+                "thin_disk": "THIN_DISK_UNSPECIFIED",
+                "remarks": "",
+                "disk_usage": "DATA_AND_METADATA",
+                "failure_group": "1",
+                "storage_pool": "system",
+                "nsd_version": "",
+                "partition_type": "",
+                "node_name": "",
+                "disk_subtype": "DISK_SUBTYPE_UNSPECIFIED",
+                "slot_info": ""
+              },
+              {
+                "name": "nsd4",
+                "volume_id": "",
+                "nsd_servers": [
+                  "bnp-moscluster-worker-2.fyre.ibm.com"
+                ],
+                "file_system": "",
+                "size": "0",
+                "dev_type": "SUBTYPE_UNSPECIFIED",
+                "local_disk_name": "",
+                "device_name": "/dev/vdb",
+                "thin_disk": "THIN_DISK_UNSPECIFIED",
+                "remarks": "",
+                "disk_usage": "DATA_AND_METADATA",
+                "failure_group": "1",
+                "storage_pool": "system",
+                "nsd_version": "",
+                "partition_type": "",
+                "node_name": "",
+                "disk_subtype": "DISK_SUBTYPE_UNSPECIFIED",
+                "slot_info": ""
+              }
+            ],
+            "verify_backup_servers": "YES"
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-15T15:02:48.091038943Z",
+          "completion_time": "2026-12-15T15:02:51.074301460Z",
+          "last_update_time": "2026-12-15T15:02:51.074301460Z",
+          "output": "Created NSD 'nsd1'.\nCreated NSD ...",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/nsd.v3.BatchCreateNSDsResponse",
+          "succeeded": [
+            {
+              "nsd": {
+                "name": "nsd1",
+                "volume_id": "0A0B71D26B215698",
+                "nsd_servers": [
+                  "bnp-moscluster-worker-1.fyre.ibm.com"
+                ],
+                "file_system": "",
+                "size": "274877906944",
+                "dev_type": "SUBTYPE_GENERIC_DISK",
+                "local_disk_name": "",
+                "device_name": "/dev/vdb",
+                "thin_disk": "THIN_DISK_UNSPECIFIED",
+                "remarks": "",
+                "disk_usage": "DATA_AND_METADATA",
+                "failure_group": "1",
+                "storage_pool": "system",
+                "nsd_version": "",
+                "partition_type": "",
+                "node_name": "",
+                "disk_subtype": "SUBTYPE_OTHER_DISK",
+                "slot_info": ""
+              },
+              "error": null
+            },
+            {
+              "nsd": {
+                "name": "nsd2",
+                "volume_id": "0A0B71D96B215698",
+                "nsd_servers": [
+                  "bnp-moscluster-worker-2.fyre.ibm.com"
+                ],
+                "file_system": "",
+                "size": "68719476736",
+                "dev_type": "SUBTYPE_GENERIC_DISK",
+                "local_disk_name": "",
+                "device_name": "/dev/vdc",
+                "thin_disk": "THIN_DISK_UNSPECIFIED",
+                "remarks": "",
+                "disk_usage": "DATA_AND_METADATA",
+                "failure_group": "1",
+                "storage_pool": "system",
+                "nsd_version": "",
+                "partition_type": "",
+                "node_name": "",
+                "disk_subtype": "SUBTYPE_OTHER_DISK",
+                "slot_info": ""
+              },
+              "error": null
+            },
+            {
+              "nsd": {
+                "name": "nsd3",
+                "volume_id": "0A0B71D26B215699",
+                "nsd_servers": [
+                  "bnp-moscluster-worker-1.fyre.ibm.com"
+                ],
+                "file_system": "",
+                "size": "68719476736",
+                "dev_type": "SUBTYPE_GENERIC_DISK",
+                "local_disk_name": "",
+                "device_name": "/dev/vdc",
+                "thin_disk": "THIN_DISK_UNSPECIFIED",
+                "remarks": "",
+                "disk_usage": "DATA_AND_METADATA",
+                "failure_group": "1",
+                "storage_pool": "system",
+                "nsd_version": "",
+                "partition_type": "",
+                "node_name": "",
+                "disk_subtype": "SUBTYPE_OTHER_DISK",
+                "slot_info": ""
+              },
+              "error": null
+            },
+            {
+              "nsd": {
+                "name": "nsd4",
+                "volume_id": "0A0B71D96B215699",
+                "nsd_servers": [
+                  "bnp-moscluster-worker-2.fyre.ibm.com"
+                ],
+                "file_system": "",
+                "size": "274877906944",
+                "dev_type": "SUBTYPE_GENERIC_DISK",
+                "local_disk_name": "",
+                "device_name": "/dev/vdb",
+                "thin_disk": "THIN_DISK_UNSPECIFIED",
+                "remarks": "",
+                "disk_usage": "DATA_AND_METADATA",
+                "failure_group": "1",
+                "storage_pool": "system",
+                "nsd_version": "",
+                "partition_type": "",
+                "node_name": "",
+                "disk_subtype": "SUBTYPE_OTHER_DISK",
+                "slot_info": ""
+              },
+              "error": null
+            }
+          ],
+          "failed": []
+        }
+      },
+      {
+        "name": "MTphZGJkNDRkNi00NTYxLTRmZWEtYThiMS0wMjMwM2E5MzllOTQ=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTphZGJkNDRkNi00NTYxLTRmZWEtYThiMS0wMjMwM2E5MzllOTQ=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.CreateFilesetRequest",
+            "filesystem": "fs1",
+            "fileset": {
+              "name": "csits-probe-172914",
+              "fs_name": "",
+              "root_inode": "",
+              "status": "FILESETSTATUS_UNSPECIFIED",
+              "path": "",
+              "create_time": null,
+              "used_inodes": "",
+              "data_in_kb": "",
+              "comment": "csits probe",
+              "max_inodes": "100000",
+              "alloc_inodes": "1024",
+              "inode_space_mask": "0",
+              "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+              "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+              "fal_status": "FALSTATUS_UNSPECIFIED",
+              "iam_mode": "IAMMODE_UNSPECIFIED",
+              "afm_attributes": null,
+              "inode_space_designation": "INODE_SPACE_NEW",
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            }
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-16T11:59:16.113511557Z",
+          "completion_time": "2026-12-16T11:59:16.114559486Z",
+          "last_update_time": "2026-12-16T11:59:16.114559486Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 400,
+          "message": "bad request received for call to create fileset",
+          "status": "INVALID_ARGUMENT",
+          "details": [
+            {
+              "@type": "ibm.storage.scaleapi.com/errorpb.v3.BadRequest",
+              "field_violations": [
+                {
+                  "field": "fileset.max_inodes",
+                  "description": "max_inodes/inode-limit can only be specified in conjunction with inode_space_designation/inode-space: \"new\""
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "MTo0ZWZkNGNiYy1mZTUwLTRjZGUtYjJkZS0yYTJmNTFlODIwNGI=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo0ZWZkNGNiYy1mZTUwLTRjZGUtYjJkZS0yYTJmNTFlODIwNGI=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.CreateFilesetRequest",
+            "filesystem": "fs1",
+            "fileset": {
+              "name": "csits-probe-172914",
+              "fs_name": "",
+              "root_inode": "",
+              "status": "FILESETSTATUS_UNSPECIFIED",
+              "path": "",
+              "create_time": null,
+              "used_inodes": "",
+              "data_in_kb": "",
+              "comment": "csits probe",
+              "max_inodes": "100000",
+              "alloc_inodes": "1024",
+              "inode_space_mask": "0",
+              "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+              "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+              "fal_status": "FALSTATUS_UNSPECIFIED",
+              "iam_mode": "IAMMODE_UNSPECIFIED",
+              "afm_attributes": null,
+              "inode_space_designation": "new",
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            }
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:01:32.381990586Z",
+          "completion_time": "2026-12-16T12:01:33.396353509Z",
+          "last_update_time": "2026-12-16T12:01:33.396353509Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.Fileset",
+          "name": "csits-probe-172914",
+          "fs_name": "fs1",
+          "id": 1,
+          "root_inode": "524291",
+          "status": "FILESETSTATUS_UNLINKED",
+          "path": "--",
+          "create_time": "2026-12-16T12:01:32Z",
+          "used_inodes": "",
+          "data_in_kb": "",
+          "comment": "csits probe",
+          "inode_space": 1,
+          "max_inodes": "100352",
+          "alloc_inodes": "10240",
+          "inode_space_mask": "0",
+          "perm_change_flag": "PERMCHANGEFLAG_CHMODANDSETACL",
+          "perm_inherit_flag": "PERMINHERITFLAG_INHERIT_ACL_ONLY",
+          "fal_status": "FALSTATUS_UNSPECIFIED",
+          "iam_mode": "IAMMODE_OFF",
+          "afm_attributes": null,
+          "afm_associated": false,
+          "inode_space_designation": "csits-probe-172914",
+          "domain_id": 0,
+          "disposition": "UNKNOWN_DISPOSITION",
+          "afm_ioflags": [],
+          "afm_parameters": {}
+        }
+      },
+      {
+        "name": "MTpkZmRhYmIzYS0zYTMyLTRkMjUtYWU0OC1kNjdlYmZlZmZlNWM=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpkZmRhYmIzYS0zYTMyLTRkMjUtYWU0OC1kNjdlYmZlZmZlNWM=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.ListFilesetsRequest",
+            "filesystem": "fs1",
+            "view": "FILESET_VIEW_UNSPECIFIED",
+            "page_size": 0,
+            "page_token": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:02:14.576946448Z",
+          "completion_time": "2026-12-16T12:02:14.582161141Z",
+          "last_update_time": "2026-12-16T12:02:14.582161141Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.ListFilesetsResponse",
+          "filesets": [
+            {
+              "name": "root",
+              "fs_name": "fs1",
+              "id": 0,
+              "root_inode": "",
+              "status": "FILESETSTATUS_LINKED",
+              "path": "/ibm/fs1",
+              "create_time": null,
+              "used_inodes": "",
+              "data_in_kb": "",
+              "max_inodes": "0",
+              "inode_space_mask": "0",
+              "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+              "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+              "fal_status": "FALSTATUS_UNSPECIFIED",
+              "iam_mode": "IAMMODE_UNSPECIFIED",
+              "afm_attributes": null,
+              "domain_id": 0,
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            },
+            {
+              "name": "csits-probe-172914",
+              "fs_name": "fs1",
+              "id": 1,
+              "root_inode": "",
+              "status": "FILESETSTATUS_UNLINKED",
+              "path": "--",
+              "create_time": null,
+              "used_inodes": "",
+              "data_in_kb": "",
+              "max_inodes": "0",
+              "inode_space_mask": "0",
+              "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+              "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+              "fal_status": "FALSTATUS_UNSPECIFIED",
+              "iam_mode": "IAMMODE_UNSPECIFIED",
+              "afm_attributes": null,
+              "domain_id": 0,
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            }
+          ],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MTo4ODZjMTFlYS04MDJlLTQzZDgtODJjNC03OTlhNGNmYmQ3N2U=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo4ODZjMTFlYS04MDJlLTQzZDgtODJjNC03OTlhNGNmYmQ3N2U=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.UpdateFilesetRequest",
+            "filesystem": "fs1",
+            "fileset_name": "csits-probe-172914",
+            "fileset": {
+              "name": "",
+              "fs_name": "",
+              "root_inode": "",
+              "status": "FILESETSTATUS_UNSPECIFIED",
+              "path": "",
+              "create_time": null,
+              "used_inodes": "",
+              "data_in_kb": "",
+              "comment": "csits updated",
+              "max_inodes": "200000",
+              "inode_space_mask": "0",
+              "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+              "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+              "fal_status": "FALSTATUS_UNSPECIFIED",
+              "iam_mode": "IAMMODE_UNSPECIFIED",
+              "afm_attributes": null,
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            },
+            "update_mask": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:03:10.383195786Z",
+          "completion_time": "2026-12-16T12:03:10.404422359Z",
+          "last_update_time": "2026-12-16T12:03:10.404422359Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.Fileset",
+          "name": "csits-probe-172914",
+          "fs_name": "fs1",
+          "id": 1,
+          "root_inode": "524291",
+          "status": "FILESETSTATUS_UNLINKED",
+          "path": "--",
+          "create_time": "2026-12-16T12:01:32Z",
+          "used_inodes": "",
+          "data_in_kb": "",
+          "comment": "csits updated",
+          "inode_space": 1,
+          "max_inodes": "200704",
+          "alloc_inodes": "10240",
+          "inode_space_mask": "0",
+          "perm_change_flag": "PERMCHANGEFLAG_CHMODANDSETACL",
+          "perm_inherit_flag": "PERMINHERITFLAG_INHERIT_ACL_ONLY",
+          "fal_status": "FALSTATUS_UNSPECIFIED",
+          "iam_mode": "IAMMODE_OFF",
+          "afm_attributes": null,
+          "afm_associated": false,
+          "domain_id": 0,
+          "disposition": "UNKNOWN_DISPOSITION",
+          "afm_ioflags": [],
+          "afm_parameters": {}
+        }
+      },
+      {
+        "name": "MTplMjdiOTk1Ny05MjA4LTRiOTgtOThlMC0zMjU2N2EyZjk0NDk=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTplMjdiOTk1Ny05MjA4LTRiOTgtOThlMC0zMjU2N2EyZjk0NDk=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.CreateFilesetSnapshotRequest",
+            "filesystem": "fs1",
+            "fileset": "csits-probe-172914",
+            "snapshot": {
+              "name": "csits-snap",
+              "status": "SNAPSHOTSTATUS_UNSPECIFIED",
+              "create_time": null,
+              "expiration_time": "",
+              "data_in_kb": "",
+              "metadata_in_kb": "",
+              "inode_bytes_in_kb": "",
+              "alloc_inode_bytes_in_kb": "",
+              "dir_bytes_in_kb": "",
+              "indirect_bytes_in_kb": "",
+              "xattr_bytes_in_kb": "",
+              "fileset_name": "",
+              "domain_id": 0,
+              "pcache_flags": []
+            }
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:03:15.387041801Z",
+          "completion_time": "2026-12-16T12:03:15.469538827Z",
+          "last_update_time": "2026-12-16T12:03:15.469538827Z",
+          "output": "Flushing dirty data for snapshot...",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/snapshot.v3.Snapshot",
+          "name": "csits-snap",
+          "status": "SNAPSHOTSTATUS_UNSPECIFIED",
+          "create_time": null,
+          "expiration_time": "",
+          "data_in_kb": "",
+          "metadata_in_kb": "",
+          "inode_bytes_in_kb": "",
+          "alloc_inode_bytes_in_kb": "",
+          "dir_bytes_in_kb": "",
+          "indirect_bytes_in_kb": "",
+          "xattr_bytes_in_kb": "",
+          "fileset_name": "",
+          "domain_id": 0,
+          "pcache_flags": []
+        }
+      },
+      {
+        "name": "MTo5NjNiNDVlYy1jZGNkLTQ0N2QtYjc5OC01Mjk3MmJjODc2YzY=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo5NjNiNDVlYy1jZGNkLTQ0N2QtYjc5OC01Mjk3MmJjODc2YzY=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.GetFilesetSnapshotRequest",
+            "filesystem": "fs1",
+            "fileset": "csits-probe-172914",
+            "snapshot_name": "csits-snap",
+            "view": "SNAPSHOT_VIEW_UNSPECIFIED",
+            "fast": false,
+            "qos_class": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:03:17.146795635Z",
+          "completion_time": "2026-12-16T12:03:17.167334004Z",
+          "last_update_time": "2026-12-16T12:03:17.167334004Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/snapshot.v3.Snapshot",
+          "name": "csits-snap",
+          "id": 4,
+          "status": "SNAPSHOTSTATUS_VALID",
+          "create_time": "2026-12-16T12:03:15Z",
+          "expiration_time": "2026-12-16T12:03:15Z",
+          "data_in_kb": "",
+          "metadata_in_kb": "",
+          "inode_bytes_in_kb": "",
+          "alloc_inode_bytes_in_kb": "",
+          "dir_bytes_in_kb": "",
+          "indirect_bytes_in_kb": "",
+          "xattr_bytes_in_kb": "",
+          "fileset_name": "csits-probe-172914",
+          "domain_id": 0,
+          "pcache_flags": []
+        }
+      },
+      {
+        "name": "MTpiZjFjMWFiOC0yZTFlLTRkMjktODU0NS1mYTY0YjMzZGVkZDI=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpiZjFjMWFiOC0yZTFlLTRkMjktODU0NS1mYTY0YjMzZGVkZDI=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.ListFilesetSnapshotsRequest",
+            "filesystem": "fs1",
+            "fileset": "csits-probe-172914",
+            "view": "SNAPSHOT_VIEW_UNSPECIFIED",
+            "page_size": 0,
+            "page_token": "",
+            "fast": false,
+            "qos_class": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:03:18.811871900Z",
+          "completion_time": "2026-12-16T12:03:18.820251496Z",
+          "last_update_time": "2026-12-16T12:03:18.820251496Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/snapshot.v3.ListSnapshotsResponse",
+          "snapshots": [
+            {
+              "name": "csits-snap",
+              "id": 4,
+              "status": "SNAPSHOTSTATUS_VALID",
+              "create_time": "2026-12-16T12:03:15Z",
+              "expiration_time": "2026-12-16T12:03:15Z",
+              "data_in_kb": "",
+              "metadata_in_kb": "",
+              "inode_bytes_in_kb": "",
+              "alloc_inode_bytes_in_kb": "",
+              "dir_bytes_in_kb": "",
+              "indirect_bytes_in_kb": "",
+              "xattr_bytes_in_kb": "",
+              "fileset_name": "csits-probe-172914",
+              "domain_id": 0,
+              "pcache_flags": []
+            }
+          ],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MTpjZTEyMDFmYy0yZDFmLTRjMzktYWUwYS0zOGVkNWQ5YjE4ODA=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpjZTEyMDFmYy0yZDFmLTRjMzktYWUwYS0zOGVkNWQ5YjE4ODA=",
+          "operation_details": {
+            "@type": "type.googleapis.com/quota.v3.ListFilesystemQuotasRequest",
+            "filesystem": "fs1",
+            "page_size": 1024,
+            "page_token": "",
+            "show_perfileset_quotas": false,
+            "default": false,
+            "filter": "name=csits-probe-172914"
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:03:22.543273292Z",
+          "completion_time": "2026-12-16T12:03:22.549089819Z",
+          "last_update_time": "2026-12-16T12:03:22.549089819Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/quota.v3.ListFilesystemQuotasResponse",
+          "quotas": [
+            {
+              "type": "QUOTA_TYPE_FILESET",
+              "id": 1,
+              "name": "csits-probe-172914",
+              "block_usage_bytes": "0",
+              "block_soft_limit_bytes": "0",
+              "block_hard_limit_bytes": "0",
+              "block_in_doubt_bytes": "83886080",
+              "block_grace": "none",
+              "file_usage": "1",
+              "file_soft_limit": "0",
+              "file_hard_limit": "0",
+              "file_in_doubt": "19",
+              "file_grace": "none",
+              "entry_type": "INITIAL",
+              "fileset": ""
+            }
+          ],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MToxYmY4MDQ1Yy02MTQyLTRiZDEtODRhMS02MjdlOTA0MjMxNmU=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MToxYmY4MDQ1Yy02MTQyLTRiZDEtODRhMS02MjdlOTA0MjMxNmU=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.DeleteFilesetSnapshotRequest",
+            "filesystem": "fs1",
+            "fileset": "csits-probe-172914",
+            "snapshot_name": "csits-snap",
+            "pit_continues_on_error": false,
+            "target_nodes": [],
+            "qos_class": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:03:24.290207135Z",
+          "completion_time": "2026-12-16T12:03:24.333183886Z",
+          "last_update_time": "2026-12-16T12:03:24.333183886Z",
+          "output": "Invalidating snapshot files in c...",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/snapshot.v3.DeleteSnapshotResponse",
+          "name": "csits-snap"
+        }
+      },
+      {
+        "name": "MTpiMDZiMjk0OS1hYTU4LTRiMDAtOTlhNC02NjIzMmE2NjNlYzI=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpiMDZiMjk0OS1hYTU4LTRiMDAtOTlhNC02NjIzMmE2NjNlYzI=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.UnlinkFilesetRequest",
+            "filesystem": "fs1",
+            "fileset_name": "csits-probe-172914",
+            "force": false
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:03:26.107926089Z",
+          "completion_time": "2026-12-16T12:03:26.112916448Z",
+          "last_update_time": "2026-12-16T12:03:26.112916448Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.Fileset",
+          "name": "csits-probe-172914",
+          "fs_name": "fs1",
+          "id": 1,
+          "root_inode": "",
+          "status": "FILESETSTATUS_UNLINKED",
+          "path": "--",
+          "create_time": null,
+          "used_inodes": "",
+          "data_in_kb": "",
+          "max_inodes": "0",
+          "inode_space_mask": "0",
+          "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+          "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+          "fal_status": "FALSTATUS_UNSPECIFIED",
+          "iam_mode": "IAMMODE_UNSPECIFIED",
+          "afm_attributes": null,
+          "domain_id": 0,
+          "disposition": "UNKNOWN_DISPOSITION",
+          "afm_ioflags": [],
+          "afm_parameters": {}
+        }
+      },
+      {
+        "name": "MTpkMTAyNzBiZS0wYzdmLTRkOGItYjgyYS01NGMzNjFlY2VmNGQ=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpkMTAyNzBiZS0wYzdmLTRkOGItYjgyYS01NGMzNjFlY2VmNGQ=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.DeleteFilesetRequest",
+            "filesystem": "fs1",
+            "fileset_name": "csits-probe-172914",
+            "force": true,
+            "pit_continues_on_error": false,
+            "qos_class": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:03:27.929877090Z",
+          "completion_time": "2026-12-16T12:03:28.019342816Z",
+          "last_update_time": "2026-12-16T12:03:28.019342816Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.DeleteFilesetResponse",
+          "pit_message": ""
+        }
+      },
+      {
+        "name": "MTo4YTNjNDQ3ZC1iMzg3LTRiMjItOTg4MS1iYjg2ZGIwZmVkYzM=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo4YTNjNDQ3ZC1iMzg3LTRiMjItOTg4MS1iYjg2ZGIwZmVkYzM=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.CreateFilesetRequest",
+            "filesystem": "fs1",
+            "fileset": {
+              "name": "csits-probe-174345",
+              "fs_name": "",
+              "root_inode": "",
+              "status": "FILESETSTATUS_UNSPECIFIED",
+              "path": "",
+              "create_time": null,
+              "used_inodes": "",
+              "data_in_kb": "",
+              "comment": "csits probe",
+              "max_inodes": "100000",
+              "alloc_inodes": "1024",
+              "inode_space_mask": "0",
+              "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+              "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+              "fal_status": "FALSTATUS_UNSPECIFIED",
+              "iam_mode": "IAMMODE_UNSPECIFIED",
+              "afm_attributes": null,
+              "inode_space_designation": "new",
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            }
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:13:46.917034159Z",
+          "completion_time": "2026-12-16T12:13:47.866573292Z",
+          "last_update_time": "2026-12-16T12:13:47.866573292Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.Fileset",
+          "name": "csits-probe-174345",
+          "fs_name": "fs1",
+          "id": 1,
+          "root_inode": "524291",
+          "status": "FILESETSTATUS_UNLINKED",
+          "path": "--",
+          "create_time": "2026-12-16T12:13:46Z",
+          "used_inodes": "",
+          "data_in_kb": "",
+          "comment": "csits probe",
+          "inode_space": 1,
+          "max_inodes": "100352",
+          "alloc_inodes": "10240",
+          "inode_space_mask": "0",
+          "perm_change_flag": "PERMCHANGEFLAG_CHMODANDSETACL",
+          "perm_inherit_flag": "PERMINHERITFLAG_INHERIT_ACL_ONLY",
+          "fal_status": "FALSTATUS_UNSPECIFIED",
+          "iam_mode": "IAMMODE_OFF",
+          "afm_attributes": null,
+          "afm_associated": false,
+          "inode_space_designation": "csits-probe-174345",
+          "domain_id": 0,
+          "disposition": "UNKNOWN_DISPOSITION",
+          "afm_ioflags": [],
+          "afm_parameters": {}
+        }
+      },
+      {
+        "name": "MTpiYWY0OGMxOS1iZDJjLTRlNzQtOGUxOC1kZWJlODkyMTZhMGE=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpiYWY0OGMxOS1iZDJjLTRlNzQtOGUxOC1kZWJlODkyMTZhMGE=",
+          "operation_details": {
+            "@type": "type.googleapis.com/quota.v3.SetFilesystemQuotaRequest",
+            "filesystem": "fs1",
+            "quota": {
+              "type": "QUOTA_TYPE_FILESET",
+              "name": "csits-probe-174345",
+              "block_soft_limit_bytes": "104857600",
+              "block_hard_limit_bytes": "104857600",
+              "block_grace": "",
+              "file_usage": "0",
+              "file_in_doubt": "0",
+              "file_grace": "",
+              "entry_type": "QUOTA_ENTRY_TYPE_UNSPECIFIED",
+              "fileset": ""
+            },
+            "default": false
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:13:58.337784201Z",
+          "completion_time": "2026-12-16T12:13:58.349488556Z",
+          "last_update_time": "2026-12-16T12:13:58.349488556Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/quota.v3.Quota",
+          "type": "QUOTA_TYPE_FILESET",
+          "name": "csits-probe-174345",
+          "block_soft_limit_bytes": "104857600",
+          "block_hard_limit_bytes": "104857600",
+          "block_grace": "",
+          "file_usage": "0",
+          "file_in_doubt": "0",
+          "file_grace": "",
+          "entry_type": "QUOTA_ENTRY_TYPE_UNSPECIFIED",
+          "fileset": ""
+        }
+      },
+      {
+        "name": "MTpjMTVjMGQ2NS0wYTIzLTQyNmEtYTU1MS0wNjIyOTQyNjQxMmY=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpjMTVjMGQ2NS0wYTIzLTQyNmEtYTU1MS0wNjIyOTQyNjQxMmY=",
+          "operation_details": {
+            "@type": "type.googleapis.com/quota.v3.ListFilesystemQuotasRequest",
+            "filesystem": "fs1",
+            "page_size": 1024,
+            "page_token": "",
+            "show_perfileset_quotas": false,
+            "default": false,
+            "filter": "name=csits-probe-174345"
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:14:00.133412748Z",
+          "completion_time": "2026-12-16T12:14:00.144650917Z",
+          "last_update_time": "2026-12-16T12:14:00.144650917Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/quota.v3.ListFilesystemQuotasResponse",
+          "quotas": [
+            {
+              "type": "QUOTA_TYPE_FILESET",
+              "id": 1,
+              "name": "csits-probe-174345",
+              "block_usage_bytes": "0",
+              "block_soft_limit_bytes": "104857600",
+              "block_hard_limit_bytes": "104857600",
+              "block_in_doubt_bytes": "0",
+              "block_grace": "none",
+              "file_usage": "2",
+              "file_soft_limit": "0",
+              "file_hard_limit": "0",
+              "file_in_doubt": "0",
+              "file_grace": "none",
+              "entry_type": "EXPLICIT",
+              "fileset": ""
+            }
+          ],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MToxY2NkZWNiYi01MTE2LTQ3ZjYtYTZjYy1kMDNiYTY2YTM4YzU=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MToxY2NkZWNiYi01MTE2LTQ3ZjYtYTZjYy1kMDNiYTY2YTM4YzU=",
+          "operation_details": {
+            "@type": "type.googleapis.com/quota.v3.ListFilesetQuotasRequest",
+            "filesystem": "fs1",
+            "fileset": "csits-probe-174345",
+            "page_size": 1024,
+            "page_token": "",
+            "default": false
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-16T12:14:01.879823808Z",
+          "completion_time": "2026-12-16T12:14:01.888530017Z",
+          "last_update_time": "2026-12-16T12:14:01.888530017Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 400,
+          "message": "per-fileset quota not enabled on 'fs1'",
+          "status": "FAILED_PRECONDITION",
+          "details": []
+        }
+      },
+      {
+        "name": "MToxZDU0NzkxMS1lY2FjLTQ5ZjAtOWZiNi0yNDI2Nzg3YzY3MjE=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MToxZDU0NzkxMS1lY2FjLTQ5ZjAtOWZiNi0yNDI2Nzg3YzY3MjE=",
+          "operation_details": {
+            "@type": "type.googleapis.com/quota.v3.ListFilesystemQuotasRequest",
+            "filesystem": "fs1",
+            "page_size": 1024,
+            "page_token": "",
+            "show_perfileset_quotas": false,
+            "default": false,
+            "filter": "name=csits-nosuch"
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:14:03.604262224Z",
+          "completion_time": "2026-12-16T12:14:03.612458763Z",
+          "last_update_time": "2026-12-16T12:14:03.612458763Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/quota.v3.ListFilesystemQuotasResponse",
+          "quotas": [],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MTo1NjljMDMxOS01NzIzLTQxM2EtYjdlYi0xYzdlZTMzYTcxZmQ=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo1NjljMDMxOS01NzIzLTQxM2EtYjdlYi0xYzdlZTMzYTcxZmQ=",
+          "operation_details": {
+            "@type": "type.googleapis.com/filesystem.v3.DeleteFileSystemDirectoryRequest",
+            "fs_name": "fs1",
+            "dirpath": "csits-probe-174345/csits-dir",
+            "force": false
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:14:05.175973776Z",
+          "completion_time": "2026-12-16T12:14:05.197778429Z",
+          "last_update_time": "2026-12-16T12:14:05.197778429Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/filesystem.v3.DeleteFileSystemDirectoryResponse",
+          "dir_path": "csits-probe-174345/csits-dir"
+        }
+      },
+      {
+        "name": "MTo3YTMwYzAyOS1mY2Q2LTQyOGEtYjY5Yi05MjlhYWI1MDc5YTk=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo3YTMwYzAyOS1mY2Q2LTQyOGEtYjY5Yi05MjlhYWI1MDc5YTk=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.DeleteFilesetRequest",
+            "filesystem": "fs1",
+            "fileset_name": "csits-nosuch",
+            "force": false,
+            "pit_continues_on_error": false,
+            "qos_class": ""
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-16T12:14:08.504468649Z",
+          "completion_time": "2026-12-16T12:14:08.508414031Z",
+          "last_update_time": "2026-12-16T12:14:08.508414031Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 404,
+          "message": "fileset 'csits-nosuch' does not exist",
+          "status": "NOT_FOUND",
+          "details": []
+        }
+      },
+      {
+        "name": "MToyNjEyNTk3MS1jZjM2LTQ3ZWMtODQzYy00NDZjOWIxMjFkOTc=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MToyNjEyNTk3MS1jZjM2LTQ3ZWMtODQzYy00NDZjOWIxMjFkOTc=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.CreateFilesetRequest",
+            "filesystem": "fs1",
+            "fileset": {
+              "name": "csits-probe-174345",
+              "fs_name": "",
+              "root_inode": "",
+              "status": "FILESETSTATUS_UNSPECIFIED",
+              "path": "",
+              "create_time": null,
+              "used_inodes": "",
+              "data_in_kb": "",
+              "max_inodes": "0",
+              "inode_space_mask": "0",
+              "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+              "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+              "fal_status": "FALSTATUS_UNSPECIFIED",
+              "iam_mode": "IAMMODE_UNSPECIFIED",
+              "afm_attributes": null,
+              "inode_space_designation": "new",
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            }
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-16T12:14:10.019102852Z",
+          "completion_time": "2026-12-16T12:14:10.023067359Z",
+          "last_update_time": "2026-12-16T12:14:10.023067359Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 409,
+          "message": "fileset csits-probe-174345 already exists",
+          "status": "ALREADY_EXISTS",
+          "details": []
+        }
+      },
+      {
+        "name": "MTo0ODA5MzFhYS1jOGJkLTQyNWQtYjBlNi03ZTc1NTljMDg0MTc=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo0ODA5MzFhYS1jOGJkLTQyNWQtYjBlNi03ZTc1NTljMDg0MTc=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.CreateFilesetRequest",
+            "filesystem": "nosuch",
+            "fileset": {
+              "name": "csits-probe-174345x",
+              "fs_name": "",
+              "root_inode": "",
+              "status": "FILESETSTATUS_UNSPECIFIED",
+              "path": "",
+              "create_time": null,
+              "used_inodes": "",
+              "data_in_kb": "",
+              "max_inodes": "0",
+              "inode_space_mask": "0",
+              "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+              "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+              "fal_status": "FALSTATUS_UNSPECIFIED",
+              "iam_mode": "IAMMODE_UNSPECIFIED",
+              "afm_attributes": null,
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            }
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-16T12:14:11.678922173Z",
+          "completion_time": "2026-12-16T12:14:11.682529398Z",
+          "last_update_time": "2026-12-16T12:14:11.682529398Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 404,
+          "message": "filesystem 'nosuch' is not registered in the cluster",
+          "status": "NOT_FOUND",
+          "details": []
+        }
+      },
+      {
+        "name": "MTpjZDc0YjI5Zi00ODBhLTRiYTctYmUzNC1hZDNiMjVlMGY5ZDg=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpjZDc0YjI5Zi00ODBhLTRiYTctYmUzNC1hZDNiMjVlMGY5ZDg=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.CreateFilesetRequest",
+            "filesystem": "fs1",
+            "fileset": {
+              "name": "",
+              "fs_name": "",
+              "root_inode": "",
+              "status": "FILESETSTATUS_UNSPECIFIED",
+              "path": "",
+              "create_time": null,
+              "used_inodes": "",
+              "data_in_kb": "",
+              "max_inodes": "0",
+              "inode_space_mask": "0",
+              "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+              "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+              "fal_status": "FALSTATUS_UNSPECIFIED",
+              "iam_mode": "IAMMODE_UNSPECIFIED",
+              "afm_attributes": null,
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            }
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-16T12:14:13.287817273Z",
+          "completion_time": "2026-12-16T12:14:13.289181768Z",
+          "last_update_time": "2026-12-16T12:14:13.289181768Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 400,
+          "message": "bad request received for call to create fileset",
+          "status": "INVALID_ARGUMENT",
+          "details": [
+            {
+              "@type": "ibm.storage.scaleapi.com/errorpb.v3.BadRequest",
+              "field_violations": [
+                {
+                  "field": "fileset.name",
+                  "description": "fileset name is empty"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "MToyOGU4NmZmNi00MjM3LTRmMWEtYjI0YS05ODNiM2VkOTRhNTI=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MToyOGU4NmZmNi00MjM3LTRmMWEtYjI0YS05ODNiM2VkOTRhNTI=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.GetFilesetSnapshotRequest",
+            "filesystem": "fs1",
+            "fileset": "csits-probe-174345",
+            "snapshot_name": "nosuch",
+            "view": "SNAPSHOT_VIEW_UNSPECIFIED",
+            "fast": false,
+            "qos_class": ""
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-16T12:14:14.767232927Z",
+          "completion_time": "2026-12-16T12:14:14.786544752Z",
+          "last_update_time": "2026-12-16T12:14:14.786544752Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 404,
+          "message": "snapshot named nosuch does not exist.",
+          "status": "NOT_FOUND",
+          "details": []
+        }
+      },
+      {
+        "name": "MTphYTkyY2E1My0wOTc0LTQ0ZTItYjIzMC1mNjAxM2E1NTBjZTc=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTphYTkyY2E1My0wOTc0LTQ0ZTItYjIzMC1mNjAxM2E1NTBjZTc=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.UnlinkFilesetRequest",
+            "filesystem": "fs1",
+            "fileset_name": "csits-probe-174345",
+            "force": false
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:14:16.414971464Z",
+          "completion_time": "2026-12-16T12:14:16.438467299Z",
+          "last_update_time": "2026-12-16T12:14:16.438467299Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.Fileset",
+          "name": "csits-probe-174345",
+          "fs_name": "fs1",
+          "id": 1,
+          "root_inode": "",
+          "status": "FILESETSTATUS_UNLINKED",
+          "path": "--",
+          "create_time": null,
+          "used_inodes": "",
+          "data_in_kb": "",
+          "max_inodes": "0",
+          "inode_space_mask": "0",
+          "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+          "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+          "fal_status": "FALSTATUS_UNSPECIFIED",
+          "iam_mode": "IAMMODE_UNSPECIFIED",
+          "afm_attributes": null,
+          "domain_id": 0,
+          "disposition": "UNKNOWN_DISPOSITION",
+          "afm_ioflags": [],
+          "afm_parameters": {}
+        }
+      },
+      {
+        "name": "MTo5MWQ0ZTlhYS1lY2JiLTQwOGItOGI2Ni1mNzVmODI2Y2Y4OWU=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo5MWQ0ZTlhYS1lY2JiLTQwOGItOGI2Ni1mNzVmODI2Y2Y4OWU=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.DeleteFilesetRequest",
+            "filesystem": "fs1",
+            "fileset_name": "csits-probe-174345",
+            "force": true,
+            "pit_continues_on_error": false,
+            "qos_class": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:14:18.157619710Z",
+          "completion_time": "2026-12-16T12:14:18.237520118Z",
+          "last_update_time": "2026-12-16T12:14:18.237520118Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.DeleteFilesetResponse",
+          "pit_message": ""
+        }
+      },
+      {
+        "name": "MTo1NTExNzMwMi02MjM0LTQ0MzctOWMwZS1iODU3MzM1MWE0MWQ=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo1NTExNzMwMi02MjM0LTQ0MzctOWMwZS1iODU3MzM1MWE0MWQ=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.CreateFilesetRequest",
+            "filesystem": "fs1",
+            "fileset": {
+              "name": "csits-probe-175226-src",
+              "fs_name": "",
+              "root_inode": "",
+              "status": "FILESETSTATUS_UNSPECIFIED",
+              "path": "",
+              "create_time": null,
+              "used_inodes": "",
+              "data_in_kb": "",
+              "comment": "csits probe",
+              "max_inodes": "100000",
+              "alloc_inodes": "1024",
+              "inode_space_mask": "0",
+              "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+              "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+              "fal_status": "FALSTATUS_UNSPECIFIED",
+              "iam_mode": "IAMMODE_UNSPECIFIED",
+              "afm_attributes": null,
+              "inode_space_designation": "new",
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            }
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:22:27.600861477Z",
+          "completion_time": "2026-12-16T12:22:28.558356490Z",
+          "last_update_time": "2026-12-16T12:22:28.558356490Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.Fileset",
+          "name": "csits-probe-175226-src",
+          "fs_name": "fs1",
+          "id": 1,
+          "root_inode": "524291",
+          "status": "FILESETSTATUS_UNLINKED",
+          "path": "--",
+          "create_time": "2026-12-16T12:22:27Z",
+          "used_inodes": "",
+          "data_in_kb": "",
+          "comment": "csits probe",
+          "inode_space": 1,
+          "max_inodes": "100352",
+          "alloc_inodes": "10240",
+          "inode_space_mask": "0",
+          "perm_change_flag": "PERMCHANGEFLAG_CHMODANDSETACL",
+          "perm_inherit_flag": "PERMINHERITFLAG_INHERIT_ACL_ONLY",
+          "fal_status": "FALSTATUS_UNSPECIFIED",
+          "iam_mode": "IAMMODE_OFF",
+          "afm_attributes": null,
+          "afm_associated": false,
+          "inode_space_designation": "csits-probe-175226-src",
+          "domain_id": 0,
+          "disposition": "UNKNOWN_DISPOSITION",
+          "afm_ioflags": [],
+          "afm_parameters": {}
+        }
+      },
+      {
+        "name": "MToyNWNlZDI4Yy1hYjJjLTQ5NTItOGE2My1iMWViZmRlYThkYjE=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MToyNWNlZDI4Yy1hYjJjLTQ5NTItOGE2My1iMWViZmRlYThkYjE=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.CreateFilesetRequest",
+            "filesystem": "fs1",
+            "fileset": {
+              "name": "csits-probe-175226-dst",
+              "fs_name": "",
+              "root_inode": "",
+              "status": "FILESETSTATUS_UNSPECIFIED",
+              "path": "",
+              "create_time": null,
+              "used_inodes": "",
+              "data_in_kb": "",
+              "comment": "csits probe",
+              "max_inodes": "100000",
+              "alloc_inodes": "1024",
+              "inode_space_mask": "0",
+              "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+              "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+              "fal_status": "FALSTATUS_UNSPECIFIED",
+              "iam_mode": "IAMMODE_UNSPECIFIED",
+              "afm_attributes": null,
+              "inode_space_designation": "new",
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            }
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:22:31.256926199Z",
+          "completion_time": "2026-12-16T12:22:32.171637440Z",
+          "last_update_time": "2026-12-16T12:22:32.171637440Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.Fileset",
+          "name": "csits-probe-175226-dst",
+          "fs_name": "fs1",
+          "id": 2,
+          "root_inode": "1048579",
+          "status": "FILESETSTATUS_UNLINKED",
+          "path": "--",
+          "create_time": "2026-12-16T12:22:31Z",
+          "used_inodes": "",
+          "data_in_kb": "",
+          "comment": "csits probe",
+          "inode_space": 2,
+          "max_inodes": "100352",
+          "alloc_inodes": "10240",
+          "inode_space_mask": "0",
+          "perm_change_flag": "PERMCHANGEFLAG_CHMODANDSETACL",
+          "perm_inherit_flag": "PERMINHERITFLAG_INHERIT_ACL_ONLY",
+          "fal_status": "FALSTATUS_UNSPECIFIED",
+          "iam_mode": "IAMMODE_OFF",
+          "afm_attributes": null,
+          "afm_associated": false,
+          "inode_space_designation": "csits-probe-175226-dst",
+          "domain_id": 0,
+          "disposition": "UNKNOWN_DISPOSITION",
+          "afm_ioflags": [],
+          "afm_parameters": {}
+        }
+      },
+      {
+        "name": "MTphYTE3NmQ5Ni1jZWU4LTRlMDYtODBiYS1jNWUzZjM1ZGVhMDc=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTphYTE3NmQ5Ni1jZWU4LTRlMDYtODBiYS1jNWUzZjM1ZGVhMDc=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.CreateFilesetSnapshotRequest",
+            "filesystem": "fs1",
+            "fileset": "csits-probe-175226-src",
+            "snapshot": {
+              "name": "csits-snap",
+              "status": "SNAPSHOTSTATUS_UNSPECIFIED",
+              "create_time": null,
+              "expiration_time": "",
+              "data_in_kb": "",
+              "metadata_in_kb": "",
+              "inode_bytes_in_kb": "",
+              "alloc_inode_bytes_in_kb": "",
+              "dir_bytes_in_kb": "",
+              "indirect_bytes_in_kb": "",
+              "xattr_bytes_in_kb": "",
+              "fileset_name": "",
+              "domain_id": 0,
+              "pcache_flags": []
+            }
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:22:37.539561733Z",
+          "completion_time": "2026-12-16T12:22:37.652294698Z",
+          "last_update_time": "2026-12-16T12:22:37.652294698Z",
+          "output": "Flushing dirty data for snapshot...",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/snapshot.v3.Snapshot",
+          "name": "csits-snap",
+          "status": "SNAPSHOTSTATUS_UNSPECIFIED",
+          "create_time": null,
+          "expiration_time": "",
+          "data_in_kb": "",
+          "metadata_in_kb": "",
+          "inode_bytes_in_kb": "",
+          "alloc_inode_bytes_in_kb": "",
+          "dir_bytes_in_kb": "",
+          "indirect_bytes_in_kb": "",
+          "xattr_bytes_in_kb": "",
+          "fileset_name": "",
+          "domain_id": 0,
+          "pcache_flags": []
+        }
+      },
+      {
+        "name": "MTo3YjFiMGI4ZS02MGYwLTRkZWUtOTk1Ni0wM2ZhZGRlNTEwZTU=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo3YjFiMGI4ZS02MGYwLTRkZWUtOTk1Ni0wM2ZhZGRlNTEwZTU=",
+          "operation_details": {
+            "@type": "type.googleapis.com/utils.v3.EnableXCPOperationRequest",
+            "source": "/ibm/fs1/csits-probe-175226-src/.snapshots/csits-snap/data",
+            "target": "/ibm/fs1/csits-probe-175226-dst/data",
+            "snapshot_device": "fs1",
+            "snapshot_fileset_name": "csits-probe-175226-src",
+            "snapshot_name": "csits-snap",
+            "force": false,
+            "copy_attributes": [],
+            "copy_migrated": false,
+            "hard_links": false,
+            "nodes": [],
+            "global_work_dir": "",
+            "local_work_directory": "",
+            "qos": ""
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-16T12:22:40.312626795Z",
+          "completion_time": "2026-12-16T12:22:43.270504707Z",
+          "last_update_time": "2026-12-16T12:22:43.270504707Z",
+          "output": "[I] Beginning verification of pa...",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 409,
+          "message": "[I] Beginning verification of parallel copy command parameters.\n\n[E] Source path: /ibm/fs1/csits-probe-175226-src/.snapshots/csits-snap//ibm/fs1/csits-probe-175226-src/.snapshots/csits-snap/data does not exist.\nmmxcp: Command failed. Examine previous error messages to determine cause.\nexit status 6\n:error encountered running the command '/usr/lpp/mmfs/bin/scaleadmexec' with arguments 'admin_mmxcp,enable,--source,/ibm/fs1/csits-probe-175226-src/.snapshots/csits-snap/data,--target,/ibm/fs1/csits-probe-175226-dst/data,--snapshot,fs1:csits-probe-175226-src:csits-snap': exit status 6",
+          "status": "ABORTED",
+          "details": []
+        }
+      },
+      {
+        "name": "MTowODlhMzllMS1hNzAzLTQxZmItOGRkNi0zNzFkNzcyYjcxMmE=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTowODlhMzllMS1hNzAzLTQxZmItOGRkNi0zNzFkNzcyYjcxMmE=",
+          "operation_details": {
+            "@type": "type.googleapis.com/utils.v3.EnableXCPOperationRequest",
+            "source": "/ibm/fs1/csits-probe-175226-src/data",
+            "target": "/ibm/fs1/csits-probe-175226-dst/data2",
+            "snapshot_device": "",
+            "snapshot_fileset_name": "",
+            "snapshot_name": "",
+            "force": false,
+            "copy_attributes": [],
+            "copy_migrated": false,
+            "hard_links": false,
+            "nodes": [],
+            "global_work_dir": "",
+            "local_work_directory": "",
+            "qos": ""
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-16T12:22:49.737789195Z",
+          "completion_time": "2026-12-16T12:22:52.328594240Z",
+          "last_update_time": "2026-12-16T12:22:52.328594240Z",
+          "output": "[I] Beginning verification of pa...",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 409,
+          "message": "[I] Beginning verification of parallel copy command parameters.\n\n[E] Target path: /ibm/fs1/csits-probe-175226-dst/data2 does not exist.\nmmxcp: Command failed. Examine previous error messages to determine cause.\nexit status 6\n:error encountered running the command '/usr/lpp/mmfs/bin/scaleadmexec' with arguments 'admin_mmxcp,enable,--source,/ibm/fs1/csits-probe-175226-src/data,--target,/ibm/fs1/csits-probe-175226-dst/data2': exit status 6",
+          "status": "ABORTED",
+          "details": []
+        }
+      },
+      {
+        "name": "MTo4YTU0ZjkwNC05ODc1LTQ1MmUtODdlMC03YzI5MjQzNTZiOGM=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo4YTU0ZjkwNC05ODc1LTQ1MmUtODdlMC03YzI5MjQzNTZiOGM=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.ListFilesetsRequest",
+            "filesystem": "fs1",
+            "view": "LONG",
+            "page_size": 0,
+            "page_token": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:22:56.417440746Z",
+          "completion_time": "2026-12-16T12:22:56.423643618Z",
+          "last_update_time": "2026-12-16T12:22:56.423643618Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.ListFilesetsResponse",
+          "filesets": [
+            {
+              "name": "root",
+              "fs_name": "fs1",
+              "id": 0,
+              "root_inode": "3",
+              "status": "FILESETSTATUS_LINKED",
+              "path": "/ibm/fs1",
+              "create_time": "2026-12-15T15:03:43Z",
+              "used_inodes": "",
+              "data_in_kb": "",
+              "comment": "root fileset",
+              "inode_space": 0,
+              "is_inode_space_owner": true,
+              "max_inodes": "329728",
+              "alloc_inodes": "329728",
+              "inode_space_mask": "1536",
+              "perm_change_flag": "PERMCHANGEFLAG_CHMODANDSETACL",
+              "prevent_snapshot_restore": false,
+              "perm_inherit_flag": "PERMINHERITFLAG_INHERIT_ACL_ONLY",
+              "fal_status": "FALSTATUS_DEFAULT",
+              "iam_mode": "IAMMODE_OFF",
+              "afm_attributes": null,
+              "inode_space_designation": "root",
+              "domain_id": 0,
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            },
+            {
+              "name": "csits-probe-175226-src",
+              "fs_name": "fs1",
+              "id": 1,
+              "root_inode": "524291",
+              "status": "FILESETSTATUS_LINKED",
+              "path": "/ibm/fs1/csits-probe-175226-src",
+              "parent_id": "0",
+              "create_time": "2026-12-16T12:22:27Z",
+              "used_inodes": "",
+              "data_in_kb": "",
+              "comment": "csits probe",
+              "inode_space": 1,
+              "is_inode_space_owner": true,
+              "max_inodes": "100352",
+              "alloc_inodes": "10240",
+              "inode_space_mask": "1536",
+              "perm_change_flag": "PERMCHANGEFLAG_CHMODANDSETACL",
+              "prevent_snapshot_restore": false,
+              "perm_inherit_flag": "PERMINHERITFLAG_INHERIT_ACL_ONLY",
+              "fal_status": "FALSTATUS_DEFAULT",
+              "iam_mode": "IAMMODE_OFF",
+              "afm_attributes": null,
+              "inode_space_designation": "csits-probe-175226-src",
+              "domain_id": 0,
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            },
+            {
+              "name": "csits-probe-175226-dst",
+              "fs_name": "fs1",
+              "id": 2,
+              "root_inode": "1048579",
+              "status": "FILESETSTATUS_LINKED",
+              "path": "/ibm/fs1/csits-probe-175226-dst",
+              "parent_id": "0",
+              "create_time": "2026-12-16T12:22:31Z",
+              "used_inodes": "",
+              "data_in_kb": "",
+              "comment": "csits probe",
+              "inode_space": 2,
+              "is_inode_space_owner": true,
+              "max_inodes": "100352",
+              "alloc_inodes": "10240",
+              "inode_space_mask": "1536",
+              "perm_change_flag": "PERMCHANGEFLAG_CHMODANDSETACL",
+              "prevent_snapshot_restore": false,
+              "perm_inherit_flag": "PERMINHERITFLAG_INHERIT_ACL_ONLY",
+              "fal_status": "FALSTATUS_DEFAULT",
+              "iam_mode": "IAMMODE_OFF",
+              "afm_attributes": null,
+              "inode_space_designation": "csits-probe-175226-dst",
+              "domain_id": 0,
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            }
+          ],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MTpmNzkwZTNmMi03MjA5LTQ0YWEtYmYzMy01ZjdkOTM4OGMzMzE=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpmNzkwZTNmMi03MjA5LTQ0YWEtYmYzMy01ZjdkOTM4OGMzMzE=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.ListFilesetsRequest",
+            "filesystem": "fs1",
+            "view": "LONG",
+            "page_size": 0,
+            "page_token": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:22:57.882549757Z",
+          "completion_time": "2026-12-16T12:22:57.887061928Z",
+          "last_update_time": "2026-12-16T12:22:57.887061928Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.ListFilesetsResponse",
+          "filesets": [
+            {
+              "name": "root",
+              "fs_name": "fs1",
+              "id": 0,
+              "root_inode": "3",
+              "status": "FILESETSTATUS_LINKED",
+              "path": "/ibm/fs1",
+              "create_time": "2026-12-15T15:03:43Z",
+              "used_inodes": "",
+              "data_in_kb": "",
+              "comment": "root fileset",
+              "inode_space": 0,
+              "is_inode_space_owner": true,
+              "max_inodes": "329728",
+              "alloc_inodes": "329728",
+              "inode_space_mask": "1536",
+              "perm_change_flag": "PERMCHANGEFLAG_CHMODANDSETACL",
+              "prevent_snapshot_restore": false,
+              "perm_inherit_flag": "PERMINHERITFLAG_INHERIT_ACL_ONLY",
+              "fal_status": "FALSTATUS_DEFAULT",
+              "iam_mode": "IAMMODE_OFF",
+              "afm_attributes": null,
+              "inode_space_designation": "root",
+              "domain_id": 0,
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            },
+            {
+              "name": "csits-probe-175226-src",
+              "fs_name": "fs1",
+              "id": 1,
+              "root_inode": "524291",
+              "status": "FILESETSTATUS_LINKED",
+              "path": "/ibm/fs1/csits-probe-175226-src",
+              "parent_id": "0",
+              "create_time": "2026-12-16T12:22:27Z",
+              "used_inodes": "",
+              "data_in_kb": "",
+              "comment": "csits probe",
+              "inode_space": 1,
+              "is_inode_space_owner": true,
+              "max_inodes": "100352",
+              "alloc_inodes": "10240",
+              "inode_space_mask": "1536",
+              "perm_change_flag": "PERMCHANGEFLAG_CHMODANDSETACL",
+              "prevent_snapshot_restore": false,
+              "perm_inherit_flag": "PERMINHERITFLAG_INHERIT_ACL_ONLY",
+              "fal_status": "FALSTATUS_DEFAULT",
+              "iam_mode": "IAMMODE_OFF",
+              "afm_attributes": null,
+              "inode_space_designation": "csits-probe-175226-src",
+              "domain_id": 0,
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            },
+            {
+              "name": "csits-probe-175226-dst",
+              "fs_name": "fs1",
+              "id": 2,
+              "root_inode": "1048579",
+              "status": "FILESETSTATUS_LINKED",
+              "path": "/ibm/fs1/csits-probe-175226-dst",
+              "parent_id": "0",
+              "create_time": "2026-12-16T12:22:31Z",
+              "used_inodes": "",
+              "data_in_kb": "",
+              "comment": "csits probe",
+              "inode_space": 2,
+              "is_inode_space_owner": true,
+              "max_inodes": "100352",
+              "alloc_inodes": "10240",
+              "inode_space_mask": "1536",
+              "perm_change_flag": "PERMCHANGEFLAG_CHMODANDSETACL",
+              "prevent_snapshot_restore": false,
+              "perm_inherit_flag": "PERMINHERITFLAG_INHERIT_ACL_ONLY",
+              "fal_status": "FALSTATUS_DEFAULT",
+              "iam_mode": "IAMMODE_OFF",
+              "afm_attributes": null,
+              "inode_space_designation": "csits-probe-175226-dst",
+              "domain_id": 0,
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            }
+          ],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MTo1NGIwOTkxNi05YjE5LTQ2ODItODk2OS1hYTA2OTUwOGFlMzY=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo1NGIwOTkxNi05YjE5LTQ2ODItODk2OS1hYTA2OTUwOGFlMzY=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.ListFilesetSnapshotsRequest",
+            "filesystem": "fs1",
+            "fileset": "csits-probe-175226-src",
+            "view": "SNAPSHOT_VIEW_UNSPECIFIED",
+            "page_size": 0,
+            "page_token": "",
+            "fast": false,
+            "qos_class": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:22:59.209922547Z",
+          "completion_time": "2026-12-16T12:22:59.215924331Z",
+          "last_update_time": "2026-12-16T12:22:59.215924331Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/snapshot.v3.ListSnapshotsResponse",
+          "snapshots": [
+            {
+              "name": "csits-snap",
+              "id": 5,
+              "status": "SNAPSHOTSTATUS_VALID",
+              "create_time": "2026-12-16T12:22:37Z",
+              "expiration_time": "2026-12-16T12:22:37Z",
+              "data_in_kb": "",
+              "metadata_in_kb": "",
+              "inode_bytes_in_kb": "",
+              "alloc_inode_bytes_in_kb": "",
+              "dir_bytes_in_kb": "",
+              "indirect_bytes_in_kb": "",
+              "xattr_bytes_in_kb": "",
+              "fileset_name": "csits-probe-175226-src",
+              "domain_id": 0,
+              "pcache_flags": []
+            }
+          ],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MTpmM2JhNTNjNy0yODlkLTRhZmItOGIxOS01MjQxNmI1MDllNWU=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpmM2JhNTNjNy0yODlkLTRhZmItOGIxOS01MjQxNmI1MDllNWU=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.DeleteFilesetSnapshotRequest",
+            "filesystem": "fs1",
+            "fileset": "csits-probe-175226-src",
+            "snapshot_name": "csits-snap",
+            "pit_continues_on_error": false,
+            "target_nodes": [],
+            "qos_class": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:23:00.580088869Z",
+          "completion_time": "2026-12-16T12:23:00.614906078Z",
+          "last_update_time": "2026-12-16T12:23:00.614906078Z",
+          "output": "Invalidating snapshot files in c...",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/snapshot.v3.DeleteSnapshotResponse",
+          "name": "csits-snap"
+        }
+      },
+      {
+        "name": "MTpiMTEwMDEwZC02YmI4LTQ3MzYtOGQ1Yi1hZTEyYTVhOWE3MzQ=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpiMTEwMDEwZC02YmI4LTQ3MzYtOGQ1Yi1hZTEyYTVhOWE3MzQ=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.UnlinkFilesetRequest",
+            "filesystem": "fs1",
+            "fileset_name": "csits-probe-175226-src",
+            "force": true
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:23:01.925339441Z",
+          "completion_time": "2026-12-16T12:23:01.959383438Z",
+          "last_update_time": "2026-12-16T12:23:01.959383438Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.Fileset",
+          "name": "csits-probe-175226-src",
+          "fs_name": "fs1",
+          "id": 1,
+          "root_inode": "",
+          "status": "FILESETSTATUS_UNLINKED",
+          "path": "--",
+          "create_time": null,
+          "used_inodes": "",
+          "data_in_kb": "",
+          "max_inodes": "0",
+          "inode_space_mask": "0",
+          "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+          "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+          "fal_status": "FALSTATUS_UNSPECIFIED",
+          "iam_mode": "IAMMODE_UNSPECIFIED",
+          "afm_attributes": null,
+          "domain_id": 0,
+          "disposition": "UNKNOWN_DISPOSITION",
+          "afm_ioflags": [],
+          "afm_parameters": {}
+        }
+      },
+      {
+        "name": "MTo0YjZjYzMxYi0zNmY3LTQ4YmQtOTVmMS0yYTI1ZjYxMGU3Mjk=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo0YjZjYzMxYi0zNmY3LTQ4YmQtOTVmMS0yYTI1ZjYxMGU3Mjk=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.DeleteFilesetRequest",
+            "filesystem": "fs1",
+            "fileset_name": "csits-probe-175226-src",
+            "force": true,
+            "pit_continues_on_error": false,
+            "qos_class": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:23:03.310286394Z",
+          "completion_time": "2026-12-16T12:23:03.458041440Z",
+          "last_update_time": "2026-12-16T12:23:03.458041440Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.DeleteFilesetResponse",
+          "pit_message": ""
+        }
+      },
+      {
+        "name": "MTozMWNmN2RlMy1mNWI1LTRkMGEtODFiYS04MGNmZTdkYzI3YWM=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTozMWNmN2RlMy1mNWI1LTRkMGEtODFiYS04MGNmZTdkYzI3YWM=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.UnlinkFilesetRequest",
+            "filesystem": "fs1",
+            "fileset_name": "csits-probe-175226-dst",
+            "force": true
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:23:05.777063597Z",
+          "completion_time": "2026-12-16T12:23:05.805535005Z",
+          "last_update_time": "2026-12-16T12:23:05.805535005Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.Fileset",
+          "name": "csits-probe-175226-dst",
+          "fs_name": "fs1",
+          "id": 2,
+          "root_inode": "",
+          "status": "FILESETSTATUS_UNLINKED",
+          "path": "--",
+          "create_time": null,
+          "used_inodes": "",
+          "data_in_kb": "",
+          "max_inodes": "0",
+          "inode_space_mask": "0",
+          "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+          "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+          "fal_status": "FALSTATUS_UNSPECIFIED",
+          "iam_mode": "IAMMODE_UNSPECIFIED",
+          "afm_attributes": null,
+          "domain_id": 0,
+          "disposition": "UNKNOWN_DISPOSITION",
+          "afm_ioflags": [],
+          "afm_parameters": {}
+        }
+      },
+      {
+        "name": "MTo4NTdkOGQ0Ny0xMTU1LTQxZjQtYjhjMC04MDVjZTY3ZWVkYWY=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo4NTdkOGQ0Ny0xMTU1LTQxZjQtYjhjMC04MDVjZTY3ZWVkYWY=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.DeleteFilesetRequest",
+            "filesystem": "fs1",
+            "fileset_name": "csits-probe-175226-dst",
+            "force": true,
+            "pit_continues_on_error": false,
+            "qos_class": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:23:07.115122017Z",
+          "completion_time": "2026-12-16T12:23:07.275706733Z",
+          "last_update_time": "2026-12-16T12:23:07.275706733Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.DeleteFilesetResponse",
+          "pit_message": ""
+        }
+      },
+      {
+        "name": "MTpjZTI1YzQwNS1hY2UwLTRmNGYtOTg3NS1mMTFkYWQ1M2Y4YjE=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpjZTI1YzQwNS1hY2UwLTRmNGYtOTg3NS1mMTFkYWQ1M2Y4YjE=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.ListFilesetsRequest",
+            "filesystem": "fs1",
+            "view": "BASIC",
+            "page_size": 0,
+            "page_token": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:23:08.613028503Z",
+          "completion_time": "2026-12-16T12:23:08.619157623Z",
+          "last_update_time": "2026-12-16T12:23:08.619157623Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.ListFilesetsResponse",
+          "filesets": [
+            {
+              "name": "root",
+              "fs_name": "fs1",
+              "id": 0,
+              "root_inode": "",
+              "status": "FILESETSTATUS_LINKED",
+              "path": "/ibm/fs1",
+              "create_time": null,
+              "used_inodes": "",
+              "data_in_kb": "",
+              "max_inodes": "0",
+              "inode_space_mask": "0",
+              "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+              "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+              "fal_status": "FALSTATUS_UNSPECIFIED",
+              "iam_mode": "IAMMODE_UNSPECIFIED",
+              "afm_attributes": null,
+              "domain_id": 0,
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            }
+          ],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MTo5ZjQ0OTRkOS0wZjhjLTRmYjctYTZhNi03NjU1YjM0OTQ3YTI=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo5ZjQ0OTRkOS0wZjhjLTRmYjctYTZhNi03NjU1YjM0OTQ3YTI=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.CreateFilesetRequest",
+            "filesystem": "fs1",
+            "fileset": {
+              "name": "csits-probe-175331-src",
+              "fs_name": "",
+              "root_inode": "",
+              "status": "FILESETSTATUS_UNSPECIFIED",
+              "path": "",
+              "create_time": null,
+              "used_inodes": "",
+              "data_in_kb": "",
+              "comment": "csits probe",
+              "max_inodes": "100000",
+              "alloc_inodes": "1024",
+              "inode_space_mask": "0",
+              "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+              "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+              "fal_status": "FALSTATUS_UNSPECIFIED",
+              "iam_mode": "IAMMODE_UNSPECIFIED",
+              "afm_attributes": null,
+              "inode_space_designation": "new",
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            }
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:23:32.804638611Z",
+          "completion_time": "2026-12-16T12:23:33.715239413Z",
+          "last_update_time": "2026-12-16T12:23:33.715239413Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.Fileset",
+          "name": "csits-probe-175331-src",
+          "fs_name": "fs1",
+          "id": 1,
+          "root_inode": "524291",
+          "status": "FILESETSTATUS_UNLINKED",
+          "path": "--",
+          "create_time": "2026-12-16T12:23:32Z",
+          "used_inodes": "",
+          "data_in_kb": "",
+          "comment": "csits probe",
+          "inode_space": 1,
+          "max_inodes": "100352",
+          "alloc_inodes": "10240",
+          "inode_space_mask": "0",
+          "perm_change_flag": "PERMCHANGEFLAG_CHMODANDSETACL",
+          "perm_inherit_flag": "PERMINHERITFLAG_INHERIT_ACL_ONLY",
+          "fal_status": "FALSTATUS_UNSPECIFIED",
+          "iam_mode": "IAMMODE_OFF",
+          "afm_attributes": null,
+          "afm_associated": false,
+          "inode_space_designation": "csits-probe-175331-src",
+          "domain_id": 0,
+          "disposition": "UNKNOWN_DISPOSITION",
+          "afm_ioflags": [],
+          "afm_parameters": {}
+        }
+      },
+      {
+        "name": "MTphMTI1NDRkMi0xOTA3LTRlM2UtYTViMS1hMTBmYzZiMTYyZjQ=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTphMTI1NDRkMi0xOTA3LTRlM2UtYTViMS1hMTBmYzZiMTYyZjQ=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.CreateFilesetRequest",
+            "filesystem": "fs1",
+            "fileset": {
+              "name": "csits-probe-175331-dst",
+              "fs_name": "",
+              "root_inode": "",
+              "status": "FILESETSTATUS_UNSPECIFIED",
+              "path": "",
+              "create_time": null,
+              "used_inodes": "",
+              "data_in_kb": "",
+              "comment": "csits probe",
+              "max_inodes": "100000",
+              "alloc_inodes": "1024",
+              "inode_space_mask": "0",
+              "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+              "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+              "fal_status": "FALSTATUS_UNSPECIFIED",
+              "iam_mode": "IAMMODE_UNSPECIFIED",
+              "afm_attributes": null,
+              "inode_space_designation": "new",
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            }
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:23:36.429390168Z",
+          "completion_time": "2026-12-16T12:23:37.307680042Z",
+          "last_update_time": "2026-12-16T12:23:37.307680042Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.Fileset",
+          "name": "csits-probe-175331-dst",
+          "fs_name": "fs1",
+          "id": 2,
+          "root_inode": "1048579",
+          "status": "FILESETSTATUS_UNLINKED",
+          "path": "--",
+          "create_time": "2026-12-16T12:23:36Z",
+          "used_inodes": "",
+          "data_in_kb": "",
+          "comment": "csits probe",
+          "inode_space": 2,
+          "max_inodes": "100352",
+          "alloc_inodes": "10240",
+          "inode_space_mask": "0",
+          "perm_change_flag": "PERMCHANGEFLAG_CHMODANDSETACL",
+          "perm_inherit_flag": "PERMINHERITFLAG_INHERIT_ACL_ONLY",
+          "fal_status": "FALSTATUS_UNSPECIFIED",
+          "iam_mode": "IAMMODE_OFF",
+          "afm_attributes": null,
+          "afm_associated": false,
+          "inode_space_designation": "csits-probe-175331-dst",
+          "domain_id": 0,
+          "disposition": "UNKNOWN_DISPOSITION",
+          "afm_ioflags": [],
+          "afm_parameters": {}
+        }
+      },
+      {
+        "name": "MTo1OTIyZmZiOS0yMzI4LTQwZmYtOGYzNy1iNDI3ZTNmY2RlYWU=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo1OTIyZmZiOS0yMzI4LTQwZmYtOGYzNy1iNDI3ZTNmY2RlYWU=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.CreateFilesetSnapshotRequest",
+            "filesystem": "fs1",
+            "fileset": "csits-probe-175331-src",
+            "snapshot": {
+              "name": "csits-snap",
+              "status": "SNAPSHOTSTATUS_UNSPECIFIED",
+              "create_time": null,
+              "expiration_time": "",
+              "data_in_kb": "",
+              "metadata_in_kb": "",
+              "inode_bytes_in_kb": "",
+              "alloc_inode_bytes_in_kb": "",
+              "dir_bytes_in_kb": "",
+              "indirect_bytes_in_kb": "",
+              "xattr_bytes_in_kb": "",
+              "fileset_name": "",
+              "domain_id": 0,
+              "pcache_flags": []
+            }
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:23:42.687798974Z",
+          "completion_time": "2026-12-16T12:23:42.816826847Z",
+          "last_update_time": "2026-12-16T12:23:42.816826847Z",
+          "output": "Flushing dirty data for snapshot...",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/snapshot.v3.Snapshot",
+          "name": "csits-snap",
+          "status": "SNAPSHOTSTATUS_UNSPECIFIED",
+          "create_time": null,
+          "expiration_time": "",
+          "data_in_kb": "",
+          "metadata_in_kb": "",
+          "inode_bytes_in_kb": "",
+          "alloc_inode_bytes_in_kb": "",
+          "dir_bytes_in_kb": "",
+          "indirect_bytes_in_kb": "",
+          "xattr_bytes_in_kb": "",
+          "fileset_name": "",
+          "domain_id": 0,
+          "pcache_flags": []
+        }
+      },
+      {
+        "name": "MTo1ODJlOGQwYi1jNGE3LTQ3N2ItYTlkOC0yZjg4Y2Y5NDc2YTM=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo1ODJlOGQwYi1jNGE3LTQ3N2ItYTlkOC0yZjg4Y2Y5NDc2YTM=",
+          "operation_details": {
+            "@type": "type.googleapis.com/utils.v3.EnableXCPOperationRequest",
+            "source": "data",
+            "target": "/ibm/fs1/csits-probe-175331-dst/data",
+            "snapshot_device": "fs1",
+            "snapshot_fileset_name": "csits-probe-175331-src",
+            "snapshot_name": "csits-snap",
+            "force": false,
+            "copy_attributes": [],
+            "copy_migrated": false,
+            "hard_links": false,
+            "nodes": [],
+            "global_work_dir": "",
+            "local_work_directory": "",
+            "qos": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:23:44.193696039Z",
+          "completion_time": "2026-12-16T12:23:55.140336140Z",
+          "last_update_time": "2026-12-16T12:23:55.140336140Z",
+          "output": "[I] Beginning verification of pa...",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/utils.v3.EnableXCPOperationResponse",
+          "command_output": "[I] Beginning verification of parallel copy command parameters.\n[I] Running policy commands with generated rules based on input configuration.\n[I] Participating nodes will log information to their copy of /var/adm/ras/mmxcp.log.\n[I] Successfully completed running parallel copy command.\n\n",
+          "error": null
+        }
+      },
+      {
+        "name": "MToxOWIzY2I2Zi05YWZjLTRjZjQtYWU2Mi1hMzdhMWU3NDk1MTU=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MToxOWIzY2I2Zi05YWZjLTRjZjQtYWU2Mi1hMzdhMWU3NDk1MTU=",
+          "operation_details": {
+            "@type": "type.googleapis.com/utils.v3.EnableXCPOperationRequest",
+            "source": "/ibm/fs1/csits-probe-175331-src/data",
+            "target": "/ibm/fs1/csits-probe-175331-dst/data",
+            "snapshot_device": "fs1",
+            "snapshot_fileset_name": "csits-probe-175331-src",
+            "snapshot_name": "csits-snap",
+            "force": false,
+            "copy_attributes": [],
+            "copy_migrated": false,
+            "hard_links": false,
+            "nodes": [],
+            "global_work_dir": "",
+            "local_work_directory": "",
+            "qos": ""
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-16T12:24:02.499286056Z",
+          "completion_time": "2026-12-16T12:24:05.463716384Z",
+          "last_update_time": "2026-12-16T12:24:05.463716384Z",
+          "output": "[I] Beginning verification of pa...",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 409,
+          "message": "[I] Beginning verification of parallel copy command parameters.\n\n[E] Source path: /ibm/fs1/csits-probe-175331-src/.snapshots/csits-snap//ibm/fs1/csits-probe-175331-src/data does not exist.\nmmxcp: Command failed. Examine previous error messages to determine cause.\nexit status 6\n:error encountered running the command '/usr/lpp/mmfs/bin/scaleadmexec' with arguments 'admin_mmxcp,enable,--source,/ibm/fs1/csits-probe-175331-src/data,--target,/ibm/fs1/csits-probe-175331-dst/data,--snapshot,fs1:csits-probe-175331-src:csits-snap': exit status 6",
+          "status": "ABORTED",
+          "details": []
+        }
+      },
+      {
+        "name": "MTo1ZjA2OWZhZi0xYWYxLTRhMGQtODJlNy00MmFiYzZiZDE4NDY=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo1ZjA2OWZhZi0xYWYxLTRhMGQtODJlNy00MmFiYzZiZDE4NDY=",
+          "operation_details": {
+            "@type": "type.googleapis.com/utils.v3.EnableXCPOperationRequest",
+            "source": "/ibm/fs1/csits-probe-175331-src/data",
+            "target": "/ibm/fs1/csits-probe-175331-dst/data",
+            "snapshot_device": "",
+            "snapshot_fileset_name": "",
+            "snapshot_name": "",
+            "force": false,
+            "copy_attributes": [],
+            "copy_migrated": false,
+            "hard_links": false,
+            "nodes": [],
+            "global_work_dir": "",
+            "local_work_directory": "",
+            "qos": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:24:10.543124280Z",
+          "completion_time": "2026-12-16T12:24:20.296871460Z",
+          "last_update_time": "2026-12-16T12:24:20.296871460Z",
+          "output": "[I] Beginning verification of pa...",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/utils.v3.EnableXCPOperationResponse",
+          "command_output": "[I] Beginning verification of parallel copy command parameters.\n[I] Running policy commands with generated rules based on input configuration.\n[I] Participating nodes will log information to their copy of /var/adm/ras/mmxcp.log.\n[I] Successfully completed running parallel copy command.\n\n",
+          "error": null
+        }
+      },
+      {
+        "name": "MTphNDNlOWIxMS01NTY3LTRhYjUtOTIxZC04ZjRlNDk2ZDNjNTI=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTphNDNlOWIxMS01NTY3LTRhYjUtOTIxZC04ZjRlNDk2ZDNjNTI=",
+          "operation_details": {
+            "@type": "type.googleapis.com/utils.v3.EnableXCPOperationRequest",
+            "source": "/ibm/fs1/csits-probe-175331-src/.snapshots/csits-snap/data",
+            "target": "/ibm/fs1/csits-probe-175331-dst/data",
+            "snapshot_device": "",
+            "snapshot_fileset_name": "",
+            "snapshot_name": "",
+            "force": false,
+            "copy_attributes": [],
+            "copy_migrated": false,
+            "hard_links": false,
+            "nodes": [],
+            "global_work_dir": "",
+            "local_work_directory": "",
+            "qos": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:24:25.199344895Z",
+          "completion_time": "2026-12-16T12:24:35.454959267Z",
+          "last_update_time": "2026-12-16T12:24:35.454959267Z",
+          "output": "[I] Beginning verification of pa...",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/utils.v3.EnableXCPOperationResponse",
+          "command_output": "[I] Beginning verification of parallel copy command parameters.\n[I] Running policy commands with generated rules based on input configuration.\n[I] Participating nodes will log information to their copy of /var/adm/ras/mmxcp.log.\n[I] Successfully completed running parallel copy command.\n\n[W] Attention: --scope=inodespace (or fileset) must be specified with path /ibm/fs1/csits-probe-175331-src/.snapshots/csits-snap/data.  Continuing with --scope=inodespace.\n",
+          "error": null
+        }
+      },
+      {
+        "name": "MTpiNWZkYTEzYi1hNmNjLTRkMzMtYWZmNy1lNjFmOGUyNDcxZWM=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpiNWZkYTEzYi1hNmNjLTRkMzMtYWZmNy1lNjFmOGUyNDcxZWM=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.DeleteFilesetSnapshotRequest",
+            "filesystem": "fs1",
+            "fileset": "csits-probe-175331-src",
+            "snapshot_name": "csits-snap",
+            "pit_continues_on_error": false,
+            "target_nodes": [],
+            "qos_class": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:24:43.369712710Z",
+          "completion_time": "2026-12-16T12:24:43.407877290Z",
+          "last_update_time": "2026-12-16T12:24:43.407877290Z",
+          "output": "Invalidating snapshot files in c...",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/snapshot.v3.DeleteSnapshotResponse",
+          "name": "csits-snap"
+        }
+      },
+      {
+        "name": "MTozZDQ3ZDU2Yy0zMWY0LTQwNTAtYTRjYi00ZTYyMzhjZDgwZDQ=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTozZDQ3ZDU2Yy0zMWY0LTQwNTAtYTRjYi00ZTYyMzhjZDgwZDQ=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.UnlinkFilesetRequest",
+            "filesystem": "fs1",
+            "fileset_name": "csits-probe-175331-src",
+            "force": true
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:24:44.724774540Z",
+          "completion_time": "2026-12-16T12:24:44.749365057Z",
+          "last_update_time": "2026-12-16T12:24:44.749365057Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.Fileset",
+          "name": "csits-probe-175331-src",
+          "fs_name": "fs1",
+          "id": 1,
+          "root_inode": "",
+          "status": "FILESETSTATUS_UNLINKED",
+          "path": "--",
+          "create_time": null,
+          "used_inodes": "",
+          "data_in_kb": "",
+          "max_inodes": "0",
+          "inode_space_mask": "0",
+          "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+          "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+          "fal_status": "FALSTATUS_UNSPECIFIED",
+          "iam_mode": "IAMMODE_UNSPECIFIED",
+          "afm_attributes": null,
+          "domain_id": 0,
+          "disposition": "UNKNOWN_DISPOSITION",
+          "afm_ioflags": [],
+          "afm_parameters": {}
+        }
+      },
+      {
+        "name": "MToyM2IzMTJmOC00OGM0LTQyZDYtYmQ0NC0wMWU4YmY0MTlhYmI=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MToyM2IzMTJmOC00OGM0LTQyZDYtYmQ0NC0wMWU4YmY0MTlhYmI=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.DeleteFilesetRequest",
+            "filesystem": "fs1",
+            "fileset_name": "csits-probe-175331-src",
+            "force": true,
+            "pit_continues_on_error": false,
+            "qos_class": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:24:46.070329815Z",
+          "completion_time": "2026-12-16T12:24:46.208038859Z",
+          "last_update_time": "2026-12-16T12:24:46.208038859Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.DeleteFilesetResponse",
+          "pit_message": ""
+        }
+      },
+      {
+        "name": "MTozZDU3ZTYzMy1lMzUxLTQ3ODQtYmRlMC00OWEyOTI2NmZiNzg=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTozZDU3ZTYzMy1lMzUxLTQ3ODQtYmRlMC00OWEyOTI2NmZiNzg=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.UnlinkFilesetRequest",
+            "filesystem": "fs1",
+            "fileset_name": "csits-probe-175331-dst",
+            "force": true
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:24:47.522856620Z",
+          "completion_time": "2026-12-16T12:24:47.544330389Z",
+          "last_update_time": "2026-12-16T12:24:47.544330389Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.Fileset",
+          "name": "csits-probe-175331-dst",
+          "fs_name": "fs1",
+          "id": 2,
+          "root_inode": "",
+          "status": "FILESETSTATUS_UNLINKED",
+          "path": "--",
+          "create_time": null,
+          "used_inodes": "",
+          "data_in_kb": "",
+          "max_inodes": "0",
+          "inode_space_mask": "0",
+          "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+          "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+          "fal_status": "FALSTATUS_UNSPECIFIED",
+          "iam_mode": "IAMMODE_UNSPECIFIED",
+          "afm_attributes": null,
+          "domain_id": 0,
+          "disposition": "UNKNOWN_DISPOSITION",
+          "afm_ioflags": [],
+          "afm_parameters": {}
+        }
+      },
+      {
+        "name": "MTozNDQzMGMwNS0wNDc2LTRlNjAtYTQ1OS04OGE5MWMwMmI2NjU=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTozNDQzMGMwNS0wNDc2LTRlNjAtYTQ1OS04OGE5MWMwMmI2NjU=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.DeleteFilesetRequest",
+            "filesystem": "fs1",
+            "fileset_name": "csits-probe-175331-dst",
+            "force": true,
+            "pit_continues_on_error": false,
+            "qos_class": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:24:48.887334136Z",
+          "completion_time": "2026-12-16T12:24:49.053713209Z",
+          "last_update_time": "2026-12-16T12:24:49.053713209Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.DeleteFilesetResponse",
+          "pit_message": ""
+        }
+      },
+      {
+        "name": "MTo3YTgyMjBjZi1iMDI2LTQ1YjYtYjcwOC00NDYwOTBiNzQ1MmU=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo3YTgyMjBjZi1iMDI2LTQ1YjYtYjcwOC00NDYwOTBiNzQ1MmU=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.ListFilesetsRequest",
+            "filesystem": "fs1",
+            "view": "BASIC",
+            "page_size": 0,
+            "page_token": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-16T12:24:50.464528365Z",
+          "completion_time": "2026-12-16T12:24:50.468286165Z",
+          "last_update_time": "2026-12-16T12:24:50.468286165Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.ListFilesetsResponse",
+          "filesets": [
+            {
+              "name": "root",
+              "fs_name": "fs1",
+              "id": 0,
+              "root_inode": "",
+              "status": "FILESETSTATUS_LINKED",
+              "path": "/ibm/fs1",
+              "create_time": null,
+              "used_inodes": "",
+              "data_in_kb": "",
+              "max_inodes": "0",
+              "inode_space_mask": "0",
+              "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+              "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+              "fal_status": "FALSTATUS_UNSPECIFIED",
+              "iam_mode": "IAMMODE_UNSPECIFIED",
+              "afm_attributes": null,
+              "domain_id": 0,
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            }
+          ],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MToxMGNiMDdkOS00NmQ5LTQ3NDYtOTYyNC1kZDk0MWE4YTU5YzM=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MToxMGNiMDdkOS00NmQ5LTQ3NDYtOTYyNC1kZDk0MWE4YTU5YzM=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.ListFilesetsRequest",
+            "filesystem": "fs1",
+            "view": "BASIC",
+            "page_size": 0,
+            "page_token": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-17T19:30:34.122803601Z",
+          "completion_time": "2026-12-17T19:30:34.128515764Z",
+          "last_update_time": "2026-12-17T19:30:34.128515764Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.ListFilesetsResponse",
+          "filesets": [
+            {
+              "name": "root",
+              "fs_name": "fs1",
+              "id": 0,
+              "root_inode": "",
+              "status": "FILESETSTATUS_LINKED",
+              "path": "/ibm/fs1",
+              "create_time": null,
+              "used_inodes": "",
+              "data_in_kb": "",
+              "max_inodes": "0",
+              "inode_space_mask": "0",
+              "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+              "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+              "fal_status": "FALSTATUS_UNSPECIFIED",
+              "iam_mode": "IAMMODE_UNSPECIFIED",
+              "afm_attributes": null,
+              "domain_id": 0,
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            }
+          ],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MTo0YTM1NDkzMi1mNzQ1LTQ1YzMtYWJhMy1jMzk3NzQ1YmI4NTE=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo0YTM1NDkzMi1mNzQ1LTQ1YzMtYWJhMy1jMzk3NzQ1YmI4NTE=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.ListFilesystemSnapshotsRequest",
+            "filesystem": "fs1",
+            "view": "SNAPSHOT_VIEW_UNSPECIFIED",
+            "page_size": 0,
+            "page_token": "",
+            "fast": false,
+            "qos_class": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-17T19:33:51.738778839Z",
+          "completion_time": "2026-12-17T19:33:51.744109265Z",
+          "last_update_time": "2026-12-17T19:33:51.744109265Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/snapshot.v3.ListSnapshotsResponse",
+          "snapshots": [],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MTpjOWYyNzFmNi1iYzgxLTRmZjktYmMzYi1iNjAwYmI0NzQ1Mjg=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpjOWYyNzFmNi1iYzgxLTRmZjktYmMzYi1iNjAwYmI0NzQ1Mjg=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.ListFilesetsRequest",
+            "filesystem": "fs1",
+            "view": "FILESET_VIEW_UNSPECIFIED",
+            "page_size": 0,
+            "page_token": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-17T19:34:43.616863354Z",
+          "completion_time": "2026-12-17T19:34:43.622304029Z",
+          "last_update_time": "2026-12-17T19:34:43.622304029Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.ListFilesetsResponse",
+          "filesets": [
+            {
+              "name": "root",
+              "fs_name": "fs1",
+              "id": 0,
+              "root_inode": "",
+              "status": "FILESETSTATUS_LINKED",
+              "path": "/ibm/fs1",
+              "create_time": null,
+              "used_inodes": "",
+              "data_in_kb": "",
+              "max_inodes": "0",
+              "inode_space_mask": "0",
+              "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+              "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+              "fal_status": "FALSTATUS_UNSPECIFIED",
+              "iam_mode": "IAMMODE_UNSPECIFIED",
+              "afm_attributes": null,
+              "domain_id": 0,
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            }
+          ],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MTphNjk5MDk2Mi1hYzI4LTRjOTItYWVlZi05MDUxMTk5YTMyYzI=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTphNjk5MDk2Mi1hYzI4LTRjOTItYWVlZi05MDUxMTk5YTMyYzI=",
+          "operation_details": {
+            "@type": "type.googleapis.com/afmctl.v3.ListAFMFilesetStateRequest",
+            "filesystem": "fs1",
+            "page_size": 0,
+            "page_token": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-17T19:34:44.994743385Z",
+          "completion_time": "2026-12-17T19:34:45.485371116Z",
+          "last_update_time": "2026-12-17T19:34:45.485371116Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/afmctl.v3.ListAFMFilesetStateResponse",
+          "response": [],
+          "next_page_token": "",
+          "filesets": []
+        }
+      },
+      {
+        "name": "MTo5YzczN2E3Ny02Nzk2LTQwMWItODJjZi1iM2U3MWM2MjEyNTA=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo5YzczN2E3Ny02Nzk2LTQwMWItODJjZi1iM2U3MWM2MjEyNTA=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.GetUsageRequest",
+            "filesystem": "fs1",
+            "fileset_name": "root",
+            "view": "USAGE_VIEW_UNSPECIFIED"
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-17T19:34:49.628609933Z",
+          "completion_time": "2026-12-17T19:34:50.557650619Z",
+          "last_update_time": "2026-12-17T19:34:50.557650619Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.FilesetUsage",
+          "fileset_name": "root",
+          "status": "FILESETSTATUS_LINKED",
+          "path": "/ibm/fs1",
+          "data_in_kb": "1318912KiB"
+        }
+      },
+      {
+        "name": "MTo0ZGJjZTg3MS0yZDY4LTQ4NjctYjg2OC1mNjFjOGIxNmVlZWM=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo0ZGJjZTg3MS0yZDY4LTQ4NjctYjg2OC1mNjFjOGIxNmVlZWM=",
+          "operation_details": {
+            "@type": "type.googleapis.com/afmctl.v3.CheckDirtyAFMFilesetRequest",
+            "filesystem": "fs1",
+            "fileset": "root",
+            "dir_path": "",
+            "dirty_data": false,
+            "escaped_chars": false
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:34:51.923096291Z",
+          "completion_time": "2026-12-17T19:34:51.982563651Z",
+          "last_update_time": "2026-12-17T19:34:51.982563651Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 400,
+          "message": "afmTarget is not mapped(-).",
+          "status": "INVALID_ARGUMENT",
+          "details": []
+        }
+      },
+      {
+        "name": "MTowZjk2MmFkOC0yYjU4LTRlNDAtYjdiZC04NzEzZDMxZmFlMzA=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTowZjk2MmFkOC0yYjU4LTRlNDAtYjdiZC04NzEzZDMxZmFlMzA=",
+          "operation_details": {
+            "@type": "type.googleapis.com/afmctl.v3.CheckUncachedAFMFilesetRequest",
+            "filesystem": "fs1",
+            "fileset": "root",
+            "dir_path": "",
+            "check_unmigrated": false,
+            "escaped_chars": false
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:34:53.345210477Z",
+          "completion_time": "2026-12-17T19:34:53.387745618Z",
+          "last_update_time": "2026-12-17T19:34:53.387745618Z",
+          "output": "Verifying whether all the data i...",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 400,
+          "message": "afmTarget is not mapped(-).",
+          "status": "INVALID_ARGUMENT",
+          "details": []
+        }
+      },
+      {
+        "name": "MTo1YTE1NTQzMy0zNTNiLTQ0MzYtOTc5ZS1jYzUwZmQ2N2U5Zjg=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo1YTE1NTQzMy0zNTNiLTQ0MzYtOTc5ZS1jYzUwZmQ2N2U5Zjg=",
+          "operation_details": {
+            "@type": "type.googleapis.com/afmctl.v3.GetPsnapAFMFilesetRequest",
+            "filesystem": "fs1",
+            "fileset": "root"
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:34:56.690682308Z",
+          "completion_time": "2026-12-17T19:34:57.183308649Z",
+          "last_update_time": "2026-12-17T19:34:57.183308649Z",
+          "output": "fileset root does not appear to ...",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 400,
+          "message": "fileset root does not appear to be pcache-enabled: \nOperation not permitted\nexit status 1\n",
+          "status": "FAILED_PRECONDITION",
+          "details": []
+        }
+      },
+      {
+        "name": "MTozN2FhY2E2NC1iNzI4LTRhYjktYmMxZS04NTYxMjcyM2MzMjk=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTozN2FhY2E2NC1iNzI4LTRhYjktYmMxZS04NTYxMjcyM2MzMjk=",
+          "operation_details": {
+            "@type": "type.googleapis.com/afmctl.v3.GetAFMFilesetStateRequest",
+            "filesystem": "fs1",
+            "fileset": "root"
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:34:58.676107367Z",
+          "completion_time": "2026-12-17T19:34:58.721115754Z",
+          "last_update_time": "2026-12-17T19:34:58.721115754Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 400,
+          "message": "afmTarget is not mapped(-).",
+          "status": "INVALID_ARGUMENT",
+          "details": []
+        }
+      },
+      {
+        "name": "MToxYjE1OWFmOC1lZWNjLTQ5ZDktOGQyNi1jNmU0MGE5MWZiMzY=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MToxYjE1OWFmOC1lZWNjLTQ5ZDktOGQyNi1jNmU0MGE5MWZiMzY=",
+          "operation_details": {
+            "@type": "type.googleapis.com/afmcosctl.v3.CheckTCTFilesRequest",
+            "filesystem": "fs1",
+            "fileset": "root"
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:35:00.104284083Z",
+          "completion_time": "2026-12-17T19:35:00.172110598Z",
+          "last_update_time": "2026-12-17T19:35:00.172110598Z",
+          "output": "Checking for TCT-enabled files i...",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 400,
+          "message": "afmTarget is not mapped(-).",
+          "status": "INVALID_ARGUMENT",
+          "details": []
+        }
+      },
+      {
+        "name": "MTpjZjhjNzI0ZS1jNWEwLTQxNDQtYjJjNS0yMTRlZjliMTUxYzM=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpjZjhjNzI0ZS1jNWEwLTQxNDQtYjJjNS0yMTRlZjliMTUxYzM=",
+          "operation_details": {
+            "@type": "type.googleapis.com/quota.v3.ListFilesetQuotasRequest",
+            "filesystem": "fs1",
+            "fileset": "root",
+            "page_size": 1024,
+            "page_token": "",
+            "default": false
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:35:02.947747739Z",
+          "completion_time": "2026-12-17T19:35:02.955648663Z",
+          "last_update_time": "2026-12-17T19:35:02.955648663Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 400,
+          "message": "per-fileset quota not enabled on 'fs1'",
+          "status": "FAILED_PRECONDITION",
+          "details": []
+        }
+      },
+      {
+        "name": "MTphNzUxYTQ2MS02MjU3LTQ3ZmItODU3Ni05YzQ0ZDFlNzNjMTM=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTphNzUxYTQ2MS02MjU3LTQ3ZmItODU3Ni05YzQ0ZDFlNzNjMTM=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.ListFilesetSnapshotsRequest",
+            "filesystem": "fs1",
+            "fileset": "root",
+            "view": "SNAPSHOT_VIEW_UNSPECIFIED",
+            "page_size": 0,
+            "page_token": "",
+            "fast": false,
+            "qos_class": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-17T19:35:04.323060914Z",
+          "completion_time": "2026-12-17T19:35:04.328089399Z",
+          "last_update_time": "2026-12-17T19:35:04.328089399Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/snapshot.v3.ListSnapshotsResponse",
+          "snapshots": [],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MTpjM2UwYzdmYS03MjAwLTQwZGUtODNiNi00NmUwZmIwODYzNWY=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpjM2UwYzdmYS03MjAwLTQwZGUtODNiNi00NmUwZmIwODYzNWY=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.GetFilesetSnapshotRequest",
+            "filesystem": "fs1",
+            "fileset": "root",
+            "snapshot_name": "none",
+            "view": "SNAPSHOT_VIEW_UNSPECIFIED",
+            "fast": false,
+            "qos_class": ""
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:35:07.143957269Z",
+          "completion_time": "2026-12-17T19:35:07.168371321Z",
+          "last_update_time": "2026-12-17T19:35:07.168371321Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 404,
+          "message": "snapshot named none does not exist.",
+          "status": "NOT_FOUND",
+          "details": []
+        }
+      },
+      {
+        "name": "MTphYWMwNWU1MS0wN2I4LTRhZTEtODMyMi0wNzc4ZWY0MzQwYjI=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTphYWMwNWU1MS0wN2I4LTRhZTEtODMyMi0wNzc4ZWY0MzQwYjI=",
+          "operation_details": {
+            "@type": "type.googleapis.com/quota.v3.ListFilesystemQuotasRequest",
+            "filesystem": "fs1",
+            "page_size": 1024,
+            "page_token": "",
+            "show_perfileset_quotas": false,
+            "default": false,
+            "filter": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-17T19:35:16.826858473Z",
+          "completion_time": "2026-12-17T19:35:16.834353922Z",
+          "last_update_time": "2026-12-17T19:35:16.834353922Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/quota.v3.ListFilesystemQuotasResponse",
+          "quotas": [],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MToxMzFhYzQwMC0xY2NjLTRlZGMtYmIyMi0zNDNiZWY2Mzk3YmQ=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MToxMzFhYzQwMC0xY2NjLTRlZGMtYmIyMi0zNDNiZWY2Mzk3YmQ=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.ListFilesystemSnapshotsRequest",
+            "filesystem": "fs1",
+            "view": "SNAPSHOT_VIEW_UNSPECIFIED",
+            "page_size": 0,
+            "page_token": "",
+            "fast": false,
+            "qos_class": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-17T19:35:18.230111178Z",
+          "completion_time": "2026-12-17T19:35:18.234828088Z",
+          "last_update_time": "2026-12-17T19:35:18.234828088Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/snapshot.v3.ListSnapshotsResponse",
+          "snapshots": [],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MTpiM2NjN2NhOC1iNzIwLTRmMDgtYjVmNC05NGJkNTI5YmZiYjU=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpiM2NjN2NhOC1iNzIwLTRmMDgtYjVmNC05NGJkNTI5YmZiYjU=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.GetFilesystemSnapshotRequest",
+            "filesystem": "fs1",
+            "snapshot_name": "none",
+            "view": "SNAPSHOT_VIEW_UNSPECIFIED",
+            "fast": false,
+            "qos_class": ""
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:35:21.070070433Z",
+          "completion_time": "2026-12-17T19:35:21.094690548Z",
+          "last_update_time": "2026-12-17T19:35:21.094690548Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 404,
+          "message": "snapshot named none does not exist.",
+          "status": "NOT_FOUND",
+          "details": []
+        }
+      },
+      {
+        "name": "MTo2NzU5ODg0Zi0xZTRiLTRiZTctYjJkYi00YjYzMDdlYzZjZmI=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo2NzU5ODg0Zi0xZTRiLTRiZTctYjJkYi00YjYzMDdlYzZjZmI=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.ListFilesystemSnapshotsRequest",
+            "filesystem": "fs1",
+            "view": "SNAPSHOT_VIEW_UNSPECIFIED",
+            "page_size": 0,
+            "page_token": "",
+            "fast": false,
+            "qos_class": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-17T19:39:40.350337765Z",
+          "completion_time": "2026-12-17T19:39:40.357825385Z",
+          "last_update_time": "2026-12-17T19:39:40.357825385Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/snapshot.v3.ListSnapshotsResponse",
+          "snapshots": [],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MTozNTgwMmM1OC03OTcxLTQ3MzYtYmExZi1lNGQwZTA4ZTg1MGY=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTozNTgwMmM1OC03OTcxLTQ3MzYtYmExZi1lNGQwZTA4ZTg1MGY=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.ListFilesetsRequest",
+            "filesystem": "fs1",
+            "view": "FILESET_VIEW_UNSPECIFIED",
+            "page_size": 0,
+            "page_token": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-17T19:40:33.121377871Z",
+          "completion_time": "2026-12-17T19:40:33.126530783Z",
+          "last_update_time": "2026-12-17T19:40:33.126530783Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.ListFilesetsResponse",
+          "filesets": [
+            {
+              "name": "root",
+              "fs_name": "fs1",
+              "id": 0,
+              "root_inode": "",
+              "status": "FILESETSTATUS_LINKED",
+              "path": "/ibm/fs1",
+              "create_time": null,
+              "used_inodes": "",
+              "data_in_kb": "",
+              "max_inodes": "0",
+              "inode_space_mask": "0",
+              "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+              "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+              "fal_status": "FALSTATUS_UNSPECIFIED",
+              "iam_mode": "IAMMODE_UNSPECIFIED",
+              "afm_attributes": null,
+              "domain_id": 0,
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            }
+          ],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MTo0ZDhjMmU4ZC0xMmQ5LTQ2NDQtYjEyNS1kZTY0MDg3MDdhZTM=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo0ZDhjMmU4ZC0xMmQ5LTQ2NDQtYjEyNS1kZTY0MDg3MDdhZTM=",
+          "operation_details": {
+            "@type": "type.googleapis.com/afmctl.v3.ListAFMFilesetStateRequest",
+            "filesystem": "fs1",
+            "page_size": 0,
+            "page_token": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-17T19:40:34.518640805Z",
+          "completion_time": "2026-12-17T19:40:35.106380123Z",
+          "last_update_time": "2026-12-17T19:40:35.106380123Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/afmctl.v3.ListAFMFilesetStateResponse",
+          "response": [],
+          "next_page_token": "",
+          "filesets": []
+        }
+      },
+      {
+        "name": "MToxNjc0ZmVjMi04MmFmLTRjZDQtYjExMC1lZGJlZjNjMmJkODM=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MToxNjc0ZmVjMi04MmFmLTRjZDQtYjExMC1lZGJlZjNjMmJkODM=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.GetUsageRequest",
+            "filesystem": "fs1",
+            "fileset_name": "root",
+            "view": "USAGE_VIEW_UNSPECIFIED"
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-17T19:40:39.297173181Z",
+          "completion_time": "2026-12-17T19:40:40.370238506Z",
+          "last_update_time": "2026-12-17T19:40:40.370238506Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.FilesetUsage",
+          "fileset_name": "root",
+          "status": "FILESETSTATUS_LINKED",
+          "path": "/ibm/fs1",
+          "data_in_kb": "1318912KiB"
+        }
+      },
+      {
+        "name": "MTpmNzVjMGIwMy00YTlmLTRhOWYtYThlZC0yYTRlMjMxM2NiY2M=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpmNzVjMGIwMy00YTlmLTRhOWYtYThlZC0yYTRlMjMxM2NiY2M=",
+          "operation_details": {
+            "@type": "type.googleapis.com/afmctl.v3.CheckDirtyAFMFilesetRequest",
+            "filesystem": "fs1",
+            "fileset": "root",
+            "dir_path": "",
+            "dirty_data": false,
+            "escaped_chars": false
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:40:41.725313959Z",
+          "completion_time": "2026-12-17T19:40:41.781290891Z",
+          "last_update_time": "2026-12-17T19:40:41.781290891Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 400,
+          "message": "afmTarget is not mapped(-).",
+          "status": "INVALID_ARGUMENT",
+          "details": []
+        }
+      },
+      {
+        "name": "MTplN2JlNWUzMi05MjUxLTQzYzMtYTU4ZC0yNGFmYTVmNTNjMGU=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTplN2JlNWUzMi05MjUxLTQzYzMtYTU4ZC0yNGFmYTVmNTNjMGU=",
+          "operation_details": {
+            "@type": "type.googleapis.com/afmctl.v3.CheckUncachedAFMFilesetRequest",
+            "filesystem": "fs1",
+            "fileset": "root",
+            "dir_path": "",
+            "check_unmigrated": false,
+            "escaped_chars": false
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:40:43.159824115Z",
+          "completion_time": "2026-12-17T19:40:43.211410793Z",
+          "last_update_time": "2026-12-17T19:40:43.211410793Z",
+          "output": "Verifying whether all the data i...",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 400,
+          "message": "afmTarget is not mapped(-).",
+          "status": "INVALID_ARGUMENT",
+          "details": []
+        }
+      },
+      {
+        "name": "MTpiMmExODkzOC1lN2IzLTQ0MWQtYmJmZi0xZTJlZWYwNDE1ZTg=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpiMmExODkzOC1lN2IzLTQ0MWQtYmJmZi0xZTJlZWYwNDE1ZTg=",
+          "operation_details": {
+            "@type": "type.googleapis.com/afmctl.v3.GetPsnapAFMFilesetRequest",
+            "filesystem": "fs1",
+            "fileset": "root"
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:40:46.475621343Z",
+          "completion_time": "2026-12-17T19:40:47.029536121Z",
+          "last_update_time": "2026-12-17T19:40:47.029536121Z",
+          "output": "fileset root does not appear to ...",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 400,
+          "message": "fileset root does not appear to be pcache-enabled: \nOperation not permitted\nexit status 1\n",
+          "status": "FAILED_PRECONDITION",
+          "details": []
+        }
+      },
+      {
+        "name": "MTo3NTIwMDBmMi02MTMwLTQyYTEtYTNlNy1jMDUxMTdkMzY1ZjI=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo3NTIwMDBmMi02MTMwLTQyYTEtYTNlNy1jMDUxMTdkMzY1ZjI=",
+          "operation_details": {
+            "@type": "type.googleapis.com/afmctl.v3.GetAFMFilesetStateRequest",
+            "filesystem": "fs1",
+            "fileset": "root"
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:40:48.499392032Z",
+          "completion_time": "2026-12-17T19:40:48.544280035Z",
+          "last_update_time": "2026-12-17T19:40:48.544280035Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 400,
+          "message": "afmTarget is not mapped(-).",
+          "status": "INVALID_ARGUMENT",
+          "details": []
+        }
+      },
+      {
+        "name": "MTo4NjRjMDRmNS0zYjQyLTQyMGUtOWM2ZC05YjkyNjg5M2QxYjU=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo4NjRjMDRmNS0zYjQyLTQyMGUtOWM2ZC05YjkyNjg5M2QxYjU=",
+          "operation_details": {
+            "@type": "type.googleapis.com/afmcosctl.v3.CheckTCTFilesRequest",
+            "filesystem": "fs1",
+            "fileset": "root"
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:40:49.981600090Z",
+          "completion_time": "2026-12-17T19:40:50.033892304Z",
+          "last_update_time": "2026-12-17T19:40:50.033892304Z",
+          "output": "Checking for TCT-enabled files i...",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 400,
+          "message": "afmTarget is not mapped(-).",
+          "status": "INVALID_ARGUMENT",
+          "details": []
+        }
+      },
+      {
+        "name": "MTo0MDBjODljZS1kYTkxLTQ0MDEtODRhMS1iYjI0NGExYTU1Y2I=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo0MDBjODljZS1kYTkxLTQ0MDEtODRhMS1iYjI0NGExYTU1Y2I=",
+          "operation_details": {
+            "@type": "type.googleapis.com/quota.v3.ListFilesetQuotasRequest",
+            "filesystem": "fs1",
+            "fileset": "root",
+            "page_size": 1024,
+            "page_token": "",
+            "default": false
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:40:52.757512439Z",
+          "completion_time": "2026-12-17T19:40:52.765702550Z",
+          "last_update_time": "2026-12-17T19:40:52.765702550Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 400,
+          "message": "per-fileset quota not enabled on 'fs1'",
+          "status": "FAILED_PRECONDITION",
+          "details": []
+        }
+      },
+      {
+        "name": "MTpmNTM0ZGM1OS05OTMzLTRiNjItYmEwOC1lMTc4YmVmZGQ2NjQ=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpmNTM0ZGM1OS05OTMzLTRiNjItYmEwOC1lMTc4YmVmZGQ2NjQ=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.ListFilesetSnapshotsRequest",
+            "filesystem": "fs1",
+            "fileset": "root",
+            "view": "SNAPSHOT_VIEW_UNSPECIFIED",
+            "page_size": 0,
+            "page_token": "",
+            "fast": false,
+            "qos_class": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-17T19:40:54.159550579Z",
+          "completion_time": "2026-12-17T19:40:54.164985691Z",
+          "last_update_time": "2026-12-17T19:40:54.164985691Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/snapshot.v3.ListSnapshotsResponse",
+          "snapshots": [],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MToyNTVjMjc2MS1jOGMxLTRiMmEtODc1NC04NjVmNjRiZmQ0OGU=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MToyNTVjMjc2MS1jOGMxLTRiMmEtODc1NC04NjVmNjRiZmQ0OGU=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.GetFilesetSnapshotRequest",
+            "filesystem": "fs1",
+            "fileset": "root",
+            "snapshot_name": "none",
+            "view": "SNAPSHOT_VIEW_UNSPECIFIED",
+            "fast": false,
+            "qos_class": ""
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:40:56.898377978Z",
+          "completion_time": "2026-12-17T19:40:56.929736055Z",
+          "last_update_time": "2026-12-17T19:40:56.929736055Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 404,
+          "message": "snapshot named none does not exist.",
+          "status": "NOT_FOUND",
+          "details": []
+        }
+      },
+      {
+        "name": "MToxNWE0Y2Q0OS0zY2Y1LTQ5NmItOTk2Zi1iMDVmMWYxYWQ0Njk=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MToxNWE0Y2Q0OS0zY2Y1LTQ5NmItOTk2Zi1iMDVmMWYxYWQ0Njk=",
+          "operation_details": {
+            "@type": "type.googleapis.com/quota.v3.ListFilesystemQuotasRequest",
+            "filesystem": "fs1",
+            "page_size": 1024,
+            "page_token": "",
+            "show_perfileset_quotas": false,
+            "default": false,
+            "filter": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-17T19:41:07.183875382Z",
+          "completion_time": "2026-12-17T19:41:07.195481765Z",
+          "last_update_time": "2026-12-17T19:41:07.195481765Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/quota.v3.ListFilesystemQuotasResponse",
+          "quotas": [],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MTpiZGI2NmVjNy1mMDY3LTRmODQtOWU5OC1jNTU5OThkZjFiN2E=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpiZGI2NmVjNy1mMDY3LTRmODQtOWU5OC1jNTU5OThkZjFiN2E=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.ListFilesystemSnapshotsRequest",
+            "filesystem": "fs1",
+            "view": "SNAPSHOT_VIEW_UNSPECIFIED",
+            "page_size": 0,
+            "page_token": "",
+            "fast": false,
+            "qos_class": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-17T19:41:08.575169924Z",
+          "completion_time": "2026-12-17T19:41:08.584104636Z",
+          "last_update_time": "2026-12-17T19:41:08.584104636Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/snapshot.v3.ListSnapshotsResponse",
+          "snapshots": [],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MTo5Nzg4YzkxMi1jM2Y0LTQxZjQtOWFiYy1lMDkyMjE2ZmQ0ODE=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo5Nzg4YzkxMi1jM2Y0LTQxZjQtOWFiYy1lMDkyMjE2ZmQ0ODE=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.GetFilesystemSnapshotRequest",
+            "filesystem": "fs1",
+            "snapshot_name": "none",
+            "view": "SNAPSHOT_VIEW_UNSPECIFIED",
+            "fast": false,
+            "qos_class": ""
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:41:11.409757812Z",
+          "completion_time": "2026-12-17T19:41:11.436923591Z",
+          "last_update_time": "2026-12-17T19:41:11.436923591Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 404,
+          "message": "snapshot named none does not exist.",
+          "status": "NOT_FOUND",
+          "details": []
+        }
+      },
+      {
+        "name": "MTpjZjliMDJhYy0xNDhjLTQxZTItYWJmNS05OThhYWFlYmY0YTc=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpjZjliMDJhYy0xNDhjLTQxZTItYWJmNS05OThhYWFlYmY0YTc=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.ListFilesystemSnapshotsRequest",
+            "filesystem": "fs1",
+            "view": "SNAPSHOT_VIEW_UNSPECIFIED",
+            "page_size": 0,
+            "page_token": "",
+            "fast": false,
+            "qos_class": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-17T19:55:00.598572683Z",
+          "completion_time": "2026-12-17T19:55:00.604963027Z",
+          "last_update_time": "2026-12-17T19:55:00.604963027Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/snapshot.v3.ListSnapshotsResponse",
+          "snapshots": [],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MToxOGIwZjM3Yy0wZjcyLTRlYzAtOTUxOC02ODdjYWFhNzcyZTY=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MToxOGIwZjM3Yy0wZjcyLTRlYzAtOTUxOC02ODdjYWFhNzcyZTY=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.ListFilesystemSnapshotsRequest",
+            "filesystem": "fs1",
+            "view": "SNAPSHOT_VIEW_UNSPECIFIED",
+            "page_size": 0,
+            "page_token": "",
+            "fast": false,
+            "qos_class": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-17T19:56:32.715281244Z",
+          "completion_time": "2026-12-17T19:56:32.721586157Z",
+          "last_update_time": "2026-12-17T19:56:32.721586157Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/snapshot.v3.ListSnapshotsResponse",
+          "snapshots": [],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MTpjMWVkMzczMy00ZjdkLTQ0ZmYtOTkwNS00NmUzYzYzYTQ5MjE=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpjMWVkMzczMy00ZjdkLTQ0ZmYtOTkwNS00NmUzYzYzYTQ5MjE=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.ListFilesetsRequest",
+            "filesystem": "fs1",
+            "view": "FILESET_VIEW_UNSPECIFIED",
+            "page_size": 0,
+            "page_token": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-17T19:57:24.385317806Z",
+          "completion_time": "2026-12-17T19:57:24.389155698Z",
+          "last_update_time": "2026-12-17T19:57:24.389155698Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.ListFilesetsResponse",
+          "filesets": [
+            {
+              "name": "root",
+              "fs_name": "fs1",
+              "id": 0,
+              "root_inode": "",
+              "status": "FILESETSTATUS_LINKED",
+              "path": "/ibm/fs1",
+              "create_time": null,
+              "used_inodes": "",
+              "data_in_kb": "",
+              "max_inodes": "0",
+              "inode_space_mask": "0",
+              "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+              "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+              "fal_status": "FALSTATUS_UNSPECIFIED",
+              "iam_mode": "IAMMODE_UNSPECIFIED",
+              "afm_attributes": null,
+              "domain_id": 0,
+              "disposition": "UNKNOWN_DISPOSITION",
+              "afm_ioflags": [],
+              "afm_parameters": {}
+            }
+          ],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MTo3ZGRlMDM3OC0xYWQzLTRmNmItYWJhNy1iN2I2MzIwYTAyNTE=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo3ZGRlMDM3OC0xYWQzLTRmNmItYWJhNy1iN2I2MzIwYTAyNTE=",
+          "operation_details": {
+            "@type": "type.googleapis.com/afmctl.v3.ListAFMFilesetStateRequest",
+            "filesystem": "fs1",
+            "page_size": 0,
+            "page_token": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-17T19:57:25.734502538Z",
+          "completion_time": "2026-12-17T19:57:26.197573897Z",
+          "last_update_time": "2026-12-17T19:57:26.197573897Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/afmctl.v3.ListAFMFilesetStateResponse",
+          "response": [],
+          "next_page_token": "",
+          "filesets": []
+        }
+      },
+      {
+        "name": "MTplNDM1NDc3Zi1kZTk2LTRhYzYtYmM4Ni1jNmM3YzVhNjIxNmE=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTplNDM1NDc3Zi1kZTk2LTRhYzYtYmM4Ni1jNmM3YzVhNjIxNmE=",
+          "operation_details": {
+            "@type": "type.googleapis.com/fileset.v3.GetUsageRequest",
+            "filesystem": "fs1",
+            "fileset_name": "root",
+            "view": "USAGE_VIEW_UNSPECIFIED"
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-17T19:57:30.342354687Z",
+          "completion_time": "2026-12-17T19:57:31.314100829Z",
+          "last_update_time": "2026-12-17T19:57:31.314100829Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/fileset.v3.FilesetUsage",
+          "fileset_name": "root",
+          "status": "FILESETSTATUS_LINKED",
+          "path": "/ibm/fs1",
+          "data_in_kb": "1318912KiB"
+        }
+      },
+      {
+        "name": "MTpiZmNkZTNjYS0zMDU5LTQyNzMtOWM4Yi1jNmRmYTkxZmI5MWQ=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpiZmNkZTNjYS0zMDU5LTQyNzMtOWM4Yi1jNmRmYTkxZmI5MWQ=",
+          "operation_details": {
+            "@type": "type.googleapis.com/afmctl.v3.CheckDirtyAFMFilesetRequest",
+            "filesystem": "fs1",
+            "fileset": "root",
+            "dir_path": "",
+            "dirty_data": false,
+            "escaped_chars": false
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:57:32.682308945Z",
+          "completion_time": "2026-12-17T19:57:32.749971593Z",
+          "last_update_time": "2026-12-17T19:57:32.749971593Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 400,
+          "message": "afmTarget is not mapped(-).",
+          "status": "INVALID_ARGUMENT",
+          "details": []
+        }
+      },
+      {
+        "name": "MTpiZDY3ZDVkOC1mMjQxLTQ3MzQtOGYwNC0wMWUzZjE3NjA2Y2M=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpiZDY3ZDVkOC1mMjQxLTQ3MzQtOGYwNC0wMWUzZjE3NjA2Y2M=",
+          "operation_details": {
+            "@type": "type.googleapis.com/afmctl.v3.CheckUncachedAFMFilesetRequest",
+            "filesystem": "fs1",
+            "fileset": "root",
+            "dir_path": "",
+            "check_unmigrated": false,
+            "escaped_chars": false
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:57:34.112286509Z",
+          "completion_time": "2026-12-17T19:57:34.156079354Z",
+          "last_update_time": "2026-12-17T19:57:34.156079354Z",
+          "output": "Verifying whether all the data i...",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 400,
+          "message": "afmTarget is not mapped(-).",
+          "status": "INVALID_ARGUMENT",
+          "details": []
+        }
+      },
+      {
+        "name": "MTo5NjcyMzg0Ny01MzBjLTRjZjgtOTIyYi0xZTcwZDJiMTE1OTc=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo5NjcyMzg0Ny01MzBjLTRjZjgtOTIyYi0xZTcwZDJiMTE1OTc=",
+          "operation_details": {
+            "@type": "type.googleapis.com/afmctl.v3.GetPsnapAFMFilesetRequest",
+            "filesystem": "fs1",
+            "fileset": "root"
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:57:37.499259860Z",
+          "completion_time": "2026-12-17T19:57:38.028364773Z",
+          "last_update_time": "2026-12-17T19:57:38.028364773Z",
+          "output": "fileset root does not appear to ...",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 400,
+          "message": "fileset root does not appear to be pcache-enabled: \nOperation not permitted\nexit status 1\n",
+          "status": "FAILED_PRECONDITION",
+          "details": []
+        }
+      },
+      {
+        "name": "MTozZGEwNzcwYy1hNjczLTRhODktYWU1My1mMTA5ODA5MzRhZGE=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTozZGEwNzcwYy1hNjczLTRhODktYWU1My1mMTA5ODA5MzRhZGE=",
+          "operation_details": {
+            "@type": "type.googleapis.com/afmctl.v3.GetAFMFilesetStateRequest",
+            "filesystem": "fs1",
+            "fileset": "root"
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:57:39.450913162Z",
+          "completion_time": "2026-12-17T19:57:39.495385386Z",
+          "last_update_time": "2026-12-17T19:57:39.495385386Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 400,
+          "message": "afmTarget is not mapped(-).",
+          "status": "INVALID_ARGUMENT",
+          "details": []
+        }
+      },
+      {
+        "name": "MTo1ZGE5Y2JjMC1mMGViLTQ1NWItODJlMy1jNDk3MDA0NGFkYWQ=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo1ZGE5Y2JjMC1mMGViLTQ1NWItODJlMy1jNDk3MDA0NGFkYWQ=",
+          "operation_details": {
+            "@type": "type.googleapis.com/afmcosctl.v3.CheckTCTFilesRequest",
+            "filesystem": "fs1",
+            "fileset": "root"
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:57:40.861949639Z",
+          "completion_time": "2026-12-17T19:57:40.925482662Z",
+          "last_update_time": "2026-12-17T19:57:40.925482662Z",
+          "output": "Checking for TCT-enabled files i...",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 400,
+          "message": "afmTarget is not mapped(-).",
+          "status": "INVALID_ARGUMENT",
+          "details": []
+        }
+      },
+      {
+        "name": "MTo2NTk4Mzg0Yi04Mjg5LTQ5ZmYtYWFkMC1jMjBhYmY1NzcwZjg=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo2NTk4Mzg0Yi04Mjg5LTQ5ZmYtYWFkMC1jMjBhYmY1NzcwZjg=",
+          "operation_details": {
+            "@type": "type.googleapis.com/quota.v3.ListFilesetQuotasRequest",
+            "filesystem": "fs1",
+            "fileset": "root",
+            "page_size": 1024,
+            "page_token": "",
+            "default": false
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:57:43.655049325Z",
+          "completion_time": "2026-12-17T19:57:43.662712729Z",
+          "last_update_time": "2026-12-17T19:57:43.662712729Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 400,
+          "message": "per-fileset quota not enabled on 'fs1'",
+          "status": "FAILED_PRECONDITION",
+          "details": []
+        }
+      },
+      {
+        "name": "MTplMjE2MGEyMy1lYjBiLTRmNjAtODIxNy03ODk0ZjJhNzBiZWQ=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTplMjE2MGEyMy1lYjBiLTRmNjAtODIxNy03ODk0ZjJhNzBiZWQ=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.ListFilesetSnapshotsRequest",
+            "filesystem": "fs1",
+            "fileset": "root",
+            "view": "SNAPSHOT_VIEW_UNSPECIFIED",
+            "page_size": 0,
+            "page_token": "",
+            "fast": false,
+            "qos_class": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-17T19:57:45.192923483Z",
+          "completion_time": "2026-12-17T19:57:45.198217927Z",
+          "last_update_time": "2026-12-17T19:57:45.198217927Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/snapshot.v3.ListSnapshotsResponse",
+          "snapshots": [],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MTowZjI0N2FiNC0yNDJhLTQwMjgtOWY2OC0zY2E5M2VkODNhN2Q=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTowZjI0N2FiNC0yNDJhLTQwMjgtOWY2OC0zY2E5M2VkODNhN2Q=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.GetFilesetSnapshotRequest",
+            "filesystem": "fs1",
+            "fileset": "root",
+            "snapshot_name": "none",
+            "view": "SNAPSHOT_VIEW_UNSPECIFIED",
+            "fast": false,
+            "qos_class": ""
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:57:47.936724683Z",
+          "completion_time": "2026-12-17T19:57:47.962569615Z",
+          "last_update_time": "2026-12-17T19:57:47.962569615Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 404,
+          "message": "snapshot named none does not exist.",
+          "status": "NOT_FOUND",
+          "details": []
+        }
+      },
+      {
+        "name": "MTo4MGQxYzY3YS1hYWMzLTRmOWMtOWJiYi00OGMxY2RmNmRkZjE=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo4MGQxYzY3YS1hYWMzLTRmOWMtOWJiYi00OGMxY2RmNmRkZjE=",
+          "operation_details": {
+            "@type": "type.googleapis.com/quota.v3.ListFilesystemQuotasRequest",
+            "filesystem": "fs1",
+            "page_size": 1024,
+            "page_token": "",
+            "show_perfileset_quotas": false,
+            "default": false,
+            "filter": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-17T19:57:57.667432920Z",
+          "completion_time": "2026-12-17T19:57:57.672935759Z",
+          "last_update_time": "2026-12-17T19:57:57.672935759Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/quota.v3.ListFilesystemQuotasResponse",
+          "quotas": [],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MTpkZmQwNjYwYi1jOGM3LTQ4MGYtOTU2NS1jOGQ1OTM1MDM5Nzk=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTpkZmQwNjYwYi1jOGM3LTQ4MGYtOTU2NS1jOGQ1OTM1MDM5Nzk=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.ListFilesystemSnapshotsRequest",
+            "filesystem": "fs1",
+            "view": "SNAPSHOT_VIEW_UNSPECIFIED",
+            "page_size": 0,
+            "page_token": "",
+            "fast": false,
+            "qos_class": ""
+          },
+          "status": "DONE",
+          "check_point": "",
+          "request_time": "2026-12-17T19:57:59.065310507Z",
+          "completion_time": "2026-12-17T19:57:59.071248428Z",
+          "last_update_time": "2026-12-17T19:57:59.071248428Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "response": {
+          "@type": "type.googleapis.com/snapshot.v3.ListSnapshotsResponse",
+          "snapshots": [],
+          "next_page_token": ""
+        }
+      },
+      {
+        "name": "MTo1NmQ5NDJhNC0wNzQ4LTRmZjMtYjQ2ZC04ZGE4ZjFkZTg5ZTg=",
+        "metadata": {
+          "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+          "job_id": "MTo1NmQ5NDJhNC0wNzQ4LTRmZjMtYjQ2ZC04ZGE4ZjFkZTg5ZTg=",
+          "operation_details": {
+            "@type": "type.googleapis.com/snapshot.v3.GetFilesystemSnapshotRequest",
+            "filesystem": "fs1",
+            "snapshot_name": "none",
+            "view": "SNAPSHOT_VIEW_UNSPECIFIED",
+            "fast": false,
+            "qos_class": ""
+          },
+          "status": "FAILED",
+          "check_point": "",
+          "request_time": "2026-12-17T19:58:02.003163825Z",
+          "completion_time": "2026-12-17T19:58:02.025304196Z",
+          "last_update_time": "2026-12-17T19:58:02.025304196Z",
+          "output": "",
+          "domain_ids": [
+            0
+          ]
+        },
+        "done": true,
+        "error": {
+          "httpcode": 404,
+          "message": "snapshot named none does not exist.",
+          "status": "NOT_FOUND",
+          "details": []
+        }
+      }
+    ],
+    "next_page_token": "MjAyNi0xMi0xNyAxOTo1OTo0MC44NDczOTk0MzYgKzAwMDAgVVRD"
+  }
+}

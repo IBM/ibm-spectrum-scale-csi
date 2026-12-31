@@ -1,0 +1,6 @@
+{
+  "status" : {
+    "code" : 400,
+    "message" : "Input validation failed: com.ibm.fscc.common.exceptions.FsccException: EFSSG0252C The path \"/csits-20261210t225709\" does not belong to a cluster file system."
+  }
+}

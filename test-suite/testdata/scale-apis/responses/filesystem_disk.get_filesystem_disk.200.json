@@ -1,0 +1,38 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/filesystems/fs1/disks/nsd1",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "name": "nsd1",
+    "filesystem": "fs1",
+    "failure_group": "1",
+    "remarks": "desc",
+    "thin_disk": "THIN_DISK_NO",
+    "driver_type": "nsd",
+    "sector_size": 512,
+    "metadata": true,
+    "data": true,
+    "status": "READY",
+    "availability": "UP",
+    "id": 1,
+    "disk_usage": "DATA_AND_METADATA",
+    "storage_pool": {
+      "name": "system",
+      "filesystem": "",
+      "block_size": 0,
+      "pool_usage": "UNSPECIFIED",
+      "layout_map": "UNKNOWN_BLOCKALLOCATIONTYPE",
+      "write_affinity": "UNKNOWN_YESNO",
+      "max_disk_size": "0",
+      "performance_pool": false,
+      "total_data": "0",
+      "total_metadata": "0",
+      "fast_tier_pool": false
+    },
+    "desc_replica": true,
+    "excluded": false,
+    "auto_resume": false,
+    "size": "274877906944",
+    "uid": "E2710B0A:6B2156CD"
+  }
+}

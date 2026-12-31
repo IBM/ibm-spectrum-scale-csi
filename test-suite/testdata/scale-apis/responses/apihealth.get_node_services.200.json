@@ -1,0 +1,45 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/apihealth/bnp-moscluster-scalegui.fyre.ibm.com",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "service": [
+      {
+        "node_number": "1",
+        "node_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "ip_addr": "10.11.113.226",
+        "service": "HTTP gRPC Server",
+        "service_status": "RUNNING",
+        "message": "healthy",
+        "statistics": []
+      },
+      {
+        "node_number": "1",
+        "node_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "ip_addr": "10.11.113.226",
+        "service": "REST Server",
+        "service_status": "RUNNING",
+        "message": "healthy",
+        "statistics": []
+      },
+      {
+        "node_number": "1",
+        "node_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "ip_addr": "10.11.113.226",
+        "service": "UDS gRPC Server",
+        "service_status": "RUNNING",
+        "message": "healthy",
+        "statistics": []
+      },
+      {
+        "node_number": "1",
+        "node_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "ip_addr": "10.11.113.226",
+        "service": "i/o gRPC Server",
+        "service_status": "RUNNING",
+        "message": "healthy",
+        "statistics": []
+      }
+    ]
+  }
+}

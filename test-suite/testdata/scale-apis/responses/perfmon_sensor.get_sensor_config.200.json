@@ -1,0 +1,447 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/perfmon/sensor",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "config": {
+      "col_candidates": [
+        "bnp-moscluster-scalegui.fyre.ibm.com",
+        "bnp-moscluster-worker-1.fyre.ibm.com"
+      ],
+      "col_redundancy": 2,
+      "sensors": [
+        {
+          "name": "CPU",
+          "period": 1,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "Load",
+          "period": 1,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "Memory",
+          "period": 1,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "Network",
+          "period": 1,
+          "restrict": "",
+          "filter": "netdev_name=veth.*|docker.*|flannel.*|cali.*|cbr.*",
+          "type": ""
+        },
+        {
+          "name": "Netstat",
+          "period": 10,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "Diskstat",
+          "period": 0,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "DiskFree",
+          "period": 600,
+          "restrict": "",
+          "filter": "mountPoint=/.*/docker.*|/.*/kubelet.*|/.*/containerd.*|/.*/nomad.*",
+          "type": ""
+        },
+        {
+          "name": "Infiniband",
+          "period": 0,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSDisk",
+          "period": 0,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSFilesystem",
+          "period": 10,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSNSDDisk",
+          "period": 10,
+          "restrict": "nsdNodes",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSPoolIO",
+          "period": 0,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSVFSX",
+          "period": 10,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSIOC",
+          "period": 0,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSVIO64",
+          "period": 0,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSPDDisk",
+          "period": 10,
+          "restrict": "nsdNodes",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSvFLUSH",
+          "period": 0,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSNode",
+          "period": 10,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSNodeAPI",
+          "period": 10,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSFilesystemAPI",
+          "period": 10,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSLROC",
+          "period": 0,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSCHMS",
+          "period": 0,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSAFM",
+          "period": 10,
+          "restrict": "gatewayNodes",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSAFMFS",
+          "period": 10,
+          "restrict": "gatewayNodes",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSAFMFSET",
+          "period": 10,
+          "restrict": "gatewayNodes",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSAFMFSETX",
+          "period": 0,
+          "restrict": "gatewayNodes",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSRPCS",
+          "period": 10,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSWaiters",
+          "period": 10,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSFilesetQuota",
+          "period": 3600,
+          "restrict": "@CLUSTER_PERF_SENSOR",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSFileset",
+          "period": 300,
+          "restrict": "@CLUSTER_PERF_SENSOR",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSPool",
+          "period": 300,
+          "restrict": "@CLUSTER_PERF_SENSOR",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSDiskCap",
+          "period": 21600,
+          "restrict": "@CLUSTER_PERF_SENSOR",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSEventProducer",
+          "period": 0,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSMutex",
+          "period": 0,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSCondvar",
+          "period": 0,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "TopProc",
+          "period": 60,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSQoS",
+          "period": 0,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSQoSNode",
+          "period": 0,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSFCM",
+          "period": 0,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSBufMgr",
+          "period": 30,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSmmhealth",
+          "period": 30,
+          "restrict": "",
+          "filter": "",
+          "type": "Generic"
+        },
+        {
+          "name": "GPFSTSCOM",
+          "period": 60,
+          "restrict": "",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSEXPEL",
+          "period": 30,
+          "restrict": "quorumNodes",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSSnapshot",
+          "period": 60,
+          "restrict": "quorumNodes,managerNodes",
+          "filter": "",
+          "type": ""
+        },
+        {
+          "name": "GPFSevents",
+          "period": 0,
+          "restrict": "",
+          "filter": "",
+          "type": "Generic"
+        },
+        {
+          "name": "GPFSFabricHospital",
+          "period": 0,
+          "restrict": "nsdNodes",
+          "filter": "",
+          "type": "Generic"
+        },
+        {
+          "name": "GPFSHardware",
+          "period": 0,
+          "restrict": "all",
+          "filter": "",
+          "type": "Generic"
+        },
+        {
+          "name": "GPFSAnomaly",
+          "period": 0,
+          "restrict": "ems",
+          "filter": "",
+          "type": "Generic"
+        },
+        {
+          "name": "NFSIO",
+          "period": 10,
+          "restrict": "cesNodes",
+          "filter": "",
+          "type": "Generic"
+        },
+        {
+          "name": "NFSClientIO",
+          "period": 0,
+          "restrict": "cesNodes",
+          "filter": "",
+          "type": "Generic"
+        },
+        {
+          "name": "NFSInodeCache",
+          "period": 0,
+          "restrict": "cesNodes",
+          "filter": "",
+          "type": "Generic"
+        },
+        {
+          "name": "NFSv3Ops",
+          "period": 0,
+          "restrict": "cesNodes",
+          "filter": "",
+          "type": "Generic"
+        },
+        {
+          "name": "NFSv4Ops",
+          "period": 0,
+          "restrict": "cesNodes",
+          "filter": "",
+          "type": "Generic"
+        },
+        {
+          "name": "SMBStats",
+          "period": 0,
+          "restrict": "cesNodes",
+          "filter": "",
+          "type": "Generic"
+        },
+        {
+          "name": "SMBGlobalStats",
+          "period": 0,
+          "restrict": "cesNodes",
+          "filter": "",
+          "type": "Generic"
+        },
+        {
+          "name": "CTDBStats",
+          "period": 0,
+          "restrict": "cesNodes",
+          "filter": "",
+          "type": "Generic"
+        },
+        {
+          "name": "CTDBDBStats",
+          "period": 0,
+          "restrict": "cesNodes",
+          "filter": "",
+          "type": "Generic"
+        },
+        {
+          "name": "CesS3",
+          "period": 0,
+          "restrict": "cesNodes",
+          "filter": "",
+          "type": "Generic"
+        },
+        {
+          "name": "GPFSPIDStats",
+          "period": 0,
+          "restrict": "",
+          "filter": "",
+          "type": "Generic"
+        },
+        {
+          "name": "Version",
+          "period": 3600,
+          "restrict": "",
+          "filter": "",
+          "type": "Generic"
+        }
+      ],
+      "col_states": [
+        {
+          "node": "bnp-moscluster-scalegui",
+          "state": "active"
+        },
+        {
+          "node": "bnp-moscluster-worker-1",
+          "state": "standby"
+        }
+      ],
+      "cluster_perf_sensor_node": "bnp-moscluster-scalegui.fyre.ibm.com"
+    }
+  }
+}

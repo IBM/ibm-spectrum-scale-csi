@@ -1,0 +1,6 @@
+{
+  "status" : {
+    "code" : 409,
+    "message" : "Input validation failed: EFSSP1102C CLI: The value \"csits-manual-01\" specified for \"filesetName\" is already in use."
+  }
+}

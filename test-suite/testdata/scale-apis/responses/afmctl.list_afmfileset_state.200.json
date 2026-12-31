@@ -1,0 +1,34 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/filesystems/fs1/filesets/afm/state   # long-running: then poll GET /operations/<url-encoded name> until done",
+  "http_status": 200,
+  "kind": "lro",
+  "response": {
+    "name": "MTpjY2JmYWQ4NC04ODJhLTQyMWItYjdiYy1mN2NmODg4ZTQyODQ=",
+    "metadata": {
+      "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+      "job_id": "MTpjY2JmYWQ4NC04ODJhLTQyMWItYjdiYy1mN2NmODg4ZTQyODQ=",
+      "operation_details": {
+        "@type": "type.googleapis.com/afmctl.v3.ListAFMFilesetStateRequest",
+        "filesystem": "fs1",
+        "page_size": 0,
+        "page_token": ""
+      },
+      "status": "DONE",
+      "check_point": "",
+      "request_time": "2026-12-17T20:00:35.297377686Z",
+      "completion_time": "2026-12-17T20:00:35.858582434Z",
+      "last_update_time": "2026-12-17T20:00:35.858582434Z",
+      "output": "",
+      "domain_ids": [
+        0
+      ]
+    },
+    "done": true,
+    "response": {
+      "@type": "type.googleapis.com/afmctl.v3.ListAFMFilesetStateResponse",
+      "response": [],
+      "next_page_token": "",
+      "filesets": []
+    }
+  }
+}

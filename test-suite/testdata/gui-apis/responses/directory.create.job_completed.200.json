@@ -1,0 +1,30 @@
+{
+  "jobs" : [ {
+    "jobId" : 1000000000052,
+    "status" : "COMPLETED",
+    "submitted" : "2026-12-10 14:58:28,332",
+    "completed" : "2026-12-10 14:58:30,116",
+    "runtime" : 1784,
+    "request" : {
+      "data" : {
+        "gid" : 0,
+        "permissions" : 755,
+        "uid" : 0
+      },
+      "type" : "POST",
+      "url" : "/scalemgmt/v2/filesystems/fs1/directory/csits-20261210t225709%2Fcsits-dir"
+    },
+    "result" : {
+      "progress" : [ ],
+      "commands" : [ "mkdir -p '/ibm/fs1/csits-20261210t225709' ", "chown '0:0' '/ibm/fs1/csits-20261210t225709' ", "echo '#NFSv4 ACL\nspecial:owner@:----:allow\n (X)READ/LIST (X)WRITE/CREATE (X)APPEND/MKDIR (X)SYNCHRONIZE (X)READ_ACL (X)READ_ATTR (X)READ_NAMED\n (X)DELETE (X)DELETE_CHILD (X)CHOWN (X)EXEC/SEARCH (X)WRITE_ACL (X)WRITE_ATTR (X)WRITE_NAMED\n\nspecial:group@:----:allow\n (X)READ/LIST (X)WRITE/CREATE (X)APPEND/MKDIR (X)SYNCHRONIZE (X)READ_ACL (X)READ_ATTR (X)READ_NAMED\n (X)DELETE (X)DELETE_CHILD (X)CHOWN (X)EXEC/SEARCH (X)WRITE_ACL (X)WRITE_ATTR (X)WRITE_NAMED\n\nspecial:everyone@:----:allow\n (-)READ/LIST (-)WRITE/CREATE (-)APPEND/MKDIR (-)SYNCHRONIZE (-)READ_ACL (-)READ_ATTR (-)READ_NAMED\n (-)DELETE (-)DELETE_CHILD (-)CHOWN (X)EXEC/SEARCH (-)WRITE_ACL (-)WRITE_ATTR (-)WRITE_NAMED\n\n' > /var/lib/mmfs/gui/tmp/-6745778750096801792acl\nmmputacl '/ibm/fs1/csits-20261210t225709' -i '/var/lib/mmfs/gui/tmp/-6745778750096801792acl' ", "chown '0:0' '/ibm/fs1/csits-20261210t225709/csits-dir' ", "echo '#NFSv4 ACL\nspecial:owner@:----:allow\n (X)READ/LIST (X)WRITE/CREATE (X)APPEND/MKDIR (X)SYNCHRONIZE (X)READ_ACL (X)READ_ATTR (X)READ_NAMED\n (X)DELETE (X)DELETE_CHILD (X)CHOWN (X)EXEC/SEARCH (X)WRITE_ACL (X)WRITE_ATTR (X)WRITE_NAMED\n\nspecial:group@:----:allow\n (X)READ/LIST (X)WRITE/CREATE (X)APPEND/MKDIR (X)SYNCHRONIZE (X)READ_ACL (X)READ_ATTR (X)READ_NAMED\n (X)DELETE (X)DELETE_CHILD (X)CHOWN (X)EXEC/SEARCH (X)WRITE_ACL (X)WRITE_ATTR (X)WRITE_NAMED\n\nspecial:everyone@:----:allow\n (-)READ/LIST (-)WRITE/CREATE (-)APPEND/MKDIR (-)SYNCHRONIZE (-)READ_ACL (-)READ_ATTR (-)READ_NAMED\n (-)DELETE (-)DELETE_CHILD (-)CHOWN (X)EXEC/SEARCH (-)WRITE_ACL (-)WRITE_ATTR (-)WRITE_NAMED\n\n' > /var/lib/mmfs/gui/tmp/-6745778741070659584acl\nmmputacl '/ibm/fs1/csits-20261210t225709/csits-dir' -i '/var/lib/mmfs/gui/tmp/-6745778741070659584acl' " ],
+      "stdout" : [ ],
+      "stderr" : [ ],
+      "exitCode" : 0
+    },
+    "pids" : [ ]
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

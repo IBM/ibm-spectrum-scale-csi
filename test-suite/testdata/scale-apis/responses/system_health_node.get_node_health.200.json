@@ -1,0 +1,205 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/health/node",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "node_health": {
+      "states": [
+        {
+          "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "component": "NODE",
+          "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "entity_type": "NODE",
+          "status": "HEALTHY",
+          "last_status_change": "2026-12-15 07:15:52.041403 PST",
+          "last_check": "-",
+          "admin_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "parent": "",
+          "reasons": ""
+        },
+        {
+          "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "component": "GPFS",
+          "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "entity_type": "NODE",
+          "status": "HEALTHY",
+          "last_status_change": "2026-12-15 07:02:31.902981 PST",
+          "last_check": "2026-12-17 12:01:07.457479 PST",
+          "admin_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "parent": "NODE",
+          "reasons": ""
+        },
+        {
+          "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "component": "NETWORK",
+          "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "entity_type": "NODE",
+          "status": "HEALTHY",
+          "last_status_change": "2026-12-15 06:59:02.288337 PST",
+          "last_check": "2026-12-17 12:01:07.119160 PST",
+          "admin_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "parent": "NODE",
+          "reasons": ""
+        },
+        {
+          "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "component": "NETWORK",
+          "entity_name": "eth0",
+          "entity_type": "NIC",
+          "status": "HEALTHY",
+          "last_status_change": "2026-12-15 06:59:02.298063 PST",
+          "last_check": "2026-12-17 12:01:07.119160 PST",
+          "admin_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "parent": "NETWORK",
+          "reasons": ""
+        },
+        {
+          "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "component": "FILESYSTEM",
+          "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "entity_type": "NODE",
+          "status": "HEALTHY",
+          "last_status_change": "2026-12-15 07:04:36.844298 PST",
+          "last_check": "2026-12-17 12:01:18.121011 PST",
+          "admin_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "parent": "NODE",
+          "reasons": ""
+        },
+        {
+          "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "component": "FILESYSTEM",
+          "entity_name": "fs1",
+          "entity_type": "FILESYSTEM",
+          "status": "HEALTHY",
+          "last_status_change": "2026-12-15 07:04:06.866188 PST",
+          "last_check": "2026-12-17 12:01:18.121011 PST",
+          "admin_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "parent": "FILESYSTEM",
+          "reasons": ""
+        },
+        {
+          "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "component": "FILESYSTEM",
+          "entity_name": "fs2",
+          "entity_type": "FILESYSTEM",
+          "status": "HEALTHY",
+          "last_status_change": "2026-12-15 07:04:36.892092 PST",
+          "last_check": "2026-12-17 12:01:18.121011 PST",
+          "admin_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "parent": "FILESYSTEM",
+          "reasons": ""
+        },
+        {
+          "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "component": "SCALEMGMT",
+          "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "entity_type": "NODE",
+          "status": "HEALTHY",
+          "last_status_change": "2026-12-15 07:02:31.935698 PST",
+          "last_check": "2026-12-17 12:01:22.182354 PST",
+          "admin_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "parent": "NODE",
+          "reasons": ""
+        },
+        {
+          "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "component": "FILESYSMGR",
+          "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "entity_type": "NODE",
+          "status": "HEALTHY",
+          "last_status_change": "2026-12-15 07:04:01.925859 PST",
+          "last_check": "2026-12-17 12:00:03.106669 PST",
+          "admin_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "parent": "NODE",
+          "reasons": ""
+        },
+        {
+          "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "component": "FILESYSMGR",
+          "entity_name": "fs1",
+          "entity_type": "FILESYSTEMMGMT",
+          "status": "HEALTHY",
+          "last_status_change": "2026-12-15 07:04:01.958188 PST",
+          "last_check": "2026-12-17 12:00:03.106669 PST",
+          "admin_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "parent": "FILESYSMGR",
+          "reasons": ""
+        },
+        {
+          "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "component": "PERFMON",
+          "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "entity_type": "NODE",
+          "status": "HEALTHY",
+          "last_status_change": "2026-12-15 07:15:52.028059 PST",
+          "last_check": "2026-12-17 12:01:18.178887 PST",
+          "admin_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "parent": "NODE",
+          "reasons": ""
+        },
+        {
+          "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "component": "THRESHOLD",
+          "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "entity_type": "NODE",
+          "status": "HEALTHY",
+          "last_status_change": "2026-12-15 07:14:36.908318 PST",
+          "last_check": "2026-12-17 11:59:52.331053 PST",
+          "admin_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "parent": "NODE",
+          "reasons": ""
+        },
+        {
+          "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "component": "THRESHOLD",
+          "entity_name": "active_thresh_monitor",
+          "entity_type": "THRESHOLD_MONITOR",
+          "status": "HEALTHY",
+          "last_status_change": "2026-12-15 07:14:46.939374 PST",
+          "last_check": "2026-12-17 11:59:52.331053 PST",
+          "admin_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "parent": "THRESHOLD",
+          "reasons": ""
+        },
+        {
+          "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "component": "THRESHOLD",
+          "entity_name": "Neterr_Rule",
+          "entity_type": "THRESHOLD_RULE",
+          "status": "HEALTHY",
+          "last_status_change": "2026-12-15 07:14:46.967476 PST",
+          "last_check": "2026-12-17 11:59:52.331053 PST",
+          "admin_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "parent": "THRESHOLD",
+          "reasons": ""
+        },
+        {
+          "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "component": "THRESHOLD",
+          "entity_name": "MemFree_Rule",
+          "entity_type": "THRESHOLD_RULE",
+          "status": "HEALTHY",
+          "last_status_change": "2026-12-15 07:14:46.978354 PST",
+          "last_check": "2026-12-17 11:59:52.331053 PST",
+          "admin_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "parent": "THRESHOLD",
+          "reasons": ""
+        },
+        {
+          "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "component": "GUI",
+          "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "entity_type": "NODE",
+          "status": "HEALTHY",
+          "last_status_change": "2026-12-15 07:16:37.993943 PST",
+          "last_check": "2026-12-17 12:01:24.138265 PST",
+          "admin_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+          "parent": "NODE",
+          "reasons": ""
+        }
+      ],
+      "events": [],
+      "node_errors": {}
+    }
+  }
+}

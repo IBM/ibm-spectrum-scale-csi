@@ -1,0 +1,24 @@
+{
+  "quotas" : [ {
+    "blockGrace" : "none",
+    "blockInDoubt" : 0,
+    "blockLimit" : 102400,
+    "blockQuota" : 102400,
+    "blockUsage" : 0,
+    "filesGrace" : "none",
+    "filesInDoubt" : 0,
+    "filesLimit" : 0,
+    "filesQuota" : 0,
+    "filesUsage" : 1,
+    "filesystemName" : "fs1",
+    "isDefaultQuota" : false,
+    "objectId" : 9,
+    "objectName" : "csits-manual-01",
+    "quotaId" : 119,
+    "quotaType" : "FILESET"
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

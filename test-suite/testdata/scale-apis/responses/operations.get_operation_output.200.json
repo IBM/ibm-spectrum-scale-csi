@@ -1,0 +1,8 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/operations/MTphYzA4MDg0NC01OWI2LTRlMjgtOTljOS04YmRiZmQwODBlZTc%3D/output",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "bytes": ""
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/filesystems/fs1/filesets   # long-running: then poll GET /operations/<url-encoded name> until done",
+  "http_status": 200,
+  "kind": "lro",
+  "response": {
+    "name": "MTowNTMzMTkwYy1kZWI3LTQwYmUtYjhiZC0zNjFhZGZhOTkzY2E=",
+    "metadata": {
+      "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+      "job_id": "MTowNTMzMTkwYy1kZWI3LTQwYmUtYjhiZC0zNjFhZGZhOTkzY2E=",
+      "operation_details": {
+        "@type": "type.googleapis.com/fileset.v3.ListFilesetsRequest",
+        "filesystem": "fs1",
+        "view": "FILESET_VIEW_UNSPECIFIED",
+        "page_size": 0,
+        "page_token": ""
+      },
+      "status": "DONE",
+      "check_point": "",
+      "request_time": "2026-12-17T20:00:33.905775127Z",
+      "completion_time": "2026-12-17T20:00:33.912371082Z",
+      "last_update_time": "2026-12-17T20:00:33.912371082Z",
+      "output": "",
+      "domain_ids": [
+        0
+      ]
+    },
+    "done": true,
+    "response": {
+      "@type": "type.googleapis.com/fileset.v3.ListFilesetsResponse",
+      "filesets": [
+        {
+          "name": "root",
+          "fs_name": "fs1",
+          "id": 0,
+          "root_inode": "",
+          "status": "FILESETSTATUS_LINKED",
+          "path": "/ibm/fs1",
+          "create_time": null,
+          "used_inodes": "",
+          "data_in_kb": "",
+          "max_inodes": "0",
+          "inode_space_mask": "0",
+          "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+          "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+          "fal_status": "FALSTATUS_UNSPECIFIED",
+          "iam_mode": "IAMMODE_UNSPECIFIED",
+          "afm_attributes": null,
+          "domain_id": 0,
+          "disposition": "UNKNOWN_DISPOSITION",
+          "afm_ioflags": [],
+          "afm_parameters": {}
+        }
+      ],
+      "next_page_token": ""
+    }
+  }
+}

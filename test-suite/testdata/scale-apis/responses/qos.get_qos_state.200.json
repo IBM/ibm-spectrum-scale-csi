@@ -1,0 +1,21 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/filesystems/fs1/qos/state",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "ccr_status": {
+      "enabled": false,
+      "version": 0
+    },
+    "daemon_status": {
+      "enabled": false,
+      "version": 0
+    },
+    "throttling": false,
+    "monitoring": false,
+    "system_classes": 0,
+    "user_classes": 0,
+    "filesets": 0,
+    "throttles": 0
+  }
+}

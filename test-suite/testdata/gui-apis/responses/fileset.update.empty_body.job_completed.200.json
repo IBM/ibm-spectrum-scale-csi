@@ -1,0 +1,26 @@
+{
+  "jobs" : [ {
+    "jobId" : 1000000000035,
+    "status" : "COMPLETED",
+    "submitted" : "2026-12-02 04:25:24,955",
+    "completed" : "2026-12-02 04:25:24,971",
+    "runtime" : 16,
+    "request" : {
+      "data" : { },
+      "type" : "PUT",
+      "url" : "/scalemgmt/v2/filesystems/fs1/filesets/csits-manual-01"
+    },
+    "result" : {
+      "progress" : [ ],
+      "commands" : [ ],
+      "stdout" : [ "EFSSG0071I Fileset csits-manual-01 changed successfully." ],
+      "stderr" : [ ],
+      "exitCode" : 0
+    },
+    "pids" : [ ]
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

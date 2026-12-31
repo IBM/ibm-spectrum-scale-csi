@@ -1,0 +1,33 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/filesystems/fs1/filesets/root/afmcos/checktct   # long-running: then poll GET /operations/<url-encoded name> until done",
+  "http_status": 200,
+  "kind": "lro",
+  "response": {
+    "name": "MTo2YzkzOTkwMy02ZTU5LTQ3ZjktODRiZC1kZGVkYzAwODk4ZDg=",
+    "metadata": {
+      "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+      "job_id": "MTo2YzkzOTkwMy02ZTU5LTQ3ZjktODRiZC1kZGVkYzAwODk4ZDg=",
+      "operation_details": {
+        "@type": "type.googleapis.com/afmcosctl.v3.CheckTCTFilesRequest",
+        "filesystem": "fs1",
+        "fileset": "root"
+      },
+      "status": "FAILED",
+      "check_point": "",
+      "request_time": "2026-12-17T20:00:50.687170080Z",
+      "completion_time": "2026-12-17T20:00:50.734886642Z",
+      "last_update_time": "2026-12-17T20:00:50.734886642Z",
+      "output": "Checking for TCT-enabled files i...",
+      "domain_ids": [
+        0
+      ]
+    },
+    "done": true,
+    "error": {
+      "httpcode": 400,
+      "message": "afmTarget is not mapped(-).",
+      "status": "INVALID_ARGUMENT",
+      "details": []
+    }
+  }
+}

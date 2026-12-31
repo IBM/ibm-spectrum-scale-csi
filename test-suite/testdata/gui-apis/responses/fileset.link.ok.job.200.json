@@ -1,0 +1,28 @@
+{
+  "jobs" : [ {
+    "jobId" : 1000000000040,
+    "status" : "COMPLETED",
+    "submitted" : "2026-12-02 04:44:16,916",
+    "completed" : "2026-12-02 04:44:18,611",
+    "runtime" : 1695,
+    "request" : {
+      "data" : {
+        "path" : "/ibm/fs1/csits-manual-01"
+      },
+      "type" : "POST",
+      "url" : "/scalemgmt/v2/filesystems/fs1/filesets/csits-manual-01/link"
+    },
+    "result" : {
+      "progress" : [ ],
+      "commands" : [ "mmlinkfileset 'fs1' 'csits-manual-01' -J '/ibm/fs1/csits-manual-01' " ],
+      "stdout" : [ "EFSSG0078I Fileset csits-manual-01 successfully linked.\n" ],
+      "stderr" : [ ],
+      "exitCode" : 0
+    },
+    "pids" : [ ]
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

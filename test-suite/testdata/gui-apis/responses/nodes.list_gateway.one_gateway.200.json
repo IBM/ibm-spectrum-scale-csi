@@ -1,0 +1,22 @@
+{
+  "nodes" : [ {
+    "adminNodeName" : "scale-cluster-1-scalegui.fyre.ibm.com",
+    "roles" : {
+      "gatewayNode" : false
+    }
+  }, {
+    "adminNodeName" : "scale-cluster-1-worker-1.fyre.ibm.com",
+    "roles" : {
+      "gatewayNode" : true
+    }
+  }, {
+    "adminNodeName" : "scale-cluster-1-worker-2.fyre.ibm.com",
+    "roles" : {
+      "gatewayNode" : false
+    }
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

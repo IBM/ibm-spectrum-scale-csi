@@ -1,0 +1,16 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/authorization/domains/none",
+  "http_status": 404,
+  "kind": "sync",
+  "response": {
+    "httpcode": 404,
+    "message": "domain 'none' was not found",
+    "status": "NOT_FOUND",
+    "details": [
+      {
+        "@type": "ibm.storage.scaleapi.com/errorpb.v3.RequestId",
+        "id": "be4d81cd-52dd-431b-8d8a-e883535578dd"
+      }
+    ]
+  }
+}

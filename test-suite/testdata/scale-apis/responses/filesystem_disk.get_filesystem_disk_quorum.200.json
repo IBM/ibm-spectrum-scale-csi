@@ -1,0 +1,13 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/filesystems/fs1/disksquorum",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "quorum_disks": 2,
+    "read_quorum_value_old": 2,
+    "write_quorum_value_old": 2,
+    "read_quorum_value_new": 2,
+    "write_quorum_value_new": 2,
+    "migration_in_progress": false
+  }
+}

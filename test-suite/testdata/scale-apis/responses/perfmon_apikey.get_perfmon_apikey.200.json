@@ -1,0 +1,12 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/perfmon/apikeys/scale_default",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "apikey": {
+      "name": "scale_default",
+      "key": "289a4db7-f537-44a9-8d2a-c36cf50a263d",
+      "comment": "system defined default key"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "jobs" : [ {
+    "jobId" : 1000000000056,
+    "status" : "COMPLETED",
+    "submitted" : "2026-12-10 14:58:37,855",
+    "completed" : "2026-12-10 14:58:39,885",
+    "runtime" : 2030,
+    "request" : {
+      "data" : {
+        "snapshotName" : "csits-snap"
+      },
+      "type" : "POST",
+      "url" : "/scalemgmt/v2/filesystems/fs1/filesets/csits-20261210t225709/snapshots"
+    },
+    "result" : {
+      "progress" : [ ],
+      "commands" : [ "mmcrsnapshot 'fs1' 'csits-20261210t225709:csits-snap' " ],
+      "stdout" : [ "EFSSG0019I The snapshot csits-snap has been successfully created." ],
+      "stderr" : [ ],
+      "exitCode" : 0
+    },
+    "pids" : [ ]
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

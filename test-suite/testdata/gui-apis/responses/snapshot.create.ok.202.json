@@ -1,0 +1,22 @@
+{
+  "jobs" : [ {
+    "jobId" : 1000000000056,
+    "status" : "RUNNING",
+    "submitted" : "2026-12-10 14:58:37,855",
+    "completed" : "N/A",
+    "runtime" : 8,
+    "request" : {
+      "data" : {
+        "snapshotName" : "csits-snap"
+      },
+      "type" : "POST",
+      "url" : "/scalemgmt/v2/filesystems/fs1/filesets/csits-20261210t225709/snapshots"
+    },
+    "result" : { },
+    "pids" : [ ]
+  } ],
+  "status" : {
+    "code" : 202,
+    "message" : "The request was accepted for processing."
+  }
+}

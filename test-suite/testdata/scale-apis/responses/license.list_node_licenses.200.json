@@ -1,0 +1,28 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/licenses",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "licenses": [
+      {
+        "name": "bnp-moscluster-scalegui",
+        "license_assigned": "SERVER",
+        "license_required": "SERVER",
+        "product_edition": "IBM_STORAGE_SCALE_ADVANCED_EDITION"
+      },
+      {
+        "name": "bnp-moscluster-worker-1",
+        "license_assigned": "SERVER",
+        "license_required": "SERVER",
+        "product_edition": "PRODUCT_EDITION_UNSPECIFIED"
+      },
+      {
+        "name": "bnp-moscluster-worker-2",
+        "license_assigned": "SERVER",
+        "license_required": "SERVER",
+        "product_edition": "PRODUCT_EDITION_UNSPECIFIED"
+      }
+    ],
+    "next_page_token": ""
+  }
+}

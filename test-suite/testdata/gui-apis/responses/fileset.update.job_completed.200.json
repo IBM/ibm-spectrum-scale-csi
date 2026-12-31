@@ -1,0 +1,29 @@
+{
+  "jobs" : [ {
+    "jobId" : 1000000000034,
+    "status" : "COMPLETED",
+    "submitted" : "2026-12-02 04:25:12,008",
+    "completed" : "2026-12-02 04:25:18,685",
+    "runtime" : 6677,
+    "request" : {
+      "data" : {
+        "comment" : "csits updated comment",
+        "maxNumInodes" : "200000"
+      },
+      "type" : "PUT",
+      "url" : "/scalemgmt/v2/filesystems/fs1/filesets/csits-manual-01"
+    },
+    "result" : {
+      "progress" : [ ],
+      "commands" : [ "mmchfileset 'fs1' 'csits-manual-01' -t 'csits updated comment' --inode-limit '200000' " ],
+      "stdout" : [ "Set maxInodes for inode space 9 to 200704\n", "EFSSG0071I Fileset csits-manual-01 changed successfully." ],
+      "stderr" : [ ],
+      "exitCode" : 0
+    },
+    "pids" : [ ]
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/filesystems/fs1/snapshots:snapdir",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "filesystem_name": "fs1",
+    "fileset_snapdir": ".snapshots",
+    "snapdir_type": "SNAPSHOTDIRTYPE_ROOT_DIR_ONLY",
+    "global_snapdir": ".snapshots",
+    "global_snapdir_type": "SNAPSHOTDIRTYPE_GLOBAL_ROOT_FILESET"
+  }
+}

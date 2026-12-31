@@ -1,0 +1,5728 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/health/events?type=ALL",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "all_events": [
+      {
+        "component": "AFM",
+        "event": "afm_cache_disconnected",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_cache_dropped",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_cache_expired",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_cache_recovery",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_cache_stopped",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_cache_suspended",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_cache_unmounted",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_check_bandwidth",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_check_cache_size",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_check_gw_bandwidth",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_check_gw_health",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_check_gw_high_home_latency",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_check_gw_throttle_on",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_cmd_requeued",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_event_disconnected",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_failback_complete",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_failback_needed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_failback_running",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_failover_running",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_fileset_changed",
+        "severity": "INFO"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_fileset_created",
+        "severity": "INFO"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_fileset_deleted",
+        "severity": "INFO"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_fileset_expired",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_fileset_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_fileset_linked",
+        "severity": "INFO"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_fileset_unexpired",
+        "severity": "INFO"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_fileset_unlinked",
+        "severity": "INFO"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_fileset_unmounted",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_fileset_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_high_replication_backlog",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_home_disconnected",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_home_quota_exceeded",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_mount_error",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_nfs_frequent_timeouts",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_obj_max_concur_requests",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_obj_quota_exceeded",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_obj_req_throttle",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_pconflicts_storage",
+        "severity": "TIP"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_prim_init_fail",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_prim_init_running",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_ptrash_storage",
+        "severity": "TIP"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_queue_dropped",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_recovery_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_recovery_running",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_replication_connection_lost",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_replication_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_replication_failed_unexpected",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_replication_no_space",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_replication_permission_denied",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_replication_quota_exceeded",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_replication_timeout",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_resync_needed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_rpo_miss",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_sensors_inactive",
+        "severity": "TIP"
+      },
+      {
+        "component": "AFM",
+        "event": "afm_sensors_not_configured",
+        "severity": "TIP"
+      },
+      {
+        "component": "ARRAY",
+        "event": "gnr_array_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "ARRAY",
+        "event": "gnr_array_needsservice",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ARRAY",
+        "event": "gnr_array_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ARRAY",
+        "event": "gnr_array_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "ARRAY",
+        "event": "gnr_da_out_of_space",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ARRAY",
+        "event": "gnr_da_space_critical",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ARRAY",
+        "event": "gnr_da_space_low",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ARRAY",
+        "event": "gnr_rebuild_critical",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ARRAY",
+        "event": "gnr_rebuild_deferred",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ARRAY",
+        "event": "gnr_rebuild_error",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AUTH",
+        "event": "ad_smb_not_yet_ready",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AUTH",
+        "event": "ads_cfg_entry_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AUTH",
+        "event": "ads_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AUTH",
+        "event": "ads_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AUTH",
+        "event": "ads_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AUTH",
+        "event": "dns_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "AUTH",
+        "event": "dns_krb_tcp_dc_msdcs_down",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AUTH",
+        "event": "dns_krb_tcp_down",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AUTH",
+        "event": "dns_ldap_tcp_dc_msdcs_down",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AUTH",
+        "event": "dns_ldap_tcp_down",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AUTH",
+        "event": "dns_query_fail",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AUTH",
+        "event": "dns_query_proto_fail",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AUTH",
+        "event": "dns_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "AUTH",
+        "event": "ldap_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AUTH",
+        "event": "nis_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AUTH",
+        "event": "nis_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AUTH",
+        "event": "nis_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AUTH",
+        "event": "sssd_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AUTH",
+        "event": "sssd_restart",
+        "severity": "INFO"
+      },
+      {
+        "component": "AUTH",
+        "event": "sssd_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AUTH",
+        "event": "wnbd_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AUTH",
+        "event": "wnbd_restart",
+        "severity": "INFO"
+      },
+      {
+        "component": "AUTH",
+        "event": "wnbd_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "AUTH",
+        "event": "yp_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "AUTH",
+        "event": "yp_restart",
+        "severity": "INFO"
+      },
+      {
+        "component": "AUTH",
+        "event": "yp_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "BLOCK",
+        "event": "block_disable",
+        "severity": "INFO"
+      },
+      {
+        "component": "BLOCK",
+        "event": "block_enable",
+        "severity": "INFO"
+      },
+      {
+        "component": "BLOCK",
+        "event": "scst_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "BLOCK",
+        "event": "scst_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "BLOCK",
+        "event": "start_block_service",
+        "severity": "INFO"
+      },
+      {
+        "component": "BLOCK",
+        "event": "stop_block_service",
+        "severity": "INFO"
+      },
+      {
+        "component": "CALLHOME",
+        "event": "callhome_autoexpand_node_added",
+        "severity": "INFO"
+      },
+      {
+        "component": "CALLHOME",
+        "event": "callhome_autosnap_upload_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CALLHOME",
+        "event": "callhome_autosnap_upload_success",
+        "severity": "INFO"
+      },
+      {
+        "component": "CALLHOME",
+        "event": "callhome_customer_info_missing",
+        "severity": "TIP"
+      },
+      {
+        "component": "CALLHOME",
+        "event": "callhome_group_node_removed",
+        "severity": "INFO"
+      },
+      {
+        "component": "CALLHOME",
+        "event": "callhome_heartbeat_collection_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CALLHOME",
+        "event": "callhome_heartbeat_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CALLHOME",
+        "event": "callhome_ptfupdates_ccr_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CALLHOME",
+        "event": "callhome_ptfupdates_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CALLHOME",
+        "event": "callhome_stream_collector_bad_data",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CALLHOME",
+        "event": "callhome_stream_collector_no_data",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CALLHOME",
+        "event": "callhome_stream_few_sensors_off",
+        "severity": "TIP"
+      },
+      {
+        "component": "CALLHOME",
+        "event": "callhome_stream_perfmon_not_configured",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CALLHOME",
+        "event": "callhome_stream_upload_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CALLHOME",
+        "event": "callhome_sudouser_not_exists",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CALLHOME",
+        "event": "callhome_sudouser_perm_missing",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CALLHOME",
+        "event": "callhome_sudouser_undefined",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CALLHOME",
+        "event": "callhome_ticket_created",
+        "severity": "INFO"
+      },
+      {
+        "component": "CALLHOME",
+        "event": "callhome_ticket_creation_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CALLHOME",
+        "event": "callhome_ticket_deduplicated_ibm_side",
+        "severity": "INFO"
+      },
+      {
+        "component": "CALLHOME",
+        "event": "callhome_ticket_deduplicated_on_prem",
+        "severity": "INFO"
+      },
+      {
+        "component": "CALLHOME",
+        "event": "callhome_ticket_entitlement_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "bootdrive_endurance_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "bootdrive_endurance_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "bootdrive_mirror_degraded",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "bootdrive_mirror_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "bootdrive_mirror_unconfigured",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "bootdrive_missing",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "bootdrive_power_mode_degraded",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "bootdrive_smart_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "can_fan_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "can_fan_missing",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "can_fan_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "can_power_no_power",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "can_power_supply_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "can_power_supply_incorrect_connection",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "can_power_supply_missing",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "can_power_supply_off",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "can_power_supply_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "can_power_switched_off",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "can_temp_bus_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "can_temp_critical",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "can_temp_high_critical",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "can_temp_high_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "can_temp_low_critical",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "can_temp_low_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "can_temp_sensor_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "can_temp_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "can_temp_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "canister_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "canister_thermal_shutdown",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "coin_battery_low",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "coin_battery_missing",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "coin_battery_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "cpu_inspection_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "cpu_speed_wrong",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "cpu_unit_in_wrong_slot",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "cpu_unit_missing",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "cpu_unit_speed_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "cpu_unit_speed_wrong",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "dimm_inspection_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "dimm_module_in_wrong_slot",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "dimm_module_missing",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "dimm_module_size_mismatch",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "dimm_module_size_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "dimm_module_size_wrong",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "dimm_module_speed_wrong",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "dimm_size_wrong",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "dimm_speed_wrong",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "hal_summary_monitor_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "jbof_pcie_config_incomplete",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "logdrv_endurance_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "logdrv_endurance_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "logdrv_is_missing",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "logdrv_smart_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "logdrv_smart_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "nic_temperature_exceeded",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "pair_canister_comm_error",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "pair_canister_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "pair_canister_missing",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "pair_canister_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "rest_client_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "sas_adapter_down_trained",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "sas_adapter_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "sas_adapter_missing",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "sas_iom_unreachable",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CANISTER",
+        "event": "sas_link_missing",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "sas_link_not_detected",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CANISTER",
+        "event": "tpm_absent",
+        "severity": "TIP"
+      },
+      {
+        "component": "CANISTER",
+        "event": "tpm_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CESCLUSTER",
+        "event": "ces_ips__warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CESCLUSTER",
+        "event": "ces_ips_all_unassigned",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CESCLUSTER",
+        "event": "ces_ips_unassigned",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CESCLUSTER",
+        "event": "s3_config_backup_notok",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "arp_gc_threshold_ces_tip",
+        "severity": "TIP"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "arp_gc_threshold_ces_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "ces_bond_degraded",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "ces_bond_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "ces_disable_node_network",
+        "severity": "INFO"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "ces_enable_node_network",
+        "severity": "INFO"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "ces_ips_not_hostable",
+        "severity": "TIP"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "ces_load_monitord_bad",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "ces_many_rx_errors",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "ces_many_tx_errors",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "ces_monitord_down",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "ces_monitord_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "ces_network_affine_ips_not_defined",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "ces_network_connectivity_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "ces_network_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "ces_network_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "ces_network_ips_down",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "ces_network_ips_not_assignable",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "ces_network_ips_not_defined",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "ces_network_link_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "ces_network_monitord_bad",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "ces_network_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "ces_startup_network",
+        "severity": "INFO"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "dir_sharedroot_owner_unresolvable",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "dir_sharedroot_perm_problem",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "handle_network_problem_info",
+        "severity": "INFO"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "move_cesip_from",
+        "severity": "INFO"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "move_cesip_to",
+        "severity": "INFO"
+      },
+      {
+        "component": "CESNETWORK",
+        "event": "move_cesips_info",
+        "severity": "INFO"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_bad_req",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_certinvalidpath",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_configerror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_configured",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_connecterror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_containecreatererror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_dbcorrupt",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_direrror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_invalidcredentials",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_invalidurl",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_lkm_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_malformedurl",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_manyretries",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_network_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_noroute",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_notconfigured",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_preconderror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_rkm_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_servererror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_sockettimeout",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_sslbadcert",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_sslcerterror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_sslerror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_sslhandshakeerror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_sslhandshakefailed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_sslinvalidalgo",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_sslinvalidpadding",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_sslkeyerror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_sslnocert",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_sslnottrustedcert",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_sslpeererror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_sslprotocolerror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_sslscoketclosed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_sslunknowncert",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_sslunrecognizedmsg",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_timeskewerror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_unknownerror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_account_unreachable",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_container_alreadyexists",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_container_creatererror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_container_limitexceeded",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_container_notexists",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_cs_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_cs_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_access_denied",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_bad_req",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_base_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_base_removed",
+        "severity": "INFO"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_certinvalidpath",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_configerror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_connecterror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_dbcorrupt",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_forbidden",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_invalidcredentials",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_invalidurl",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_lkm_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_malformedurl",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_noroute",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_preconderror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_removed",
+        "severity": "INFO"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_rkm_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_servererror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_sockettimeout",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_sslbadcert",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_sslcerterror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_sslerror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_sslhandshakeerror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_sslhandshakefailed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_sslinvalidalgo",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_sslinvalidpadding",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_sslkeyerror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_sslnocert",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_sslnottrustedcert",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_sslpeererror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_sslprotocolerror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_sslscoketclosed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_sslunknowncert",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_sslunrecognizedmsg",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_timeskewerror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_toomanyretries",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_unknownerror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_csap_unreachable",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_dir_corrupted",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_fs_corrupted",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_fs_notconfigured",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_fs_running_out_space",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_internal_direrror",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_km_error",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_network_interface_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_resourcefile_notfound",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_rootdir_notfound",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_service_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_service_notconfigured",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_service_restart",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_service_suspended",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CLOUDGATEWAY",
+        "event": "tct_service_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CLUSTERSTATE",
+        "event": "cluster_state_manager_resend",
+        "severity": "INFO"
+      },
+      {
+        "component": "CLUSTERSTATE",
+        "event": "cluster_state_manager_reset",
+        "severity": "INFO"
+      },
+      {
+        "component": "CLUSTERSTATE",
+        "event": "component_state_change",
+        "severity": "INFO"
+      },
+      {
+        "component": "CLUSTERSTATE",
+        "event": "entity_state_change",
+        "severity": "INFO"
+      },
+      {
+        "component": "CLUSTERSTATE",
+        "event": "eventlog_cleared",
+        "severity": "INFO"
+      },
+      {
+        "component": "CLUSTERSTATE",
+        "event": "heartbeat_missing",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLUSTERSTATE",
+        "event": "heartbeat_missing_server_unreachable",
+        "severity": "ERROR"
+      },
+      {
+        "component": "CLUSTERSTATE",
+        "event": "node_state_change",
+        "severity": "INFO"
+      },
+      {
+        "component": "CLUSTERSTATE",
+        "event": "service_added",
+        "severity": "INFO"
+      },
+      {
+        "component": "CLUSTERSTATE",
+        "event": "service_no_pod_data",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CLUSTERSTATE",
+        "event": "service_no_pod_data_cert",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CLUSTERSTATE",
+        "event": "service_removed",
+        "severity": "INFO"
+      },
+      {
+        "component": "CLUSTERSTATE",
+        "event": "singleton_sensor_off",
+        "severity": "INFO"
+      },
+      {
+        "component": "CLUSTERSTATE",
+        "event": "singleton_sensor_on",
+        "severity": "INFO"
+      },
+      {
+        "component": "CLUSTERSTATE",
+        "event": "webhook_url_abort",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CLUSTERSTATE",
+        "event": "webhook_url_communication",
+        "severity": "INFO"
+      },
+      {
+        "component": "CLUSTERSTATE",
+        "event": "webhook_url_disabled",
+        "severity": "WARNING"
+      },
+      {
+        "component": "CLUSTERSTATE",
+        "event": "webhook_url_reset",
+        "severity": "INFO"
+      },
+      {
+        "component": "CLUSTERSTATE",
+        "event": "webhook_url_restored",
+        "severity": "INFO"
+      },
+      {
+        "component": "CLUSTERSTATE",
+        "event": "webhook_url_ssl_validation",
+        "severity": "WARNING"
+      },
+      {
+        "component": "DATAORCH",
+        "event": "do_orch_error",
+        "severity": "ERROR"
+      },
+      {
+        "component": "DATAORCH",
+        "event": "do_plugin_error",
+        "severity": "ERROR"
+      },
+      {
+        "component": "DATAORCH",
+        "event": "do_process_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "DATAORCH",
+        "event": "do_process_warn",
+        "severity": "INFO"
+      },
+      {
+        "component": "DATAORCH",
+        "event": "do_register",
+        "severity": "INFO"
+      },
+      {
+        "component": "DATAORCH",
+        "event": "do_restapi_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "DATAORCH",
+        "event": "do_restapi_error",
+        "severity": "ERROR"
+      },
+      {
+        "component": "DATAORCH",
+        "event": "do_unregister",
+        "severity": "INFO"
+      },
+      {
+        "component": "DISK",
+        "event": "disc_recovering",
+        "severity": "WARNING"
+      },
+      {
+        "component": "DISK",
+        "event": "disc_unrecovered",
+        "severity": "WARNING"
+      },
+      {
+        "component": "DISK",
+        "event": "disk_down",
+        "severity": "WARNING"
+      },
+      {
+        "component": "DISK",
+        "event": "disk_down_io",
+        "severity": "ERROR"
+      },
+      {
+        "component": "DISK",
+        "event": "disk_down_unexpected",
+        "severity": "ERROR"
+      },
+      {
+        "component": "DISK",
+        "event": "disk_down_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "DISK",
+        "event": "disk_failed_cb",
+        "severity": "INFO"
+      },
+      {
+        "component": "DISK",
+        "event": "disk_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "DISK",
+        "event": "disk_io_err_cb",
+        "severity": "ERROR"
+      },
+      {
+        "component": "DISK",
+        "event": "disk_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "DISK",
+        "event": "nsd_path_down",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "adapter_bios_notavail",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "adapter_bios_wrong",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "adapter_firmware_notavail",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "adapter_firmware_wrong",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "current_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "current_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "dcm_drawer_open",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "dcm_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "dcm_not_available",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "dimm_config_mismatch",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "door_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "door_is_absent",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "door_is_open",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "drawer_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "drive_firmware_notavail",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "drive_firmware_wrong",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "enclosure_firmware_notavail",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "enclosure_firmware_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "enclosure_firmware_wrong",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "enclosure_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "enclosure_needsservice",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "enclosure_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "enclosure_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "esm_absent",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "esm_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "expander_absent",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "expander_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "fan_absent",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "fan_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "fan_fault_indicated",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "fan_speed_high",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "fan_speed_low",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "no_enclosure_data",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "power_high_current",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "power_high_voltage",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "power_no_power",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "power_supply_absent",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "power_supply_config_mismatch",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "power_supply_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "power_supply_off",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "power_switched_off",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "sideplane_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "temp_bus_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "temp_high_critical",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "temp_high_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "temp_low_critical",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "temp_low_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "temp_sensor_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "voltage_bus_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "voltage_high_critical",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "voltage_high_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "voltage_low_critical",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "voltage_low_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCLOSURE",
+        "event": "voltage_sensor_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCRYPTION",
+        "event": "encryption_configured",
+        "severity": "INFO"
+      },
+      {
+        "component": "ENCRYPTION",
+        "event": "encryption_removed",
+        "severity": "INFO"
+      },
+      {
+        "component": "ENCRYPTION",
+        "event": "rkm_cert_expired",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCRYPTION",
+        "event": "rkm_duplicate",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCRYPTION",
+        "event": "rkm_keyring",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCRYPTION",
+        "event": "rkm_no_access",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCRYPTION",
+        "event": "rkm_no_label",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCRYPTION",
+        "event": "rkm_passphrase",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCRYPTION",
+        "event": "rkm_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "ENCRYPTION",
+        "event": "rkmconf_backend_err",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCRYPTION",
+        "event": "rkmconf_backenddown_err",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCRYPTION",
+        "event": "rkmconf_certexp_err",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCRYPTION",
+        "event": "rkmconf_certexp_warn",
+        "severity": "TIP"
+      },
+      {
+        "component": "ENCRYPTION",
+        "event": "rkmconf_configuration_err",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCRYPTION",
+        "event": "rkmconf_filenotfound_err",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCRYPTION",
+        "event": "rkmconf_fileopen_err",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCRYPTION",
+        "event": "rkmconf_fileread_err",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCRYPTION",
+        "event": "rkmconf_getkey_err",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCRYPTION",
+        "event": "rkmconf_instance_err",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCRYPTION",
+        "event": "rkmconf_keystore_err",
+        "severity": "ERROR"
+      },
+      {
+        "component": "ENCRYPTION",
+        "event": "rkmconf_permission_err",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditc_auditlogfile",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditc_auth_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditc_brokerconnect",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditc_compress",
+        "severity": "WARNING"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditc_createkafkahandle",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditc_err",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditc_flush_auditlogfile",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditc_flush_errlogfile",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditc_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditc_initlockauditfile",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditc_loadkafkalib",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditc_mmauditlog",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditc_offsetfetch",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditc_offsetstore",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditc_service_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditc_setconfig",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditc_setimmutablity",
+        "severity": "WARNING"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditc_topicsubscription",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditc_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditc_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditp_auth_err",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditp_auth_info",
+        "severity": "TIP"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditp_auth_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditp_create_err",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditp_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditp_log_err",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditp_msg_send_err",
+        "severity": "WARNING"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditp_msg_send_stop",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditp_msg_write_err",
+        "severity": "WARNING"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditp_msg_write_stop",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditp_msgq_unsupported",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILEAUDITLOG",
+        "event": "auditp_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "FILESYSMGR",
+        "event": "filesystem_mgr",
+        "severity": "INFO"
+      },
+      {
+        "component": "FILESYSMGR",
+        "event": "filesystem_no_mgr",
+        "severity": "INFO"
+      },
+      {
+        "component": "FILESYSMGR",
+        "event": "fs_mount_node_tip",
+        "severity": "TIP"
+      },
+      {
+        "component": "FILESYSMGR",
+        "event": "qos_check_done",
+        "severity": "INFO"
+      },
+      {
+        "component": "FILESYSMGR",
+        "event": "qos_check_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "FILESYSMGR",
+        "event": "qos_not_active",
+        "severity": "WARNING"
+      },
+      {
+        "component": "FILESYSMGR",
+        "event": "qos_sensors_inactive",
+        "severity": "TIP"
+      },
+      {
+        "component": "FILESYSMGR",
+        "event": "qos_sensors_not_configured",
+        "severity": "TIP"
+      },
+      {
+        "component": "FILESYSMGR",
+        "event": "qos_sensors_not_needed",
+        "severity": "TIP"
+      },
+      {
+        "component": "FILESYSMGR",
+        "event": "qos_state_mismatch",
+        "severity": "TIP"
+      },
+      {
+        "component": "FILESYSMGR",
+        "event": "qos_version_mismatch",
+        "severity": "TIP"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "desc_disk_quorum_fail",
+        "severity": "WARNING"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "exported_path_unavail",
+        "severity": "WARNING"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "filesystem_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "filesystem_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fs_forced_unmount",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fs_preunmount_panic",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fs_unmount_info",
+        "severity": "INFO"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrallocblock",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrbadaclref",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrbaddirblock",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrbaddiskaddrindex",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrbaddiskaddrsector",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrbaddittoaddr",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrbadinodeorgen",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrbadinodestatus",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrbadptrreplications",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrbadreplicationcounts",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrbadxattrblock",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrcheckheaderfailed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrclonetree",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrdeallocblock",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrdotdotnotfound",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrgennummismatch",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrinconsistentfilesetrootdir",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrinconsistentfilesetsnapshot",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrinconsistentinode",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrindirectblock",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrindirectionlevel",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrinodecorrupted",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrinodenummismatch",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrinvalid",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrinvalidfilesetmetadatarecord",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrinvalidsnapshotstates",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrsnapinodemodified",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "fserrvalidate",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "ill_exposed_fs",
+        "severity": "WARNING"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "ill_replicated_fs",
+        "severity": "WARNING"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "ill_unbalanced_fs",
+        "severity": "TIP"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "inode_high_error",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "inode_high_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "local_exported_fs_unavail",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "low_disk_space_info",
+        "severity": "INFO"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "low_disk_space_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "no_disk_space_inode",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "no_disk_space_warn",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "not_default_mountpoint",
+        "severity": "TIP"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "pool-data_high_error",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "pool-data_high_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "pool-metadata_high_error",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "pool-metadata_high_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "pool_high_error",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "pool_high_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "pool_no_data",
+        "severity": "INFO"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "remote_exported_fs_unavail",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "stale_mount",
+        "severity": "ERROR"
+      },
+      {
+        "component": "FILESYSTEM",
+        "event": "unmounted_fs_check",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GDS",
+        "event": "gds_check_bad",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GDS",
+        "event": "gds_check_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GDS",
+        "event": "gds_prerequisite_bad",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "bandwidth_low",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "callhome_machine_signature_mismatch",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "callhome_not_enabled",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "callhome_scale_support_impacted",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "callhome_without_schedule",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "ccr_auth_keys_fail",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "ccr_client_init_fail",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "ccr_client_init_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "ccr_comm_dir_fail",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "ccr_comm_dir_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "ccr_ip_lookup_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "ccr_local_server_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "ccr_overload_detected",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "ccr_paxos_12_fail",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "ccr_paxos_12_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "ccr_paxos_cached_fail",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "ccr_quorum_node_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "ccr_quorum_nodes_fail",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "ccr_quorum_nodes_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "ccr_tiebreaker_dsk_fail",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "ccr_tiebreaker_dsk_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "cert_expires_fail",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "cert_expires_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "cluster_connections_bad",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "cluster_connections_down",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "csm_resync_needed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "deadlock_detected",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "disk_call_home",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "disk_call_home2",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "ess_config_mismatch",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "ess_ptf_update_available",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "event_hidden",
+        "severity": "INFO"
+      },
+      {
+        "component": "GPFS",
+        "event": "event_test_info",
+        "severity": "INFO"
+      },
+      {
+        "component": "GPFS",
+        "event": "event_test_statechange",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "event_unhidden",
+        "severity": "INFO"
+      },
+      {
+        "component": "GPFS",
+        "event": "expel_cmd_request",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "expel_conn_loss",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "expel_lease_expired",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "expel_rpc_request",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "gpfs_cache_cfg_high",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "gpfs_deadlock_detection_disabled",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "gpfs_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "gpfs_ignoreprefetchluncount_off",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "gpfs_maxfilestocache_small",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "gpfs_maxstatcache_high",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "gpfs_maxstatcache_low",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "gpfs_pagepool_small",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "gpfs_pagepool_small_4g",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "gpfs_unresponsive",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "gpfs_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "gpfs_workerthreads_small",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "gpfsport_access_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "gpfsport_access_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "gpfsport_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "gpfsport_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "info_on_duplicate_events",
+        "severity": "INFO"
+      },
+      {
+        "component": "GPFS",
+        "event": "kernel_io_hang_detected",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "local_fs_filled",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "local_fs_full",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "local_fs_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "longwaiters_found",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "longwaiters_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "mmfsd_abort_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "monitor_started",
+        "severity": "INFO"
+      },
+      {
+        "component": "GPFS",
+        "event": "node_call_home",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "node_call_home2",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "node_expelled",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "nodeleave_info",
+        "severity": "INFO"
+      },
+      {
+        "component": "GPFS",
+        "event": "nodestatechange_info",
+        "severity": "INFO"
+      },
+      {
+        "component": "GPFS",
+        "event": "numaMemoryInterleave_wrong",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "numactl_not_installed",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "numamemoryinterleave_wrong",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "out_of_memory",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "passthrough_query_hang",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "perfmon_gpfsvfs_deprecated",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "quorum_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "quorum_even_nodes_no_tiebreaker",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "quorum_no_redundancy",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "quorum_too_little_nodes",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "quorum_two_tiebreaker_count",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "quorum_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "quorumloss",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "quorumreached_detected",
+        "severity": "INFO"
+      },
+      {
+        "component": "GPFS",
+        "event": "reconnect_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "reconnect_start",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "rpc_waiters",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "rpc_waiters_expel",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "rpm_files_state_warn",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "rpm_files_zip_missing",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "scale_entitlement_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "scale_ptf_update_available",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "shared_root_acl_bad",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "shared_root_bad",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "snapshot_quiesce_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "swapped_warn",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "test_call_home",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "total_memory_small",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "unexpected_operating_system",
+        "severity": "TIP"
+      },
+      {
+        "component": "GPFS",
+        "event": "vm_max_map_count_low",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GPFS",
+        "event": "waitfor_verbsport",
+        "severity": "INFO"
+      },
+      {
+        "component": "GPFS",
+        "event": "waitfor_verbsport_done",
+        "severity": "INFO"
+      },
+      {
+        "component": "GPFS",
+        "event": "waitfor_verbsport_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GPFS",
+        "event": "waitfor_verbsport_ibstat_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "bmc_connection_error",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "bmc_connection_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "bmc_connection_unconfigured",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_cluster_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_cluster_state_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_config_cluster_id_mismatch",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_config_command_audit_off_cluster",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_config_command_audit_off_nodes",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_config_sudoers_error",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_database_cleared_cluster_change",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_database_cleared_downgrade",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_database_dropped",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_db_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_email_server_unreachable",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_external_authentication_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_login_attempt_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_mount_prevented_on_gui_node",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_node_update_failure",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_out_of_memory",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_pmcollector_connection_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_pmsensors_connection_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_quorum_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_refresh_task_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_response_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_snap_create_failed_fs",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_snap_create_failed_fset",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_snap_delete_failed_fs",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_snap_delete_failed_fset",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_snap_rule_ops_exceeded",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_snap_running",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_snap_time_limit_exceeded_fs",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_snap_time_limit_exceeded_fset",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_snap_total_ops_exceeded",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_ssh_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_ssl_certificate_expired",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_ssl_certificate_is_about_to_expire",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_unreachable_node",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "gui_warn",
+        "severity": "INFO"
+      },
+      {
+        "component": "GUI",
+        "event": "host_disk_filled",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "host_disk_full",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "host_disk_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "sudo_admin_not_configured",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "sudo_admin_not_exist",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "sudo_admin_set_but_disabled",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "sudo_connect_error",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "time_not_in_sync",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "time_sync_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "xcat_nodelist_missing",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "xcat_nodelist_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "xcat_state_invalid_version",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "xcat_state_no_connection",
+        "severity": "ERROR"
+      },
+      {
+        "component": "GUI",
+        "event": "xcat_state_unconfigured",
+        "severity": "WARNING"
+      },
+      {
+        "component": "GUI",
+        "event": "xcat_state_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "HADOOPCONNECTOR",
+        "event": "hadoop_datanode_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "HADOOPCONNECTOR",
+        "event": "hadoop_datanode_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "HADOOPCONNECTOR",
+        "event": "hadoop_namenode_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "HADOOPCONNECTOR",
+        "event": "hadoop_namenode_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "HDFS_DATANODE",
+        "event": "hdfs_datanode_config_missing",
+        "severity": "WARNING"
+      },
+      {
+        "component": "HDFS_DATANODE",
+        "event": "hdfs_datanode_process_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "HDFS_DATANODE",
+        "event": "hdfs_datanode_process_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "HDFS_NAMENODE",
+        "event": "hdfs_namenode_config_missing",
+        "severity": "WARNING"
+      },
+      {
+        "component": "HDFS_NAMENODE",
+        "event": "hdfs_namenode_error",
+        "severity": "ERROR"
+      },
+      {
+        "component": "HDFS_NAMENODE",
+        "event": "hdfs_namenode_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "HDFS_NAMENODE",
+        "event": "hdfs_namenode_krb_auth_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "HDFS_NAMENODE",
+        "event": "hdfs_namenode_process_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "HDFS_NAMENODE",
+        "event": "hdfs_namenode_process_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "HDFS_NAMENODE",
+        "event": "hdfs_namenode_unauthorized",
+        "severity": "WARNING"
+      },
+      {
+        "component": "HDFS_NAMENODE",
+        "event": "hdfs_namenode_unknown_state",
+        "severity": "WARNING"
+      },
+      {
+        "component": "HDFS_NAMENODE",
+        "event": "hdfs_namenode_wrong_state",
+        "severity": "WARNING"
+      },
+      {
+        "component": "HEALTHCHECK",
+        "event": "callhome_hcalerts_ccr_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "HEALTHCHECK",
+        "event": "callhome_hcalerts_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "HEALTHCHECK",
+        "event": "callhome_hcalerts_resend_to_node",
+        "severity": "INFO"
+      },
+      {
+        "component": "JOB",
+        "event": "job_approve_execution",
+        "severity": "INFO"
+      },
+      {
+        "component": "JOB",
+        "event": "job_chain_submitted",
+        "severity": "INFO"
+      },
+      {
+        "component": "JOB",
+        "event": "job_execution_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "JOB",
+        "event": "job_execution_finished",
+        "severity": "INFO"
+      },
+      {
+        "component": "JOB",
+        "event": "job_execution_started",
+        "severity": "INFO"
+      },
+      {
+        "component": "JOB",
+        "event": "job_framework_message",
+        "severity": "INFO"
+      },
+      {
+        "component": "JOB",
+        "event": "job_heartbeat",
+        "severity": "INFO"
+      },
+      {
+        "component": "JOB",
+        "event": "job_list_jobs",
+        "severity": "INFO"
+      },
+      {
+        "component": "JOB",
+        "event": "job_prepare_execution",
+        "severity": "INFO"
+      },
+      {
+        "component": "JOB",
+        "event": "job_update_progress",
+        "severity": "INFO"
+      },
+      {
+        "component": "KEYSTONE",
+        "event": "ks_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "KEYSTONE",
+        "event": "ks_restart",
+        "severity": "WARNING"
+      },
+      {
+        "component": "KEYSTONE",
+        "event": "ks_url_exfail",
+        "severity": "WARNING"
+      },
+      {
+        "component": "KEYSTONE",
+        "event": "ks_url_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "KEYSTONE",
+        "event": "ks_url_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "KEYSTONE",
+        "event": "ks_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "KEYSTONE",
+        "event": "ldap_unreachable",
+        "severity": "ERROR"
+      },
+      {
+        "component": "KEYSTONE",
+        "event": "postgresql_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "KEYSTONE",
+        "event": "postgresql_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "LOCALCACHE",
+        "event": "lroc_buffer_desc_autotune_tip",
+        "severity": "TIP"
+      },
+      {
+        "component": "LOCALCACHE",
+        "event": "lroc_daemon_idle",
+        "severity": "WARNING"
+      },
+      {
+        "component": "LOCALCACHE",
+        "event": "lroc_daemon_shutdown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "LOCALCACHE",
+        "event": "lroc_daemon_unknown_state",
+        "severity": "WARNING"
+      },
+      {
+        "component": "LOCALCACHE",
+        "event": "lroc_disk_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "LOCALCACHE",
+        "event": "lroc_disk_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "LOCALCACHE",
+        "event": "lroc_disk_unhealthy",
+        "severity": "WARNING"
+      },
+      {
+        "component": "LOCALCACHE",
+        "event": "lroc_disk_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "LOCALCACHE",
+        "event": "lroc_sensors_inactive",
+        "severity": "TIP"
+      },
+      {
+        "component": "LOCALCACHE",
+        "event": "lroc_sensors_not_configured",
+        "severity": "TIP"
+      },
+      {
+        "component": "LOCALCACHE",
+        "event": "lroc_sensors_not_needed",
+        "severity": "TIP"
+      },
+      {
+        "component": "LOCALCACHE",
+        "event": "lroc_set_buffer_desc_tip",
+        "severity": "TIP"
+      },
+      {
+        "component": "MSGQUEUE",
+        "event": "kafka_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "MSGQUEUE",
+        "event": "kafka_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "MSGQUEUE",
+        "event": "start_msgqueue_service",
+        "severity": "INFO"
+      },
+      {
+        "component": "MSGQUEUE",
+        "event": "stop_msgqueue_service",
+        "severity": "INFO"
+      },
+      {
+        "component": "MSGQUEUE",
+        "event": "zookeeper_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "MSGQUEUE",
+        "event": "zookeeper_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NETWORK",
+        "event": "arp_gc_threshold_tip",
+        "severity": "TIP"
+      },
+      {
+        "component": "NETWORK",
+        "event": "arp_gc_threshold_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NETWORK",
+        "event": "bond_degraded",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NETWORK",
+        "event": "bond_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NETWORK",
+        "event": "expected_file_missing",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NETWORK",
+        "event": "ib_rdma_ext_port_speed_low",
+        "severity": "TIP"
+      },
+      {
+        "component": "NETWORK",
+        "event": "ib_rdma_fatal_state",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NETWORK",
+        "event": "ib_rdma_libs_wrong_path",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NETWORK",
+        "event": "ib_rdma_link_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NETWORK",
+        "event": "ib_rdma_nic_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NETWORK",
+        "event": "ib_rdma_nic_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "NETWORK",
+        "event": "ib_rdma_nic_unrecognized",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NETWORK",
+        "event": "ib_rdma_nic_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "NETWORK",
+        "event": "ib_rdma_port_speed_low",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NETWORK",
+        "event": "ib_rdma_port_speed_suboptimal",
+        "severity": "TIP"
+      },
+      {
+        "component": "NETWORK",
+        "event": "ib_rdma_port_width_low",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NETWORK",
+        "event": "ib_rdma_port_width_suboptimal",
+        "severity": "TIP"
+      },
+      {
+        "component": "NETWORK",
+        "event": "ib_rdma_ports_undefined",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NETWORK",
+        "event": "ib_rdma_ports_wrong",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NETWORK",
+        "event": "ib_rdma_ring_buffer_too_small",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NETWORK",
+        "event": "ib_rdma_verbs_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NETWORK",
+        "event": "many_rx_errors",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NETWORK",
+        "event": "many_tx_errors",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NETWORK",
+        "event": "mlx_tools_missing",
+        "severity": "TIP"
+      },
+      {
+        "component": "NETWORK",
+        "event": "mlx_tools_problem",
+        "severity": "TIP"
+      },
+      {
+        "component": "NETWORK",
+        "event": "mst_daemon_not_running",
+        "severity": "TIP"
+      },
+      {
+        "component": "NETWORK",
+        "event": "network_connectivity_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NETWORK",
+        "event": "network_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NETWORK",
+        "event": "network_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "NETWORK",
+        "event": "network_ips_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NETWORK",
+        "event": "network_ips_partially_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NETWORK",
+        "event": "network_link_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NETWORK",
+        "event": "network_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "NETWORK",
+        "event": "nic_firmware_not_available",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NETWORK",
+        "event": "nic_firmware_unexpected",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NETWORK",
+        "event": "pci_device_temp_above_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NETWORK",
+        "event": "pci_transceiver_temp_above_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NETWORK",
+        "event": "pci_wr_ordering_unknown",
+        "severity": "TIP"
+      },
+      {
+        "component": "NETWORK",
+        "event": "pci_wr_ordering_wrong",
+        "severity": "TIP"
+      },
+      {
+        "component": "NETWORK",
+        "event": "rdma_roce_cma_tos",
+        "severity": "TIP"
+      },
+      {
+        "component": "NETWORK",
+        "event": "rdma_roce_mtu_low",
+        "severity": "TIP"
+      },
+      {
+        "component": "NETWORK",
+        "event": "rdma_roce_pfc_prio_buffer_bad",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NETWORK",
+        "event": "rdma_roce_pfc_prio_enabled_bad",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NETWORK",
+        "event": "rdma_roce_qos_prio_trust",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NETWORK",
+        "event": "rdma_roce_tclass",
+        "severity": "TIP"
+      },
+      {
+        "component": "NETWORK",
+        "event": "smc_active_sockets_error",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NETWORK",
+        "event": "smc_d_many_rx_buffer_errors",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NETWORK",
+        "event": "smc_d_many_tcp_fallback",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NETWORK",
+        "event": "smc_d_many_tx_buffer_errors",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NETWORK",
+        "event": "smc_r_many_rx_buffer_errors",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NETWORK",
+        "event": "smc_r_many_tx_buffer_errors",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NETWORK",
+        "event": "smc_tcp_fallback",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "dbus_error",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "dbus_error_pod",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "dir_statd_perm_problem",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "disable_nfs_service",
+        "severity": "INFO"
+      },
+      {
+        "component": "NFS",
+        "event": "enable_nfs_service",
+        "severity": "INFO"
+      },
+      {
+        "component": "NFS",
+        "event": "ganeshaexit",
+        "severity": "INFO"
+      },
+      {
+        "component": "NFS",
+        "event": "ganeshagrace",
+        "severity": "INFO"
+      },
+      {
+        "component": "NFS",
+        "event": "gpfs_unresponsive_for_nfs",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "knfs_available_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "knfs_running_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "mountd_rpcinfo_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs3_down",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs3_up",
+        "severity": "INFO"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs4_down",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs4_up",
+        "severity": "INFO"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs_dbus_error",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs_dbus_error_pod",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs_dbus_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs_dbus_failed_pod",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs_exported_fs_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs_exports_down",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs_exports_inactive",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs_hung",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs_in_grace",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs_in_grace_pod",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs_not_active",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs_not_active_pod",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs_not_dbus",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs_not_dbus_pod",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs_openConnection",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs_rpcinfo_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs_sensors_inactive",
+        "severity": "TIP"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs_sensors_not_configured",
+        "severity": "TIP"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs_unresponsive",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "nfs_unresponsive_pod",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "nfsd_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NFS",
+        "event": "nfsd_no_restart",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "nfsd_restart",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "nfsd_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "nfsserver_found_pod",
+        "severity": "INFO"
+      },
+      {
+        "component": "NFS",
+        "event": "nfsserver_vanished_pod",
+        "severity": "INFO"
+      },
+      {
+        "component": "NFS",
+        "event": "nlockmgr_rpcinfo_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "portmapper_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NFS",
+        "event": "portmapper_down_pod",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NFS",
+        "event": "portmapper_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "portmapper_warn_pod",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "postIpChange_info_n",
+        "severity": "INFO"
+      },
+      {
+        "component": "NFS",
+        "event": "rpc_mountd_inv_user",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "rpc_nfs_inv_user",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "rpc_nlockmgr_inv_user",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "rpc_rpcinfo_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "rpcbind_down",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "rpcbind_down_pod",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "rpcbind_restarted",
+        "severity": "INFO"
+      },
+      {
+        "component": "NFS",
+        "event": "rpcbind_unresponsive",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NFS",
+        "event": "rpcbind_unresponsive_pod",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NFS",
+        "event": "rpcbind_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "rpcbind_warn_pod",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "rquotad_down",
+        "severity": "INFO"
+      },
+      {
+        "component": "NFS",
+        "event": "rquotad_up",
+        "severity": "INFO"
+      },
+      {
+        "component": "NFS",
+        "event": "start_nfs_service",
+        "severity": "INFO"
+      },
+      {
+        "component": "NFS",
+        "event": "start_nfs_service_pod",
+        "severity": "INFO"
+      },
+      {
+        "component": "NFS",
+        "event": "statd_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NFS",
+        "event": "statd_multiple",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "statd_wrong",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NFS",
+        "event": "stop_nfs_service",
+        "severity": "INFO"
+      },
+      {
+        "component": "NFS",
+        "event": "stop_nfs_service_pod",
+        "severity": "INFO"
+      },
+      {
+        "component": "NOOBAA",
+        "event": "inactive_ns_rsc",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NOOBAA",
+        "event": "io_error_ns_rsc",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NOOBAA",
+        "event": "no_enough_healthy_resources_bucket",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NOOBAA",
+        "event": "no_resources_bucket",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NOOBAA",
+        "event": "noobaa_api_inactive",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NOOBAA",
+        "event": "noobaa_bucket_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "NOOBAA",
+        "event": "noobaa_bucket_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "NOOBAA",
+        "event": "storage_not_exist_ns_rsc",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NOOBAA",
+        "event": "unhealthy_ns_bucket",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NOOBAA",
+        "event": "unhealthy_ns_rsc",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVME",
+        "event": "nvme_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "NVME",
+        "event": "nvme_lbaformat_not_optimal",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVME",
+        "event": "nvme_linkstate_not_optimal",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVME",
+        "event": "nvme_needsservice",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVME",
+        "event": "nvme_operationalmode_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVME",
+        "event": "nvme_readonly_mode",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVME",
+        "event": "nvme_sparespace_low",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVME",
+        "event": "nvme_state_inconsistent",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVME",
+        "event": "nvme_temperature_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVME",
+        "event": "nvme_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "NVME",
+        "event": "nvmeof_raw_disk_absent",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVME",
+        "event": "nvmeof_raw_disk_enabled",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVME",
+        "event": "nvmeof_raw_disk_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVME",
+        "event": "nvmeof_raw_disk_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "NVME",
+        "event": "nvmeof_raw_disk_smart_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVME",
+        "event": "nvmeof_raw_disk_smart_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVME",
+        "event": "nvmeof_raw_disk_standby_offline",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVME",
+        "event": "nvmeof_raw_disk_unavailable_offline",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVME",
+        "event": "nvmeof_raw_disk_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVME",
+        "event": "nvmeof_raw_disk_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "NVMEOF",
+        "event": "dat_client_multipath_not_enabled",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NVMEOF",
+        "event": "dat_discovery_conf_missing",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVMEOF",
+        "event": "dat_iommu_not_configured",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVMEOF",
+        "event": "dat_iopolicy_not_round_robin",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVMEOF",
+        "event": "dat_rdma_path_not_live",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NVMEOF",
+        "event": "dat_smt_not_enabled",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVMEOF",
+        "event": "dat_subsystem_count_wrong",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NVMEOF",
+        "event": "dat_subsystem_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "NVMEOF",
+        "event": "dat_subsystem_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "NVMEOF",
+        "event": "nvmeof_devices_missing",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVMEOF",
+        "event": "nvmeof_devices_not_configured",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVMEOF",
+        "event": "nvmeof_module_missing",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NVMEOF",
+        "event": "nvmeof_multipath_enabled",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVMEOF",
+        "event": "nvmeof_packages_missing",
+        "severity": "ERROR"
+      },
+      {
+        "component": "NVMEOF",
+        "event": "nvmeof_target_device_caching_wrong",
+        "severity": "WARNING"
+      },
+      {
+        "component": "NVMEOF",
+        "event": "nvmeof_unknown_devices_configured",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "account-auditor_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "account-auditor_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "account-reaper_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "account-reaper_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "account-replicator_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "account-replicator_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "account-server_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "account-server_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "account_access_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "account_access_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "container-auditor_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "container-auditor_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "container-replicator_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "container-replicator_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "container-server_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "container-server_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "container-updater_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "container-updater_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "container_access_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "container_access_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "disable_Address_database_node",
+        "severity": "INFO"
+      },
+      {
+        "component": "OBJECT",
+        "event": "disable_Address_singleton_node",
+        "severity": "INFO"
+      },
+      {
+        "component": "OBJECT",
+        "event": "enable_Address_database_node",
+        "severity": "INFO"
+      },
+      {
+        "component": "OBJECT",
+        "event": "enable_Address_singleton_node",
+        "severity": "INFO"
+      },
+      {
+        "component": "OBJECT",
+        "event": "ibmobjectizer_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "ibmobjectizer_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "memcached_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "memcached_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "obj_restart",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "object-expirer_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "object-expirer_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "object-replicator_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "object-replicator_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "object-server_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "object-server_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "object-updater_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "object-updater_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "object_access_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "object_access_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "object_quarantined",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "object_sof_access_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "object_sof_access_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "openstack-object-sof_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "openstack-object-sof_warn",
+        "severity": "INFO"
+      },
+      {
+        "component": "OBJECT",
+        "event": "openstack-swift-object-auditor_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "openstack-swift-object-auditor_warn",
+        "severity": "INFO"
+      },
+      {
+        "component": "OBJECT",
+        "event": "postIpChange_info_o",
+        "severity": "INFO"
+      },
+      {
+        "component": "OBJECT",
+        "event": "proxy-httpd-server_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "proxy-httpd-server_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "proxy-server_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "proxy-server_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "proxy_access_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "proxy_access_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "ring_checksum_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "OBJECT",
+        "event": "ring_checksum_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "OBJECT",
+        "event": "start_obj_service",
+        "severity": "INFO"
+      },
+      {
+        "component": "OBJECT",
+        "event": "stop_obj_service",
+        "severity": "INFO"
+      },
+      {
+        "component": "PERFMON",
+        "event": "mmpmon_socket_missing",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PERFMON",
+        "event": "mmpmon_sockproxy_inoperative",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PERFMON",
+        "event": "perf_api_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PERFMON",
+        "event": "perf_api_port_taken",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PERFMON",
+        "event": "perf_api_tls_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PERFMON",
+        "event": "pmcollector_colredundancy_low",
+        "severity": "TIP"
+      },
+      {
+        "component": "PERFMON",
+        "event": "pmcollector_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PERFMON",
+        "event": "pmcollector_port_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PERFMON",
+        "event": "pmcollector_port_warn",
+        "severity": "INFO"
+      },
+      {
+        "component": "PERFMON",
+        "event": "pmcollector_warn",
+        "severity": "INFO"
+      },
+      {
+        "component": "PERFMON",
+        "event": "pmsensors_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PERFMON",
+        "event": "pmsensors_restarted",
+        "severity": "INFO"
+      },
+      {
+        "component": "PERFMON",
+        "event": "pmsensors_warn",
+        "severity": "INFO"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "gnr_nvram_disarmed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "gnr_nvram_erased",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "gnr_nvram_persist_error",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "gnr_nvram_unhealthy",
+        "severity": "WARNING"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "gnr_pdisk_bpm_degraded",
+        "severity": "WARNING"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "gnr_pdisk_bpm_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "gnr_pdisk_degraded",
+        "severity": "WARNING"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "gnr_pdisk_diagnosing",
+        "severity": "WARNING"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "gnr_pdisk_draining",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "gnr_pdisk_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "gnr_pdisk_maintenance",
+        "severity": "WARNING"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "gnr_pdisk_missing",
+        "severity": "WARNING"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "gnr_pdisk_needanalysis",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "gnr_pdisk_pathsum_degraded",
+        "severity": "WARNING"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "gnr_pdisk_replaceable",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "gnr_pdisk_sedlocked",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "gnr_pdisk_server_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "gnr_pdisk_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "gnr_pdisk_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "gnr_pdisk_vwce",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "gnr_pdisk_wcache_enabled",
+        "severity": "WARNING"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "hdd_dwpd_crit",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "hdd_dwpd_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "hdd_tbw_crit",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "hdd_tbw_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "nvme_spare_crit",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "nvme_spare_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "qlc_dwpd_crit",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "qlc_dwpd_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "qlc_tbw_crit",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "qlc_tbw_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "ssd_endurance_crit",
+        "severity": "ERROR"
+      },
+      {
+        "component": "PHYSICALDISK",
+        "event": "ssd_endurance_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "POWERHW",
+        "event": "srv_power_ac_lost",
+        "severity": "WARNING"
+      },
+      {
+        "component": "POWERHW",
+        "event": "srv_power_config_error",
+        "severity": "ERROR"
+      },
+      {
+        "component": "POWERHW",
+        "event": "srv_power_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "POWERHW",
+        "event": "srv_power_inactive",
+        "severity": "ERROR"
+      },
+      {
+        "component": "POWERHW",
+        "event": "srv_power_input_lost",
+        "severity": "WARNING"
+      },
+      {
+        "component": "POWERHW",
+        "event": "srv_power_input_out_of_range",
+        "severity": "WARNING"
+      },
+      {
+        "component": "RECOVERYGROUP",
+        "event": "gnr_da_rebuild_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "RECOVERYGROUP",
+        "event": "gnr_log_groups_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "RECOVERYGROUP",
+        "event": "gnr_rg_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "RECOVERYGROUP",
+        "event": "gnr_rg_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "RECOVERYGROUP",
+        "event": "gnr_rg_not_primary",
+        "severity": "WARNING"
+      },
+      {
+        "component": "RECOVERYGROUP",
+        "event": "gnr_rg_relinquish"
+      },
+      {
+        "component": "RECOVERYGROUP",
+        "event": "gnr_rg_relinquish_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "RECOVERYGROUP",
+        "event": "gnr_rg_server_down",
+        "severity": "WARNING"
+      },
+      {
+        "component": "RECOVERYGROUP",
+        "event": "gnr_rg_server_panic",
+        "severity": "WARNING"
+      },
+      {
+        "component": "RECOVERYGROUP",
+        "event": "gnr_rg_takeover",
+        "severity": "INFO"
+      },
+      {
+        "component": "RECOVERYGROUP",
+        "event": "gnr_rg_takeover_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "RECOVERYGROUP",
+        "event": "gnr_rg_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "RECOVERYGROUP",
+        "event": "perfmon_gpfsfcm_inactive",
+        "severity": "TIP"
+      },
+      {
+        "component": "RECOVERYGROUP",
+        "event": "perfmon_gpfsfcm_not_configured",
+        "severity": "TIP"
+      },
+      {
+        "component": "S3",
+        "event": "cess3_sensor_inactive",
+        "severity": "TIP"
+      },
+      {
+        "component": "S3",
+        "event": "cess3_sensor_not_configured",
+        "severity": "TIP"
+      },
+      {
+        "component": "S3",
+        "event": "disable_s3_service",
+        "severity": "INFO"
+      },
+      {
+        "component": "S3",
+        "event": "enable_s3_service",
+        "severity": "INFO"
+      },
+      {
+        "component": "S3",
+        "event": "s3_access_denied",
+        "severity": "WARNING"
+      },
+      {
+        "component": "S3",
+        "event": "s3_account_count_limit_exceeded",
+        "severity": "WARNING"
+      },
+      {
+        "component": "S3",
+        "event": "s3_account_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "S3",
+        "event": "s3_account_notok",
+        "severity": "WARNING"
+      },
+      {
+        "component": "S3",
+        "event": "s3_account_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "S3",
+        "event": "s3_bucket_count_limit_exceeded",
+        "severity": "WARNING"
+      },
+      {
+        "component": "S3",
+        "event": "s3_bucket_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "S3",
+        "event": "s3_bucket_notok",
+        "severity": "WARNING"
+      },
+      {
+        "component": "S3",
+        "event": "s3_bucket_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "S3",
+        "event": "s3_invalid_config",
+        "severity": "ERROR"
+      },
+      {
+        "component": "S3",
+        "event": "s3_missing_config",
+        "severity": "WARNING"
+      },
+      {
+        "component": "S3",
+        "event": "s3_newbucketspath_not_exist",
+        "severity": "WARNING"
+      },
+      {
+        "component": "S3",
+        "event": "s3_noobaa_endpoint_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "S3",
+        "event": "s3_noobaa_endpoint_fork_missing",
+        "severity": "ERROR"
+      },
+      {
+        "component": "S3",
+        "event": "s3_noobaa_nsfs_service_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "S3",
+        "event": "s3_noobaa_service_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "S3",
+        "event": "s3_nsfs_endpoint_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "S3",
+        "event": "s3_nsfs_endpoint_fork_missing",
+        "severity": "ERROR"
+      },
+      {
+        "component": "S3",
+        "event": "s3_rsyslog_service_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "S3",
+        "event": "s3_storage_not_exist",
+        "severity": "WARNING"
+      },
+      {
+        "component": "S3",
+        "event": "s3_unresponsive",
+        "severity": "WARNING"
+      },
+      {
+        "component": "S3",
+        "event": "s3_webhook_connection_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "S3",
+        "event": "s3_webhook_connection_notok",
+        "severity": "WARNING"
+      },
+      {
+        "component": "S3",
+        "event": "s3_webhook_connection_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "S3",
+        "event": "start_s3_service",
+        "severity": "INFO"
+      },
+      {
+        "component": "S3",
+        "event": "stop_s3_service",
+        "severity": "INFO"
+      },
+      {
+        "component": "SCALEMGMT",
+        "event": "apihealth_error",
+        "severity": "ERROR"
+      },
+      {
+        "component": "SCALEMGMT",
+        "event": "apihealth_failed",
+        "severity": "WARNING"
+      },
+      {
+        "component": "SCALEMGMT",
+        "event": "apihealth_partial",
+        "severity": "WARNING"
+      },
+      {
+        "component": "SCALEMGMT",
+        "event": "scale_mgmt_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "SCALEMGMT",
+        "event": "scale_mgmt_server_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "SCALEMGMT",
+        "event": "scale_mgmt_server_restart",
+        "severity": "INFO"
+      },
+      {
+        "component": "SCALEMGMT",
+        "event": "scale_mgmt_server_warn",
+        "severity": "INFO"
+      },
+      {
+        "component": "SCALEMGMT",
+        "event": "scale_mgmt_warn",
+        "severity": "INFO"
+      },
+      {
+        "component": "SCALEMGMT",
+        "event": "scaleadm_restport_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "SCALEMGMT",
+        "event": "scaleadm_restport_warn",
+        "severity": "INFO"
+      },
+      {
+        "component": "SCALEMGMT",
+        "event": "scaleadm_rpcport_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "SCALEMGMT",
+        "event": "scaleadm_rpcport_warn",
+        "severity": "INFO"
+      },
+      {
+        "component": "SCALEMGMT",
+        "event": "scaleadmd_fail",
+        "severity": "ERROR"
+      },
+      {
+        "component": "SCALEMGMT",
+        "event": "scaleadmd_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "SERVERRAID",
+        "event": "raid_check_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "SERVERRAID",
+        "event": "raid_root_disk_bad",
+        "severity": "WARNING"
+      },
+      {
+        "component": "SERVERRAID",
+        "event": "raid_sas_adapter_bad",
+        "severity": "WARNING"
+      },
+      {
+        "component": "SMB",
+        "event": "ctdb_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "SMB",
+        "event": "ctdb_recovery",
+        "severity": "WARNING"
+      },
+      {
+        "component": "SMB",
+        "event": "ctdb_state_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "SMB",
+        "event": "ctdb_version_mismatch",
+        "severity": "ERROR"
+      },
+      {
+        "component": "SMB",
+        "event": "ctdb_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "SMB",
+        "event": "smb_exported_fs_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "SMB",
+        "event": "smb_exports_down",
+        "severity": "WARNING"
+      },
+      {
+        "component": "SMB",
+        "event": "smb_restart",
+        "severity": "WARNING"
+      },
+      {
+        "component": "SMB",
+        "event": "smb_sensors_inactive",
+        "severity": "TIP"
+      },
+      {
+        "component": "SMB",
+        "event": "smb_sensors_not_configured",
+        "severity": "TIP"
+      },
+      {
+        "component": "SMB",
+        "event": "smbd_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "SMB",
+        "event": "smbd_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "SMB",
+        "event": "smbport_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "SMB",
+        "event": "smbport_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "SMB",
+        "event": "start_smb_service",
+        "severity": "INFO"
+      },
+      {
+        "component": "SMB",
+        "event": "stop_smb_service",
+        "severity": "INFO"
+      },
+      {
+        "component": "STRETCHCLUSTER",
+        "event": "site_degraded_replication",
+        "severity": "WARNING"
+      },
+      {
+        "component": "STRETCHCLUSTER",
+        "event": "site_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "STRETCHCLUSTER",
+        "event": "site_fs_desc_fail",
+        "severity": "ERROR"
+      },
+      {
+        "component": "STRETCHCLUSTER",
+        "event": "site_fs_desc_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "STRETCHCLUSTER",
+        "event": "site_fs_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "STRETCHCLUSTER",
+        "event": "site_fs_quorum_fail",
+        "severity": "ERROR"
+      },
+      {
+        "component": "STRETCHCLUSTER",
+        "event": "site_fs_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "STRETCHCLUSTER",
+        "event": "site_gpfs_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "STRETCHCLUSTER",
+        "event": "site_gpfs_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "STRETCHCLUSTER",
+        "event": "site_heartbeats_degraded",
+        "severity": "WARNING"
+      },
+      {
+        "component": "STRETCHCLUSTER",
+        "event": "site_missing_heartbeats",
+        "severity": "ERROR"
+      },
+      {
+        "component": "STRETCHCLUSTER",
+        "event": "site_quorum_down",
+        "severity": "ERROR"
+      },
+      {
+        "component": "STRETCHCLUSTER",
+        "event": "site_quorum_error",
+        "severity": "ERROR"
+      },
+      {
+        "component": "STRETCHCLUSTER",
+        "event": "site_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "THRESHOLD",
+        "event": "activate_afm_inqueue_rule",
+        "severity": "INFO"
+      },
+      {
+        "component": "THRESHOLD",
+        "event": "activate_smb_default_rules",
+        "severity": "INFO"
+      },
+      {
+        "component": "THRESHOLD",
+        "event": "reset_threshold",
+        "severity": "INFO"
+      },
+      {
+        "component": "THRESHOLD",
+        "event": "thresh_monitor_del_active",
+        "severity": "INFO"
+      },
+      {
+        "component": "THRESHOLD",
+        "event": "thresh_monitor_lost_active",
+        "severity": "INFO"
+      },
+      {
+        "component": "THRESHOLD",
+        "event": "thresh_monitor_set_active",
+        "severity": "INFO"
+      },
+      {
+        "component": "THRESHOLD",
+        "event": "thresholds_del_rule",
+        "severity": "INFO"
+      },
+      {
+        "component": "THRESHOLD",
+        "event": "thresholds_error",
+        "severity": "ERROR"
+      },
+      {
+        "component": "THRESHOLD",
+        "event": "thresholds_new_rule",
+        "severity": "INFO"
+      },
+      {
+        "component": "THRESHOLD",
+        "event": "thresholds_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "VIRTUALDISK",
+        "event": "gnr_vdisk_critical",
+        "severity": "ERROR"
+      },
+      {
+        "component": "VIRTUALDISK",
+        "event": "gnr_vdisk_degraded",
+        "severity": "WARNING"
+      },
+      {
+        "component": "VIRTUALDISK",
+        "event": "gnr_vdisk_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "VIRTUALDISK",
+        "event": "gnr_vdisk_offline",
+        "severity": "ERROR"
+      },
+      {
+        "component": "VIRTUALDISK",
+        "event": "gnr_vdisk_unknown",
+        "severity": "WARNING"
+      },
+      {
+        "component": "VIRTUALDISK",
+        "event": "gnr_vdisk_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "WATCHFOLDER",
+        "event": "watchc_service_failed",
+        "severity": "ERROR"
+      },
+      {
+        "component": "WATCHFOLDER",
+        "event": "watchc_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "WATCHFOLDER",
+        "event": "watchconduit_err",
+        "severity": "ERROR"
+      },
+      {
+        "component": "WATCHFOLDER",
+        "event": "watchconduit_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "WATCHFOLDER",
+        "event": "watchconduit_vanished",
+        "severity": "INFO"
+      },
+      {
+        "component": "WATCHFOLDER",
+        "event": "watchconduit_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "WATCHFOLDER",
+        "event": "watchfolder_service_err",
+        "severity": "ERROR"
+      },
+      {
+        "component": "WATCHFOLDER",
+        "event": "watchfolderp_auth_err",
+        "severity": "ERROR"
+      },
+      {
+        "component": "WATCHFOLDER",
+        "event": "watchfolderp_auth_info",
+        "severity": "TIP"
+      },
+      {
+        "component": "WATCHFOLDER",
+        "event": "watchfolderp_auth_warn",
+        "severity": "WARNING"
+      },
+      {
+        "component": "WATCHFOLDER",
+        "event": "watchfolderp_create_err",
+        "severity": "ERROR"
+      },
+      {
+        "component": "WATCHFOLDER",
+        "event": "watchfolderp_found",
+        "severity": "INFO"
+      },
+      {
+        "component": "WATCHFOLDER",
+        "event": "watchfolderp_log_err",
+        "severity": "ERROR"
+      },
+      {
+        "component": "WATCHFOLDER",
+        "event": "watchfolderp_msg_send_err",
+        "severity": "ERROR"
+      },
+      {
+        "component": "WATCHFOLDER",
+        "event": "watchfolderp_msg_send_stop",
+        "severity": "ERROR"
+      },
+      {
+        "component": "WATCHFOLDER",
+        "event": "watchfolderp_msgq_unsupported",
+        "severity": "ERROR"
+      },
+      {
+        "component": "WATCHFOLDER",
+        "event": "watchfolderp_vanished",
+        "severity": "INFO"
+      }
+    ]
+  }
+}

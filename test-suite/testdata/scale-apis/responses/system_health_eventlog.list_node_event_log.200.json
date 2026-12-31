@@ -1,0 +1,750 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/health/eventlog",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "entries": [
+      {
+        "timestamp": "2026-12-15 06:58:57.475420 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gpfs",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "monitor_started",
+        "severity": "INFO",
+        "message": "The IBM Storage Scale monitoring service has been started.",
+        "arguments": ""
+      },
+      {
+        "timestamp": "2026-12-15 06:59:08.973822 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gpfs",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "gpfs_down",
+        "severity": "ERROR",
+        "message": "The IBM Storage Scale service process not running on this node. Normal operation cannot be done.",
+        "arguments": ""
+      },
+      {
+        "timestamp": "2026-12-15 06:59:09.149189 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gpfs",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "quorum_down",
+        "severity": "ERROR",
+        "message": "The node is not able to reach enough quorum nodes/disks to work properly.",
+        "arguments": ""
+      },
+      {
+        "timestamp": "2026-12-15 06:59:09.336631 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gpfs",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "quorum_no_redundancy",
+        "severity": "TIP",
+        "message": "Your Scale configuration setup lacks redundancy; if a node fails, everything could be lost.",
+        "arguments": ""
+      },
+      {
+        "timestamp": "2026-12-15 06:59:32.080942 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gpfs",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "quorum_ok",
+        "severity": "INFO",
+        "message": "The quorum configuration corresponds to the best practices.",
+        "arguments": ""
+      },
+      {
+        "timestamp": "2026-12-15 07:00:34.927010 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gpfs",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "gpfs_up",
+        "severity": "INFO",
+        "message": "The IBM Storage Scale service process is running.",
+        "arguments": ""
+      },
+      {
+        "timestamp": "2026-12-15 07:00:34.936577 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gpfs",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "csm_resync_forced",
+        "severity": "INFO",
+        "message": "All events and state are transferred to the cluster manager.",
+        "arguments": ""
+      },
+      {
+        "timestamp": "2026-12-15 07:02:31.881722 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gpfs",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "quorum_up",
+        "severity": "INFO",
+        "message": "Quorum is achieved.",
+        "arguments": ""
+      },
+      {
+        "timestamp": "2026-12-15 07:02:31.910227 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "scalemgmt",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "apihealth_ok",
+        "severity": "INFO",
+        "message": "The apihealth endpoint reports all services as healthy.",
+        "arguments": ""
+      },
+      {
+        "timestamp": "2026-12-15 07:02:31.919629 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "scalemgmt",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "scaleadmd_ok",
+        "severity": "INFO",
+        "message": "scaleadmd process as expected, state is started.",
+        "arguments": "started"
+      },
+      {
+        "timestamp": "2026-12-15 07:03:48.829831 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "filesystem",
+        "entity_name": "fs1",
+        "event": "unmounted_fs_check",
+        "severity": "WARNING",
+        "message": "The file system fs1 is probably needed, but not mounted.",
+        "arguments": "fs1"
+      },
+      {
+        "timestamp": "2026-12-15 07:03:48.848410 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "filesystem",
+        "entity_name": "fs1",
+        "event": "fs_working_mode",
+        "severity": "INFO",
+        "message": "File system fs1 is not in maintenance mode.",
+        "arguments": "fs1"
+      },
+      {
+        "timestamp": "2026-12-15 07:03:48.858673 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "filesystem",
+        "entity_name": "fs1",
+        "event": "filesystem_found",
+        "severity": "INFO",
+        "message": "File system fs1 was found.",
+        "arguments": "fs1"
+      },
+      {
+        "timestamp": "2026-12-15 07:04:06.830572 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "filesystem",
+        "entity_name": "fs2",
+        "event": "unmounted_fs_check",
+        "severity": "WARNING",
+        "message": "The file system fs2 is probably needed, but not mounted.",
+        "arguments": "fs2"
+      },
+      {
+        "timestamp": "2026-12-15 07:04:06.840040 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "filesystem",
+        "entity_name": "fs2",
+        "event": "fs_working_mode",
+        "severity": "INFO",
+        "message": "File system fs2 is not in maintenance mode.",
+        "arguments": "fs2"
+      },
+      {
+        "timestamp": "2026-12-15 07:04:06.849285 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "filesystem",
+        "entity_name": "fs1",
+        "event": "mounted_fs_check",
+        "severity": "INFO",
+        "message": "The file system fs1 is mounted.",
+        "arguments": "fs1"
+      },
+      {
+        "timestamp": "2026-12-15 07:04:06.857715 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "filesystem",
+        "entity_name": "fs2",
+        "event": "filesystem_found",
+        "severity": "INFO",
+        "message": "File system fs2 was found.",
+        "arguments": "fs2"
+      },
+      {
+        "timestamp": "2026-12-15 07:04:36.833334 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "filesystem",
+        "entity_name": "fs2",
+        "event": "mounted_fs_check",
+        "severity": "INFO",
+        "message": "The file system fs2 is mounted.",
+        "arguments": "fs2"
+      },
+      {
+        "timestamp": "2026-12-15 07:06:06.851879 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "filesystem",
+        "entity_name": "fs1",
+        "event": "ok_exposed_fs",
+        "severity": "INFO",
+        "message": "The file system fs1 has no data exposure risk.",
+        "arguments": "fs1"
+      },
+      {
+        "timestamp": "2026-12-15 07:06:06.862247 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "filesystem",
+        "entity_name": "fs2",
+        "event": "ok_exposed_fs",
+        "severity": "INFO",
+        "message": "The file system fs2 has no data exposure risk.",
+        "arguments": "fs2"
+      },
+      {
+        "timestamp": "2026-12-15 07:06:06.876661 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "filesystem",
+        "entity_name": "fs1",
+        "event": "ok_replicated_fs",
+        "severity": "INFO",
+        "message": "The file system fs1 is properly replicated.",
+        "arguments": "fs1"
+      },
+      {
+        "timestamp": "2026-12-15 07:06:06.885909 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "filesystem",
+        "entity_name": "fs2",
+        "event": "ok_replicated_fs",
+        "severity": "INFO",
+        "message": "The file system fs2 is properly replicated.",
+        "arguments": "fs2"
+      },
+      {
+        "timestamp": "2026-12-15 07:06:06.894571 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "filesystem",
+        "entity_name": "fs1",
+        "event": "ok_unbalanced_fs",
+        "severity": "INFO",
+        "message": "The file system fs1 is properly balanced.",
+        "arguments": "fs1"
+      },
+      {
+        "timestamp": "2026-12-15 07:06:06.903334 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "filesystem",
+        "entity_name": "fs2",
+        "event": "ok_unbalanced_fs",
+        "severity": "INFO",
+        "message": "The file system fs2 is properly balanced.",
+        "arguments": "fs2"
+      },
+      {
+        "timestamp": "2026-12-15 07:09:02.563596 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gpfs",
+        "entity_name": "dataStructureDump",
+        "event": "local_fs_normal",
+        "severity": "INFO",
+        "message": "The local file system with the mount point / used for /tmp/mmfs reached a normal level with more than 1000 MB free space.",
+        "arguments": "/tmp/mmfs,/"
+      },
+      {
+        "timestamp": "2026-12-15 07:13:37.196774 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "perfmon",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "perf_api_ok",
+        "severity": "INFO",
+        "message": "REST API server for performance data successfully started on port 9980.",
+        "arguments": "9980"
+      },
+      {
+        "timestamp": "2026-12-15 07:13:37.226702 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "perfmon",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "pmcollector_up",
+        "severity": "INFO",
+        "message": "The state of pmcollector service, as expected, is started.",
+        "arguments": "started"
+      },
+      {
+        "timestamp": "2026-12-15 07:13:52.204209 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "perfmon",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "mmpmon_sockproxy_inoperative",
+        "severity": "ERROR",
+        "message": "The sub-process of pmsensor, '/opt/IBM/zimon/MmpmonSockProxy' is not running.",
+        "arguments": ""
+      },
+      {
+        "timestamp": "2026-12-15 07:13:52.214575 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "perfmon",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "pmcollector_colredundancy_ok",
+        "severity": "INFO",
+        "message": "Performance monitoring collector colRedundancy value is set correctly.",
+        "arguments": ""
+      },
+      {
+        "timestamp": "2026-12-15 07:13:52.232179 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "perfmon",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "pmsensors_up",
+        "severity": "INFO",
+        "message": "The state of pmsensors service, as expected, is started.",
+        "arguments": "started"
+      },
+      {
+        "timestamp": "2026-12-15 07:14:06.944498 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "perfmon",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "mmpmon_socket_ok",
+        "severity": "INFO",
+        "message": "The state of mmpmonSocket and MmpmonSockProxy is as expected. Pmsensors can monitor GPFS* sensors.",
+        "arguments": ""
+      },
+      {
+        "timestamp": "2026-12-15 07:14:46.882070 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "threshold",
+        "entity_name": "Neterr_Rule/bnp-moscluster-scalegui.fyre.ibm.com/eth0",
+        "event": "thresholds_normal",
+        "severity": "INFO",
+        "message": "The value of net_err_percent defined in Neterr_Rule for component Neterr_Rule/bnp-moscluster-scalegui.fyre.ibm.com/eth0 reached a normal level.",
+        "arguments": ",net_err_percent,Neterr_Rule"
+      },
+      {
+        "timestamp": "2026-12-15 07:14:46.894183 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "threshold",
+        "entity_name": "MemFree_Rule/bnp-moscluster-scalegui.fyre.ibm.com/",
+        "event": "thresholds_normal",
+        "severity": "INFO",
+        "message": "The value of MemoryAvailable_percent defined in MemFree_Rule for component MemFree_Rule/bnp-moscluster-scalegui.fyre.ibm.com/ reached a normal level.",
+        "arguments": ",MemoryAvailable_percent,MemFree_Rule"
+      },
+      {
+        "timestamp": "2026-12-15 07:14:46.904711 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "threshold",
+        "entity_name": "active_thresh_monitor",
+        "event": "thresh_monitor_set_active",
+        "severity": "INFO",
+        "message": "The threshold monitoring process is running in ACTIVE state on the local node.",
+        "arguments": "active_thresh_monitor"
+      },
+      {
+        "timestamp": "2026-12-15 07:14:46.912072 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "threshold",
+        "entity_name": "Neterr_Rule",
+        "event": "thresholds_new_rule",
+        "severity": "INFO",
+        "message": "Rule Neterr_Rule was added.",
+        "arguments": "Neterr_Rule"
+      },
+      {
+        "timestamp": "2026-12-15 07:14:46.921410 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "threshold",
+        "entity_name": "MemFree_Rule",
+        "event": "thresholds_new_rule",
+        "severity": "INFO",
+        "message": "Rule MemFree_Rule was added.",
+        "arguments": "MemFree_Rule"
+      },
+      {
+        "timestamp": "2026-12-15 07:15:17.103812 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "gui_refresh_task_failed",
+        "severity": "WARNING",
+        "message": "The following GUI refresh task(s) failed: CLUSTER_CONFIG;OS_DETECT.",
+        "arguments": "CLUSTER_CONFIG;OS_DETECT"
+      },
+      {
+        "timestamp": "2026-12-15 07:15:17.117052 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "gui_cluster_up",
+        "severity": "INFO",
+        "message": "The GUI detected that the cluster is up and running.",
+        "arguments": ""
+      },
+      {
+        "timestamp": "2026-12-15 07:15:17.134704 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "gui_config_cluster_id_ok",
+        "severity": "INFO",
+        "message": "The cluster ID of the current cluster 'bnp-moscluster-scalegui.fyre.ibm.com' matches the cluster ID in the database.",
+        "arguments": "bnp-moscluster-scalegui.fyre.ibm.com"
+      },
+      {
+        "timestamp": "2026-12-15 07:15:17.152801 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "remotespectrumscale.ibm.com",
+        "event": "gui_config_command_audit_ok",
+        "severity": "INFO",
+        "message": "Command Audit is turned on at the cluster level.",
+        "arguments": "remotespectrumscale.ibm.com"
+      },
+      {
+        "timestamp": "2026-12-15 07:15:17.170493 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "gui_config_sudoers_ok",
+        "severity": "INFO",
+        "message": "The '/etc/sudoers' configuration is correct.",
+        "arguments": "bnp-moscluster-scalegui.fyre.ibm.com"
+      },
+      {
+        "timestamp": "2026-12-15 07:15:17.179036 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-worker-2.fyre.ibm.com",
+        "event": "gui_reachable_node",
+        "severity": "INFO",
+        "message": "The GUI can reach the node bnp-moscluster-worker-2.fyre.ibm.com.",
+        "arguments": "bnp-moscluster-worker-2.fyre.ibm.com"
+      },
+      {
+        "timestamp": "2026-12-15 07:15:17.189657 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-worker-1.fyre.ibm.com",
+        "event": "gui_reachable_node",
+        "severity": "INFO",
+        "message": "The GUI can reach the node bnp-moscluster-worker-1.fyre.ibm.com.",
+        "arguments": "bnp-moscluster-worker-1.fyre.ibm.com"
+      },
+      {
+        "timestamp": "2026-12-15 07:15:17.213378 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "gui_reachable_node",
+        "severity": "INFO",
+        "message": "The GUI can reach the node bnp-moscluster-scalegui.fyre.ibm.com.",
+        "arguments": "bnp-moscluster-scalegui.fyre.ibm.com"
+      },
+      {
+        "timestamp": "2026-12-15 07:15:17.222782 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "gui_response_ok",
+        "severity": "INFO",
+        "message": "The GUI is responsive to the test query.",
+        "arguments": ""
+      },
+      {
+        "timestamp": "2026-12-15 07:15:17.231807 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "gui_up",
+        "severity": "INFO",
+        "message": "The status of the GUI service is started as expected.",
+        "arguments": "started"
+      },
+      {
+        "timestamp": "2026-12-15 07:15:17.255188 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "sudo_ok",
+        "severity": "INFO",
+        "message": "Sudo wrappers were enabled on the cluster and the GUI configuration for the cluster 'bnp-moscluster-scalegui.fyre.ibm.com' is correct.",
+        "arguments": "bnp-moscluster-scalegui.fyre.ibm.com"
+      },
+      {
+        "timestamp": "2026-12-15 07:15:37.179359 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "perfmon",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "mmpmon_sockproxy_inoperative",
+        "severity": "ERROR",
+        "message": "The sub-process of pmsensor, '/opt/IBM/zimon/MmpmonSockProxy' is not running.",
+        "arguments": ""
+      },
+      {
+        "timestamp": "2026-12-15 07:15:37.919748 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "gui_refresh_task_failed",
+        "severity": "WARNING",
+        "message": "The following GUI refresh task(s) failed: OS_DETECT.",
+        "arguments": "OS_DETECT"
+      },
+      {
+        "timestamp": "2026-12-15 07:15:37.939105 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "gui_node_update_successful",
+        "severity": "INFO",
+        "message": "GUI node class got updated successfully.",
+        "arguments": "2885086030243911074:SERVER_NODES"
+      },
+      {
+        "timestamp": "2026-12-15 07:15:47.072009 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "gui_up",
+        "severity": "INFO",
+        "message": "The status of the GUI service is started as expected.",
+        "arguments": "started"
+      },
+      {
+        "timestamp": "2026-12-15 07:15:52.008927 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "perfmon",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "mmpmon_socket_ok",
+        "severity": "INFO",
+        "message": "The state of mmpmonSocket and MmpmonSockProxy is as expected. Pmsensors can monitor GPFS* sensors.",
+        "arguments": ""
+      },
+      {
+        "timestamp": "2026-12-15 07:16:37.938416 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "gui_refresh_task_successful",
+        "severity": "INFO",
+        "message": "All GUI refresh tasks are running fine.",
+        "arguments": ""
+      },
+      {
+        "timestamp": "2026-12-15 07:16:37.959954 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-worker-1.fyre.ibm.com",
+        "event": "time_in_sync",
+        "severity": "INFO",
+        "message": "The time on node bnp-moscluster-worker-1.fyre.ibm.com is in sync with the cluster median.",
+        "arguments": "bnp-moscluster-worker-1.fyre.ibm.com"
+      },
+      {
+        "timestamp": "2026-12-15 07:16:37.972736 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-worker-2.fyre.ibm.com",
+        "event": "time_in_sync",
+        "severity": "INFO",
+        "message": "The time on node bnp-moscluster-worker-2.fyre.ibm.com is in sync with the cluster median.",
+        "arguments": "bnp-moscluster-worker-2.fyre.ibm.com"
+      },
+      {
+        "timestamp": "2026-12-15 07:16:37.982643 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "time_in_sync",
+        "severity": "INFO",
+        "message": "The time on node bnp-moscluster-scalegui.fyre.ibm.com is in sync with the cluster median.",
+        "arguments": "bnp-moscluster-scalegui.fyre.ibm.com"
+      },
+      {
+        "timestamp": "2026-12-15 07:23:16.992674 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "gui_pmcollector_connection_ok",
+        "severity": "INFO",
+        "message": "The GUI can connect to the pmcollector that is running on bnp-moscluster-scalegui.fyre.ibm.com using port 9980.",
+        "arguments": "bnp-moscluster-scalegui.fyre.ibm.com,9980"
+      },
+      {
+        "timestamp": "2026-12-15 07:27:39.030701 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "gui_pmsensors_connection_ok",
+        "severity": "INFO",
+        "message": "The state of performance monitoring sensor service 'pmsensor' on node bnp-moscluster-scalegui.fyre.ibm.com is OK.",
+        "arguments": "bnp-moscluster-scalegui.fyre.ibm.com"
+      },
+      {
+        "timestamp": "2026-12-15 07:27:39.040566 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-worker-1.fyre.ibm.com",
+        "event": "gui_pmsensors_connection_ok",
+        "severity": "INFO",
+        "message": "The state of performance monitoring sensor service 'pmsensor' on node bnp-moscluster-worker-1.fyre.ibm.com is OK.",
+        "arguments": "bnp-moscluster-worker-1.fyre.ibm.com"
+      },
+      {
+        "timestamp": "2026-12-15 07:27:39.052658 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-worker-2.fyre.ibm.com",
+        "event": "gui_pmsensors_connection_ok",
+        "severity": "INFO",
+        "message": "The state of performance monitoring sensor service 'pmsensor' on node bnp-moscluster-worker-2.fyre.ibm.com is OK.",
+        "arguments": "bnp-moscluster-worker-2.fyre.ibm.com"
+      },
+      {
+        "timestamp": "2026-12-15 07:29:01.023465 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "clusterstate",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "singleton_sensor_on",
+        "severity": "INFO",
+        "message": "The singleton sensors of pmsensors are turned on.",
+        "arguments": ""
+      },
+      {
+        "timestamp": "2026-12-15 07:59:03.942558 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gpfs",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "scale_updatecheck_disabled",
+        "severity": "INFO",
+        "message": "The IBM Storage Scale software update check feature is disabled.",
+        "arguments": ""
+      },
+      {
+        "timestamp": "2026-12-15 08:15:07.425079 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "filesystem",
+        "entity_name": "fs1/root",
+        "event": "inode_normal",
+        "severity": "INFO",
+        "message": "The inode usage of fileset root in file system fs1 reached a normal level.",
+        "arguments": ",Fileset_inode,InodeCapUtil_Rule"
+      },
+      {
+        "timestamp": "2026-12-15 08:15:07.435187 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "filesystem",
+        "entity_name": "fs2/root",
+        "event": "inode_normal",
+        "severity": "INFO",
+        "message": "The inode usage of fileset root in file system fs2 reached a normal level.",
+        "arguments": ",Fileset_inode,InodeCapUtil_Rule"
+      },
+      {
+        "timestamp": "2026-12-15 08:15:07.445580 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "filesystem",
+        "entity_name": "fs1/system",
+        "event": "pool-metadata_normal",
+        "severity": "INFO",
+        "message": "The pool system of file system fs1 has reached a normal metadata level.",
+        "arguments": ",MetaDataPool_capUtil,MetaDataCapUtil_Rule"
+      },
+      {
+        "timestamp": "2026-12-15 08:15:07.454945 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "filesystem",
+        "entity_name": "fs2/system",
+        "event": "pool-metadata_normal",
+        "severity": "INFO",
+        "message": "The pool system of file system fs2 has reached a normal metadata level.",
+        "arguments": ",MetaDataPool_capUtil,MetaDataCapUtil_Rule"
+      },
+      {
+        "timestamp": "2026-12-15 08:15:37.428330 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "filesystem",
+        "entity_name": "fs1/system",
+        "event": "pool-data_normal",
+        "severity": "INFO",
+        "message": "The pool system of file system fs1 has reached a normal data level.",
+        "arguments": ",DataPool_capUtil,DataCapUtil_Rule"
+      },
+      {
+        "timestamp": "2026-12-15 08:15:37.438418 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "filesystem",
+        "entity_name": "fs2/system",
+        "event": "pool-data_normal",
+        "severity": "INFO",
+        "message": "The pool system of file system fs2 has reached a normal data level.",
+        "arguments": ",DataPool_capUtil,DataCapUtil_Rule"
+      },
+      {
+        "timestamp": "2026-12-15 08:49:54.752283 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "gui_mount_allowed_on_gui_node",
+        "severity": "INFO",
+        "message": "Mount operation is allowed for all file systems on the GUI node.",
+        "arguments": "bnp-moscluster-scalegui.fyre.ibm.com"
+      },
+      {
+        "timestamp": "2026-12-16 01:47:59.476001 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "gui_login_attempt_failed",
+        "severity": "WARNING",
+        "message": "A login attempt failed for the user cnsa_storage_gui_user from the source IP address 9.43.97.63.",
+        "arguments": "cnsa_storage_gui_user,9.43.97.63"
+      },
+      {
+        "timestamp": "2026-12-16 01:56:33.483962 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "threshold",
+        "entity_name": "bnp-moscluster-worker-1.fyre.ibm.com",
+        "event": "activate_afm_inqueue_rule",
+        "severity": "INFO",
+        "message": "Detected AFM Gateway node bnp-moscluster-worker-1.fyre.ibm.com. Enabled AFM In Queue Memory rule for threshold monitoring.",
+        "arguments": ""
+      },
+      {
+        "timestamp": "2026-12-16 02:02:42.622384 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "gui_login_attempt_failed",
+        "severity": "WARNING",
+        "message": "A login attempt failed for the user cnsa_storage_gui_user from the source IP address 9.43.97.63.",
+        "arguments": "cnsa_storage_gui_user,9.43.97.63"
+      },
+      {
+        "timestamp": "2026-12-16 02:12:05.768289 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "gui_login_attempt_failed",
+        "severity": "WARNING",
+        "message": "A login attempt failed for the user cnsa_storage_gui_user from the source IP address 9.43.97.63.",
+        "arguments": "cnsa_storage_gui_user,9.43.97.63"
+      },
+      {
+        "timestamp": "2026-12-16 04:09:23.888285 PST",
+        "node": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "component": "gui",
+        "entity_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "event": "gui_login_attempt_failed",
+        "severity": "WARNING",
+        "message": "A login attempt failed for the user cnsa_storage_gui_user from the source IP address 9.43.97.63.",
+        "arguments": "cnsa_storage_gui_user,9.43.97.63"
+      }
+    ],
+    "node_errors": []
+  }
+}

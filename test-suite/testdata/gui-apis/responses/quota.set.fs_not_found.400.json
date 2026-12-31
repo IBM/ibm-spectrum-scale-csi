@@ -1,0 +1,6 @@
+{
+  "status" : {
+    "code" : 400,
+    "message" : "No or unknown filesystem specified: csits-nosuch"
+  }
+}

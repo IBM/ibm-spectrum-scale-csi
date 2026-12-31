@@ -1,0 +1,36 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/filesystems/fs1/filesets/root/afm/checkdirty   # long-running: then poll GET /operations/<url-encoded name> until done",
+  "http_status": 200,
+  "kind": "lro",
+  "response": {
+    "name": "MTplZTc2ZDU0Yy1hNjAzLTQ1ZGEtOTM4OS01ODRjZTdmMDFhYTk=",
+    "metadata": {
+      "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+      "job_id": "MTplZTc2ZDU0Yy1hNjAzLTQ1ZGEtOTM4OS01ODRjZTdmMDFhYTk=",
+      "operation_details": {
+        "@type": "type.googleapis.com/afmctl.v3.CheckDirtyAFMFilesetRequest",
+        "filesystem": "fs1",
+        "fileset": "root",
+        "dir_path": "",
+        "dirty_data": false,
+        "escaped_chars": false
+      },
+      "status": "FAILED",
+      "check_point": "",
+      "request_time": "2026-12-17T20:00:42.430422665Z",
+      "completion_time": "2026-12-17T20:00:42.489890875Z",
+      "last_update_time": "2026-12-17T20:00:42.489890875Z",
+      "output": "",
+      "domain_ids": [
+        0
+      ]
+    },
+    "done": true,
+    "error": {
+      "httpcode": 400,
+      "message": "afmTarget is not mapped(-).",
+      "status": "INVALID_ARGUMENT",
+      "details": []
+    }
+  }
+}

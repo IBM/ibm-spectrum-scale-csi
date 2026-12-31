@@ -1,0 +1,71 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/filesystems/fs1",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "name": "fs1",
+    "uid": "E2710B0A:6B2156CF",
+    "min_fragment_size": 8192,
+    "inode_size": 4096,
+    "indirect_block_size": 32768,
+    "default_metadata_replicas": 1,
+    "max_metadata_replicas": 2,
+    "default_data_replicas": 1,
+    "max_data_replicas": 2,
+    "block_allocation_type": "CLUSTER_BLOCKALLOCATIONTYPE",
+    "file_locking_semantics": "NFS4_FILELOCKINGSEMANTICS",
+    "acl_semantics": "ALL_ACLSEMANTICS",
+    "num_nodes": 32,
+    "block_size": 4194304,
+    "quotas_accounting_enabled": "user;group;fileset",
+    "quotas_enforced": "user;group;fileset",
+    "default_quotas_enabled": "none",
+    "perfileset_quotas": "NO",
+    "filesetdf_enabled": "YES",
+    "create_time": "2026-12-15T15:03:43Z",
+    "dmapi_enabled": "NO",
+    "logfile_size": "33554432",
+    "exact_mtime": "YES",
+    "suppress_atime": "RELATIME_SUPPRESSATIME",
+    "strict_replication": "WHEN_POSSIBLE_STRICT_REPL",
+    "fast_ea_enabled": "yes",
+    "encryption": "NO",
+    "inode_limit": "329728",
+    "max_snapshot_id": 6,
+    "log_replicas": 0,
+    "is_4K_aligned": "YES",
+    "rapid_repair_enabled": "YES",
+    "subblocks_per_full_block": 512,
+    "storage_pools": [
+      {
+        "name": "system"
+      }
+    ],
+    "file_audit_log": "NO",
+    "maintenance_mode": "NO_MAINTENANCEMODE",
+    "flush_on_close": "NO",
+    "auto_inode_limit": "NO",
+    "disks": [
+      {
+        "name": "nsd1"
+      },
+      {
+        "name": "nsd2"
+      }
+    ],
+    "automatic_mount_option": "YES_AUTO",
+    "default_mount_point": "/ibm/fs1",
+    "mount_priority": 0,
+    "nfs4_owner_write_acl": "YES",
+    "domain_id": 0,
+    "manager": "bnp-moscluster-scalegui",
+    "inode_segment_manager": "YES",
+    "cluster": "remotespectrumscale.ibm.com",
+    "mitigate_recall_storms": "NO",
+    "local_version": "40.00 (6.0.2.0)",
+    "original_version": "40.00 (6.0.2.0)",
+    "manager_version": "40.00 (6.0.2.0)",
+    "highest_supported_version": "40.00 (6.0.2.0)",
+    "acldata_maxlen": "ACLDATAMAXLEN_15"
+  }
+}

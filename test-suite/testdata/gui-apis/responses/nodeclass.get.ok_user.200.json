@@ -1,0 +1,13 @@
+{
+  "nodeclasses" : [ {
+    "nodeclassName" : "GUI_MGMT_SERVERS",
+    "type" : "USER",
+    "memberNodes" : [ "scale-cluster-1-scalegui.fyre.ibm.com" ],
+    "memberClasses" : [ ],
+    "allMembers" : [ "scale-cluster-1-scalegui.fyre.ibm.com" ]
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

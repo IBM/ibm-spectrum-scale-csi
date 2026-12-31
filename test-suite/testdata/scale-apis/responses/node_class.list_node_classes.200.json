@@ -1,0 +1,176 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/nodeclasses",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "nodeclasses": [
+      {
+        "name": "GUI_MGMT_SERVERS",
+        "members": [
+          "bnp-moscluster-scalegui.fyre.ibm.com"
+        ],
+        "subclasses": [
+          ""
+        ]
+      },
+      {
+        "name": "GUI_SERVERS",
+        "members": [
+          "bnp-moscluster-scalegui.fyre.ibm.com",
+          "bnp-moscluster-worker-1.fyre.ibm.com",
+          "bnp-moscluster-worker-2.fyre.ibm.com"
+        ],
+        "subclasses": [
+          ""
+        ]
+      },
+      {
+        "name": "aixNodes",
+        "members": [],
+        "subclasses": []
+      },
+      {
+        "name": "all",
+        "members": [
+          "bnp-moscluster-scalegui.fyre.ibm.com",
+          "bnp-moscluster-worker-1.fyre.ibm.com",
+          "bnp-moscluster-worker-2.fyre.ibm.com"
+        ],
+        "subclasses": []
+      },
+      {
+        "name": "cesNodes",
+        "members": [],
+        "subclasses": []
+      },
+      {
+        "name": "clientLicense",
+        "members": [],
+        "subclasses": []
+      },
+      {
+        "name": "clientNodes",
+        "members": [],
+        "subclasses": []
+      },
+      {
+        "name": "cnfsNodes",
+        "members": [],
+        "subclasses": []
+      },
+      {
+        "name": "disabledCnfsNodes",
+        "members": [],
+        "subclasses": []
+      },
+      {
+        "name": "enabledCnfsNodes",
+        "members": [],
+        "subclasses": []
+      },
+      {
+        "name": "linuxNodes",
+        "members": [
+          "bnp-moscluster-scalegui.fyre.ibm.com",
+          "bnp-moscluster-worker-1.fyre.ibm.com",
+          "bnp-moscluster-worker-2.fyre.ibm.com"
+        ],
+        "subclasses": []
+      },
+      {
+        "name": "managerNodes",
+        "members": [
+          "bnp-moscluster-scalegui.fyre.ibm.com",
+          "bnp-moscluster-worker-1.fyre.ibm.com",
+          "bnp-moscluster-worker-2.fyre.ibm.com"
+        ],
+        "subclasses": []
+      },
+      {
+        "name": "nonAixNodes",
+        "members": [
+          "bnp-moscluster-scalegui.fyre.ibm.com",
+          "bnp-moscluster-worker-1.fyre.ibm.com",
+          "bnp-moscluster-worker-2.fyre.ibm.com"
+        ],
+        "subclasses": []
+      },
+      {
+        "name": "nonCesNodes",
+        "members": [
+          "bnp-moscluster-scalegui.fyre.ibm.com",
+          "bnp-moscluster-worker-1.fyre.ibm.com",
+          "bnp-moscluster-worker-2.fyre.ibm.com"
+        ],
+        "subclasses": []
+      },
+      {
+        "name": "nonCnfsNodes",
+        "members": [
+          "bnp-moscluster-scalegui.fyre.ibm.com",
+          "bnp-moscluster-worker-1.fyre.ibm.com",
+          "bnp-moscluster-worker-2.fyre.ibm.com"
+        ],
+        "subclasses": []
+      },
+      {
+        "name": "nonLinuxNodes",
+        "members": [],
+        "subclasses": []
+      },
+      {
+        "name": "nonNsdNodes",
+        "members": [
+          "bnp-moscluster-scalegui.fyre.ibm.com"
+        ],
+        "subclasses": []
+      },
+      {
+        "name": "nonQuorumNodes",
+        "members": [],
+        "subclasses": []
+      },
+      {
+        "name": "nonWindowsNodes",
+        "members": [
+          "bnp-moscluster-scalegui.fyre.ibm.com",
+          "bnp-moscluster-worker-1.fyre.ibm.com",
+          "bnp-moscluster-worker-2.fyre.ibm.com"
+        ],
+        "subclasses": []
+      },
+      {
+        "name": "nsdNodes",
+        "members": [
+          "bnp-moscluster-worker-1.fyre.ibm.com",
+          "bnp-moscluster-worker-2.fyre.ibm.com"
+        ],
+        "subclasses": []
+      },
+      {
+        "name": "quorumNodes",
+        "members": [
+          "bnp-moscluster-scalegui.fyre.ibm.com",
+          "bnp-moscluster-worker-1.fyre.ibm.com",
+          "bnp-moscluster-worker-2.fyre.ibm.com"
+        ],
+        "subclasses": []
+      },
+      {
+        "name": "serverLicense",
+        "members": [
+          "bnp-moscluster-scalegui.fyre.ibm.com",
+          "bnp-moscluster-worker-1.fyre.ibm.com",
+          "bnp-moscluster-worker-2.fyre.ibm.com"
+        ],
+        "subclasses": []
+      },
+      {
+        "name": "windowsNodes",
+        "members": [],
+        "subclasses": []
+      }
+    ],
+    "next_page_token": ""
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "jobs" : [ {
+    "jobId" : 1000000000034,
+    "status" : "RUNNING",
+    "submitted" : "2026-12-02 04:25:12,008",
+    "completed" : "N/A",
+    "runtime" : 28,
+    "request" : {
+      "data" : {
+        "comment" : "csits updated comment",
+        "maxNumInodes" : "200000"
+      },
+      "type" : "PUT",
+      "url" : "/scalemgmt/v2/filesystems/fs1/filesets/csits-manual-01"
+    },
+    "result" : { },
+    "pids" : [ ]
+  } ],
+  "status" : {
+    "code" : 202,
+    "message" : "The request was accepted for processing."
+  }
+}

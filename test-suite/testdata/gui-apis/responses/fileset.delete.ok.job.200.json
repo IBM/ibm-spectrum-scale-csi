@@ -1,0 +1,25 @@
+{
+  "jobs" : [ {
+    "jobId" : 1000000000043,
+    "status" : "COMPLETED",
+    "submitted" : "2026-12-02 04:44:38,985",
+    "completed" : "2026-12-02 04:44:40,540",
+    "runtime" : 1555,
+    "request" : {
+      "type" : "DELETE",
+      "url" : "/scalemgmt/v2/filesystems/fs1/filesets/csits-manual-01"
+    },
+    "result" : {
+      "progress" : [ ],
+      "commands" : [ "mmdelfileset 'fs1' 'csits-manual-01' -f --qos 'maintenance' ", "mmsysmonc d getopt runtime sslcertfile " ],
+      "stdout" : [ "EFSSG0388W All data in the fileset will be deleted.", "EFSSG0621I This operation might take a long time to complete.", "EFSSG0073I Fileset csits-manual-01 removed successfully." ],
+      "stderr" : [ ],
+      "exitCode" : 0
+    },
+    "pids" : [ ]
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

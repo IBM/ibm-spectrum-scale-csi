@@ -1,0 +1,28 @@
+{
+  "jobs" : [ {
+    "jobId" : 1000000000039,
+    "status" : "FAILED",
+    "submitted" : "2026-12-02 04:44:10,959",
+    "completed" : "2026-12-02 04:44:10,982",
+    "runtime" : 23,
+    "request" : {
+      "data" : {
+        "force" : false
+      },
+      "type" : "DELETE",
+      "url" : "/scalemgmt/v2/filesystems/fs1/filesets/csits-manual-01/link"
+    },
+    "result" : {
+      "progress" : [ ],
+      "commands" : [ ],
+      "stdout" : [ ],
+      "stderr" : [ "EFSSG0449C Fileset \"csits-manual-01\" is not linked" ],
+      "exitCode" : 6
+    },
+    "pids" : [ ]
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

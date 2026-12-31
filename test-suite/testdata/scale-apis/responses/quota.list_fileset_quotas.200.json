@@ -1,0 +1,36 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/filesystems/fs1/filesets/root/quotas   # long-running: then poll GET /operations/<url-encoded name> until done",
+  "http_status": 200,
+  "kind": "lro",
+  "response": {
+    "name": "MTpjMDdkZDljMC0xMjYzLTRkMzUtYTA4My01NjdlNDNhOWE2Mzc=",
+    "metadata": {
+      "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+      "job_id": "MTpjMDdkZDljMC0xMjYzLTRkMzUtYTA4My01NjdlNDNhOWE2Mzc=",
+      "operation_details": {
+        "@type": "type.googleapis.com/quota.v3.ListFilesetQuotasRequest",
+        "filesystem": "fs1",
+        "fileset": "root",
+        "page_size": 1024,
+        "page_token": "",
+        "default": false
+      },
+      "status": "FAILED",
+      "check_point": "",
+      "request_time": "2026-12-17T20:00:53.502856788Z",
+      "completion_time": "2026-12-17T20:00:53.507401939Z",
+      "last_update_time": "2026-12-17T20:00:53.507401939Z",
+      "output": "",
+      "domain_ids": [
+        0
+      ]
+    },
+    "done": true,
+    "error": {
+      "httpcode": 400,
+      "message": "per-fileset quota not enabled on 'fs1'",
+      "status": "FAILED_PRECONDITION",
+      "details": []
+    }
+  }
+}

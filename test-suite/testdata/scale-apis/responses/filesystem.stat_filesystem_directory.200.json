@@ -1,0 +1,21 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/filesystems/fs1/directory/%2F/stat",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "dirpath": "/ibm/fs1",
+    "size": "262144",
+    "mode": 16877,
+    "dev": "44",
+    "ino": "0",
+    "nlink": "3",
+    "uid": 0,
+    "gid": 0,
+    "rdev": "0",
+    "blksize": "262144",
+    "blocks": "512",
+    "access_time": "2026-12-17T19:30:01.450070342Z",
+    "modification_time": "2026-12-16T12:24:47.538258Z",
+    "creation_time": "2026-12-16T12:24:47.538310Z"
+  }
+}

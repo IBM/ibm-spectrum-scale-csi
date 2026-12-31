@@ -1,0 +1,36 @@
+{
+  "_comment" : "TRIMMED real GUI response (16 items -> 3). filter=state=HEALTHY returned only state HEALTHY items; the GPFS item (TIPS) and the NODE item (TIPS) are absent.",
+  "states" : [ {
+    "activeSince" : "2026-11-23 13:57:33,705",
+    "component" : "NETWORK",
+    "entityName" : "scale-cluster-1-worker-1.fyre.ibm.com",
+    "entityType" : "NODE",
+    "oid" : 3,
+    "reasons" : [ ],
+    "reportingNode" : "scale-cluster-1-worker-1.fyre.ibm.com",
+    "state" : "HEALTHY"
+  }, {
+    "activeSince" : "2026-11-23 13:57:33,718",
+    "component" : "NETWORK",
+    "entityName" : "eth0",
+    "entityType" : "NIC",
+    "oid" : 4,
+    "parentName" : "scale-cluster-1-worker-1.fyre.ibm.com",
+    "reasons" : [ ],
+    "reportingNode" : "scale-cluster-1-worker-1.fyre.ibm.com",
+    "state" : "HEALTHY"
+  }, {
+    "activeSince" : "2026-12-02 02:45:41,532",
+    "component" : "AFM",
+    "entityName" : "scale-cluster-1-worker-1.fyre.ibm.com",
+    "entityType" : "NODE",
+    "oid" : 59,
+    "reasons" : [ ],
+    "reportingNode" : "scale-cluster-1-worker-1.fyre.ibm.com",
+    "state" : "HEALTHY"
+  } ],
+  "status" : {
+    "code" : 200,
+    "message" : "The request finished successfully."
+  }
+}

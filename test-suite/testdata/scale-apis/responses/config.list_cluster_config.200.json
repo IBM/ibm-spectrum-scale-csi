@@ -1,0 +1,154 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/config/cluster",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "configs": [
+      {
+        "config": {
+          "name": "clusterName",
+          "value": "remotespectrumscale.ibm.com",
+          "node_id": "",
+          "node_name": ""
+        },
+        "diag": 0,
+        "dynamic": 0,
+        "tagName": ""
+      },
+      {
+        "config": {
+          "name": "clusterId",
+          "value": "2885086030243911074",
+          "node_id": "",
+          "node_name": ""
+        },
+        "diag": 0,
+        "dynamic": 0,
+        "tagName": ""
+      },
+      {
+        "config": {
+          "name": "scaleApiEnabled",
+          "value": "yes",
+          "node_id": "",
+          "node_name": ""
+        },
+        "diag": 0,
+        "dynamic": 0,
+        "tagName": ""
+      },
+      {
+        "config": {
+          "name": "autoload",
+          "value": "no",
+          "node_id": "",
+          "node_name": ""
+        },
+        "diag": 0,
+        "dynamic": 0,
+        "tagName": ""
+      },
+      {
+        "config": {
+          "name": "dmapiFileHandleSize",
+          "value": "32",
+          "node_id": "",
+          "node_name": ""
+        },
+        "diag": 0,
+        "dynamic": 0,
+        "tagName": ""
+      },
+      {
+        "config": {
+          "name": "minReleaseLevel",
+          "value": "6.0.2.0",
+          "node_id": "",
+          "node_name": ""
+        },
+        "diag": 0,
+        "dynamic": 0,
+        "tagName": ""
+      },
+      {
+        "config": {
+          "name": "tscCmdAllowRemoteConnections",
+          "value": "no",
+          "node_id": "",
+          "node_name": ""
+        },
+        "diag": 0,
+        "dynamic": 0,
+        "tagName": ""
+      },
+      {
+        "config": {
+          "name": "ccrEnabled",
+          "value": "yes",
+          "node_id": "",
+          "node_name": ""
+        },
+        "diag": 0,
+        "dynamic": 0,
+        "tagName": ""
+      },
+      {
+        "config": {
+          "name": "cipherList",
+          "value": "AUTHONLY",
+          "node_id": "",
+          "node_name": ""
+        },
+        "diag": 0,
+        "dynamic": 0,
+        "tagName": ""
+      },
+      {
+        "config": {
+          "name": "sdrNotifyAuthEnabled",
+          "value": "yes",
+          "node_id": "",
+          "node_name": ""
+        },
+        "diag": 0,
+        "dynamic": 0,
+        "tagName": ""
+      },
+      {
+        "config": {
+          "name": "enforceFilesetQuotaOnRoot",
+          "value": "yes",
+          "node_id": "",
+          "node_name": ""
+        },
+        "diag": 0,
+        "dynamic": 0,
+        "tagName": ""
+      },
+      {
+        "config": {
+          "name": "controlSetxattrImmutableSELinux",
+          "value": "yes",
+          "node_id": "",
+          "node_name": ""
+        },
+        "diag": 0,
+        "dynamic": 0,
+        "tagName": ""
+      },
+      {
+        "config": {
+          "name": "adminMode",
+          "value": "central",
+          "node_id": "",
+          "node_name": ""
+        },
+        "diag": 0,
+        "dynamic": 0,
+        "tagName": ""
+      }
+    ],
+    "next_page_token": "",
+    "unreachable_nodes": []
+  }
+}

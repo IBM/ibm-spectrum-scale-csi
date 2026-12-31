@@ -1,0 +1,36 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/filesystems/fs1/quotas   # long-running: then poll GET /operations/<url-encoded name> until done",
+  "http_status": 200,
+  "kind": "lro",
+  "response": {
+    "name": "MTplNjJhMzc5YS00ZjYxLTRhMTQtYjNkZC03YmUzMTJmNTUxNDc=",
+    "metadata": {
+      "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+      "job_id": "MTplNjJhMzc5YS00ZjYxLTRhMTQtYjNkZC03YmUzMTJmNTUxNDc=",
+      "operation_details": {
+        "@type": "type.googleapis.com/quota.v3.ListFilesystemQuotasRequest",
+        "filesystem": "fs1",
+        "page_size": 1024,
+        "page_token": "",
+        "show_perfileset_quotas": false,
+        "default": false,
+        "filter": ""
+      },
+      "status": "DONE",
+      "check_point": "",
+      "request_time": "2026-12-17T20:01:07.446112806Z",
+      "completion_time": "2026-12-17T20:01:07.452102532Z",
+      "last_update_time": "2026-12-17T20:01:07.452102532Z",
+      "output": "",
+      "domain_ids": [
+        0
+      ]
+    },
+    "done": true,
+    "response": {
+      "@type": "type.googleapis.com/quota.v3.ListFilesystemQuotasResponse",
+      "quotas": [],
+      "next_page_token": ""
+    }
+  }
+}

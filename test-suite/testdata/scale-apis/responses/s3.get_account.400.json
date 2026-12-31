@@ -1,0 +1,16 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/s3/accounts/none",
+  "http_status": 400,
+  "kind": "sync",
+  "response": {
+    "httpcode": 400,
+    "message": "initLogging: mmces service list failed: error encountered running the command '/usr/lpp/mmfs/bin/scaleadmexec' with arguments 'mmces_service_list_all': exit status 1",
+    "status": "FAILED_PRECONDITION",
+    "details": [
+      {
+        "@type": "ibm.storage.scaleapi.com/errorpb.v3.RequestId",
+        "id": "8ebea8ea-55f9-4112-9d34-9a01a4fa13d7"
+      }
+    ]
+  }
+}

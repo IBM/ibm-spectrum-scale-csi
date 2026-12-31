@@ -1,0 +1,27 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/filesystems/fs1/filesets/root",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "name": "root",
+    "fs_name": "fs1",
+    "id": 0,
+    "root_inode": "",
+    "status": "FILESETSTATUS_LINKED",
+    "path": "/ibm/fs1",
+    "create_time": null,
+    "used_inodes": "",
+    "data_in_kb": "",
+    "max_inodes": "0",
+    "inode_space_mask": "0",
+    "perm_change_flag": "PERMCHANGEFLAG_UNSPECIFIED",
+    "perm_inherit_flag": "PERMINHERITFLAG_UNSPECIFIED",
+    "fal_status": "FALSTATUS_UNSPECIFIED",
+    "iam_mode": "IAMMODE_UNSPECIFIED",
+    "afm_attributes": null,
+    "domain_id": 0,
+    "disposition": "UNKNOWN_DISPOSITION",
+    "afm_ioflags": [],
+    "afm_parameters": {}
+  }
+}

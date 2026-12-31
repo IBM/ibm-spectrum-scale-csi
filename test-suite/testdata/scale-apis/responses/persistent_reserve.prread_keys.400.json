@@ -1,0 +1,16 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/troubleshooting/persistentReserve/nsd1/keys",
+  "http_status": 400,
+  "kind": "sync",
+  "response": {
+    "httpcode": 400,
+    "message": "error reading persistent reserve keys: tsprreadkeys: could not open disk /dev/nsd1, errno 2\n\nexit status 255\n",
+    "status": "FAILED_PRECONDITION",
+    "details": [
+      {
+        "@type": "ibm.storage.scaleapi.com/errorpb.v3.RequestId",
+        "id": "2244a3f9-cf59-4dfb-a288-4ed504479f0b"
+      }
+    ]
+  }
+}

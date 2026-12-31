@@ -1,0 +1,26 @@
+{
+  "jobs" : [ {
+    "jobId" : 1000000000031,
+    "status" : "RUNNING",
+    "submitted" : "2026-12-02 04:11:35,049",
+    "completed" : "N/A",
+    "runtime" : 27,
+    "request" : {
+      "data" : {
+        "allocInodes" : "1024",
+        "comment" : "Fileset created by IBM Container Storage Interface driver.",
+        "filesetName" : "csits-manual-01",
+        "inodeSpace" : "new",
+        "maxNumInodes" : "100000"
+      },
+      "type" : "POST",
+      "url" : "/scalemgmt/v2/filesystems/fs1/filesets"
+    },
+    "result" : { },
+    "pids" : [ ]
+  } ],
+  "status" : {
+    "code" : 202,
+    "message" : "The request was accepted for processing."
+  }
+}
