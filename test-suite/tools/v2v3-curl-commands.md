@@ -364,7 +364,7 @@ curl -sk -u "$V2USER:$V2PASS" -H 'Content-Type: application/json' -X POST "$V2/f
 curl -sk -u "$V2USER:$V2PASS" -X DELETE "$V2/filesystems/fs1/symlink/cmp-v2%2Fslink"   # job: unlink '/ibm/fs1/cmp-v2/slink'
 ```
 Create again -> job `FAILED` `EFSSG0762C ... already exists` (driver treats as success). Delete again -> `FAILED` `EFSSG2006C ... does not exist or is not a symbolic link` (driver treats as success).
-**v3: no symlink endpoint exists** (no path or definition matching `symlink` in `main.swagger.json`; the only `link` paths are fileset `:link` / `:unlink`).
+**v3: no symlink endpoint exists** (no path or definition matching `symlink` in the v3 OpenAPI spec; the only `link` paths are fileset `:link` / `:unlink`).
 So `CreateSymLink` / `DeleteSymLnk` have no v3 counterpart: the v3 connector would have to keep calling v2 for these, or the driver must create the link another way.
 
 ### Step 5 findings
