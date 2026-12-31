@@ -1,0 +1,37 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/filesystems/fs1/filesets/root/snapshots/none   # long-running: then poll GET /operations/<url-encoded name> until done",
+  "http_status": 200,
+  "kind": "lro",
+  "response": {
+    "name": "MTplN2IxYzQ5Yy04ODBkLTQyNGItOTlkNi04OTBkYTNmYWIwOTU=",
+    "metadata": {
+      "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+      "job_id": "MTplN2IxYzQ5Yy04ODBkLTQyNGItOTlkNi04OTBkYTNmYWIwOTU=",
+      "operation_details": {
+        "@type": "type.googleapis.com/snapshot.v3.GetFilesetSnapshotRequest",
+        "filesystem": "fs1",
+        "fileset": "root",
+        "snapshot_name": "none",
+        "view": "SNAPSHOT_VIEW_UNSPECIFIED",
+        "fast": false,
+        "qos_class": ""
+      },
+      "status": "FAILED",
+      "check_point": "",
+      "request_time": "2026-12-17T20:00:57.725910466Z",
+      "completion_time": "2026-12-17T20:00:57.747515565Z",
+      "last_update_time": "2026-12-17T20:00:57.747515565Z",
+      "output": "",
+      "domain_ids": [
+        0
+      ]
+    },
+    "done": true,
+    "error": {
+      "httpcode": 404,
+      "message": "snapshot named none does not exist.",
+      "status": "NOT_FOUND",
+      "details": []
+    }
+  }
+}

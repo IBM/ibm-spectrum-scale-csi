@@ -1,0 +1,36 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/filesystems/fs1/filesets/root/afm/checkuncached   # long-running: then poll GET /operations/<url-encoded name> until done",
+  "http_status": 200,
+  "kind": "lro",
+  "response": {
+    "name": "MTpjZjQzZjIzNC05OTE2LTRhNzQtOTRmZC02ZGM1NWQ1MDk0MjA=",
+    "metadata": {
+      "@type": "type.googleapis.com/generic.v3.LongRunningOperationMetadata",
+      "job_id": "MTpjZjQzZjIzNC05OTE2LTRhNzQtOTRmZC02ZGM1NWQ1MDk0MjA=",
+      "operation_details": {
+        "@type": "type.googleapis.com/afmctl.v3.CheckUncachedAFMFilesetRequest",
+        "filesystem": "fs1",
+        "fileset": "root",
+        "dir_path": "",
+        "check_unmigrated": false,
+        "escaped_chars": false
+      },
+      "status": "FAILED",
+      "check_point": "",
+      "request_time": "2026-12-17T20:00:43.881307103Z",
+      "completion_time": "2026-12-17T20:00:43.923030054Z",
+      "last_update_time": "2026-12-17T20:00:43.923030054Z",
+      "output": "Verifying whether all the data i...",
+      "domain_ids": [
+        0
+      ]
+    },
+    "done": true,
+    "error": {
+      "httpcode": 400,
+      "message": "afmTarget is not mapped(-).",
+      "status": "INVALID_ARGUMENT",
+      "details": []
+    }
+  }
+}

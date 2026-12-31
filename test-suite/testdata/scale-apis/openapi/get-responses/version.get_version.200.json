@@ -1,0 +1,11 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/version",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "name": "scaleadmd",
+    "version": "6.0.2.0",
+    "build_date": "Built on Dec 10 2026 at 23:09:31",
+    "commit": ""
+  }
+}

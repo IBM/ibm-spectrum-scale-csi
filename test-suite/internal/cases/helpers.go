@@ -61,7 +61,12 @@ func verify(e *runner.Env, endpointID, scenario string, code int, body []byte) e
 	}
 	e.SaveResponse(name, code, body)
 	e.Logf("checking the response of %s against the fields CSI uses", endpointID)
-	fails := check.Scenario(ep, sc, code, body)
+	var fails []string
+	if e.Manifest.APIVersion == "v3" {
+		fails = check.ScenarioV3(ep, sc, code, body)
+	} else {
+		fails = check.Scenario(ep, sc, code, body)
+	}
 	if len(fails) == 0 {
 		e.Logf("all checks passed")
 		return nil
@@ -100,6 +105,32 @@ func asyncStep(ctx context.Context, e *runner.Env, endpointID, acceptScenario, j
 		return nil, err
 	}
 	return jb, verify(e, endpointID, jobScenario, code, jb)
+}
+
+// opStep is asyncStep for the Scale REST API v3: send r, wait until the returned operation is done
+// (most calls are done at once), then verify the final response against the scenario. A failed
+// operation is HTTP 200 with the cause in error, so the scenario says which failure is expected.
+func opStep(ctx context.Context, e *runner.Env, endpointID, scenario string, r req) ([]byte, error) {
+	code, body, err := send(ctx, e, r)
+	if err != nil {
+		return nil, err
+	}
+	if !r.badAuth {
+		if code, body, err = e.Client.WaitOperation(ctx, code, body); err != nil {
+			return nil, err
+		}
+	}
+	return body, verify(e, endpointID, scenario, code, body)
+}
+
+// rawOp sends one v3 call and waits for its operation without checking the response against the manifest.
+// It is used for set-up and clean-up steps that are not themselves a contract under test.
+func rawOp(ctx context.Context, e *runner.Env, method, path string, body any) (int, []byte, error) {
+	code, b, err := e.Client.Do(ctx, method, path, body)
+	if err != nil {
+		return code, b, err
+	}
+	return e.Client.WaitOperation(ctx, code, b)
 }
 
 // val returns the first value at path in a JSON body.

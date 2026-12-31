@@ -1,0 +1,359 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/config/admin",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "configs": [
+      {
+        "name": "log.file",
+        "value": "scaleadmd.log",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "log.level",
+        "value": "info",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "log.path",
+        "value": "/var/mmfs/scaleadm/log",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "log.utc",
+        "value": "true",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "lro.cleanup_job_age",
+        "value": "240h",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "lro.cleanup_number_jobs",
+        "value": "5000",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "lro.console_output_response_size",
+        "value": "65536",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "lro.dir",
+        "value": "/var/mmfs/scaleadm/lro",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "lro.output_limit",
+        "value": "32",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "lro.replicate_num_jobs",
+        "value": "1000",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "lro.replicate_wait_time",
+        "value": "30s",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "lro.rest_wait_time",
+        "value": "2s",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "lro.stale_wait_time",
+        "value": "300s",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "nsd.list_cache_age",
+        "value": "30s",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "orch.dir",
+        "value": "/var/mmfs/scaleadm/orchestration",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "remote_grpc_server.host",
+        "value": "0.0.0.0",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "remote_grpc_server.port",
+        "value": "50052",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "remote_grpc_server.scheme",
+        "value": "https",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "rest_server.authentication_type",
+        "value": "pam",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "rest_server.cert.allowed_cns",
+        "value": "",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "rest_server.cert.allowed_cns_regex",
+        "value": "",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "rest_server.cert.cachain",
+        "value": "",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "rest_server.cors.allowed_headers",
+        "value": "Accept,Authorization,Content-Type",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "rest_server.cors.allowed_origins",
+        "value": "https://*",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "rest_server.host",
+        "value": "0.0.0.0",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "rest_server.ldap.attributes",
+        "value": "",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "rest_server.ldap.basedn",
+        "value": "",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "rest_server.ldap.bind_password",
+        "value": "",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "rest_server.ldap.binddn",
+        "value": "",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "rest_server.ldap.filter",
+        "value": "",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "rest_server.ldap.url",
+        "value": "",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "rest_server.oidc.authorization_url",
+        "value": "",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "rest_server.oidc.callback_url",
+        "value": "",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "rest_server.oidc.client_id",
+        "value": "",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "rest_server.oidc.client_secret",
+        "value": "",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "rest_server.oidc.discovery_url",
+        "value": "",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "rest_server.oidc.scopes",
+        "value": "",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "rest_server.oidc.token_url",
+        "value": "",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "rest_server.oidc.userinfo_url",
+        "value": "",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "rest_server.port",
+        "value": "46443",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "rest_server.scheme",
+        "value": "https",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "timeout.api_health_grace",
+        "value": "10s",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "timeout.api_health_recompute",
+        "value": "5s",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "timeout.api_health_response_timeout",
+        "value": "5s",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "timeout.gpfs_snap",
+        "value": "60m",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "timeout.mmccr",
+        "value": "15s",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "timeout.mmchconfig",
+        "value": "60s",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "timeout.mmcmi",
+        "value": "10s",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "timeout.mmlsconfig",
+        "value": "10s",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "timeout.mmlsfs",
+        "value": "15s",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "timeout.mmrefresh",
+        "value": "45s",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "timeout.mount",
+        "value": "120s",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "timeout.pam",
+        "value": "10s",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "timeout.perfmonctl",
+        "value": "15s",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "timeout.remote_rpc",
+        "value": "120s",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "timeout.remote_unmount",
+        "value": "15m",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "timeout.systemd",
+        "value": "15m",
+        "node_id": "",
+        "node_name": ""
+      },
+      {
+        "name": "timeout.unmount",
+        "value": "120s",
+        "node_id": "",
+        "node_name": ""
+      }
+    ],
+    "next_page_token": "",
+    "unreachable_nodes": []
+  }
+}

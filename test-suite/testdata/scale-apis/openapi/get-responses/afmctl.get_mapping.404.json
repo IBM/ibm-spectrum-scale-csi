@@ -1,0 +1,16 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/afmmappings/none",
+  "http_status": 404,
+  "kind": "sync",
+  "response": {
+    "httpcode": 404,
+    "message": "afm config map 'none' not found",
+    "status": "NOT_FOUND",
+    "details": [
+      {
+        "@type": "ibm.storage.scaleapi.com/errorpb.v3.RequestId",
+        "id": "0f809d5c-7aa2-4342-bbfd-74f9d7f00428"
+      }
+    ]
+  }
+}

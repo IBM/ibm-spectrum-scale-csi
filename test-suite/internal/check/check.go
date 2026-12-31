@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"regexp"
+	"sort"
 	"strconv"
 	"strings"
 
@@ -233,6 +234,12 @@ func Match(root any, sc *manifest.Scenario) []string {
 			return []string{"status.message is missing"}
 		}
 		text, _ = vals[0].(string)
+	case "message", "error.message", "status", "error.status": // Scale REST API v3: sync/async error message and status
+		vals, st := Resolve(root, sc.Where)
+		if st != Found || len(vals) != 1 {
+			return []string{sc.Where + " is missing"}
+		}
+		text = fmt.Sprint(vals[0])
 	case "job.result.stderr":
 		vals, st := Resolve(root, "jobs[0].result.stderr")
 		if st != Found || len(vals) != 1 {
@@ -282,4 +289,46 @@ func Scenario(ep *manifest.Endpoint, sc *manifest.Scenario, code int, body []byt
 	}
 	fails = append(fails, Match(root, sc)...)
 	return fails
+}
+
+// ExpectExact compares every expect entry with the value at its path, as text: a number, a boolean or
+// a string must be equal to what the manifest says. The Scale REST API v3 scenarios use it because
+// their expectations are exact values, not the descriptive statements Expect understands.
+func ExpectExact(root any, expect map[string]any) []string {
+	var fails []string
+	for path, want := range expect {
+		vals, st := Resolve(root, path)
+		if st == Unsupported {
+			fails = append(fails, fmt.Sprintf("%q is not a path the suite can read", path))
+			continue
+		}
+		if st != Found || len(vals) != 1 {
+			fails = append(fails, fmt.Sprintf("%q is missing, want %v", path, want))
+			continue
+		}
+		if fmt.Sprint(vals[0]) != fmt.Sprint(want) {
+			fails = append(fails, fmt.Sprintf("%q is %v, want %v", path, vals[0], want))
+		}
+	}
+	sort.Strings(fails)
+	return fails
+}
+
+// ScenarioV3 checks one Scale REST API v3 response against one scenario. The HTTP code must match;
+// a success or variant body must carry the endpoint's response fields; then the exact expect values
+// and the message text are checked. A failed operation is HTTP 200 whose error object holds the cause.
+func ScenarioV3(ep *manifest.Endpoint, sc *manifest.Scenario, code int, body []byte) []string {
+	if code != sc.HTTP {
+		return []string{fmt.Sprintf("HTTP %d, want %d", code, sc.HTTP)}
+	}
+	root, err := Decode(body)
+	if err != nil {
+		return []string{"body is not JSON: " + err.Error()}
+	}
+	var fails []string
+	if sc.Kind == "success" || sc.Kind == "variant" {
+		fails = append(fails, Fields(root, ep.ResponseFields)...)
+	}
+	fails = append(fails, ExpectExact(root, sc.Expect)...)
+	return append(fails, Match(root, sc)...)
 }

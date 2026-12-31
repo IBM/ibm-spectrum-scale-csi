@@ -1,0 +1,25 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/filesystems/fs1/storagepools/system",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "name": "system",
+    "id": 0,
+    "filesystem": "fs1",
+    "block_size": 4194304,
+    "pool_usage": "DATA_AND_METADATA",
+    "layout_map": "CLUSTER_BLOCKALLOCATIONTYPE",
+    "write_affinity": "NO",
+    "write_affinity_depth": 0,
+    "block_group_factor": 1,
+    "max_disk_size": "3414490611712",
+    "performance_pool": false,
+    "total_data": "343597383680",
+    "free_data": "340871086080",
+    "pct_data_free": 0.9920654296875,
+    "total_metadata": "343597383680",
+    "free_metadata": "340896251904",
+    "pct_metadata_free": 0.992138671875,
+    "fast_tier_pool": false
+  }
+}

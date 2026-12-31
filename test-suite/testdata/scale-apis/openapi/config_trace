@@ -1,0 +1,10363 @@
+HTTP/2 200 
+vary: Origin
+x-storagescaleresponsetype: *configv3.ListClusterConfigResponse
+content-type: text/plain; charset=utf-8
+date: Thu, 17 Dec 2026 23:23:45 GMT
+
+{
+	"configs": [
+		{
+			"config": {
+				"name": "clusterName",
+				"value": "remotespectrumscale.ibm.com",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "clusterId",
+				"value": "2885086030243911074",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "scaleApiEnabled",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "autoload",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dmapiFileHandleSize",
+				"value": "32",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "minReleaseLevel",
+				"value": "6.0.2.0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tscCmdAllowRemoteConnections",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "ccrEnabled",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cipherList",
+				"value": "AUTHONLY",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "sdrNotifyAuthEnabled",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "enforceFilesetQuotaOnRoot",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "controlSetxattrImmutableSELinux",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "aclHashSpaceSize",
+				"value": "2000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "addnodestate",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmAllowReadBypass",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmAsyncDelay",
+				"value": "15",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmAsyncOpWaitTimeout",
+				"value": "300",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmAtimeXattr",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmCheckExtendedACL",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmCheckRefreshDisable",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmCOSNameIndexDisabled",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmDIO",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmDirLookupRefreshInterval",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmDirOpenRefreshInterval",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmDisconnectTimeout",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmDynamicTuningOpt",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmEnableADR",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmEnableNFSSec",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmEvictPercent",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmExpirationTimeout",
+				"value": "disable",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmFastCreates",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmFastHashVersion",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmFastLookup",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmFileLookupRefreshInterval",
+				"value": "30",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmFileOpenRefreshInterval",
+				"value": "30",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmFlushThreadDelay",
+				"value": "5",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmFMountRetryInterval",
+				"value": "300",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmForceCtimeChange",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmGatewayQueueTransfer",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmGetTargetSizeDelay",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmHardMemThreshold",
+				"value": "5368709120",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmHashVersion",
+				"value": "5",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmHomeSnapshotName",
+				"value": ".snapshots",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmIncludeDmapiCache",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmIncludeDmapiHome",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmLogLevel",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmLookupMapSize",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmMarkerPrefix",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmMaxAsyncReadCount",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmMaxParallelRecoveries",
+				"value": "5",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmMaxPMounts",
+				"value": "20",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmMaxRemoteMounts",
+				"value": "20",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmMaxThrottle",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmMaxWorkerThreads",
+				"value": "1024",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmMaxWriteMergeLen",
+				"value": "1073741824",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmMode",
+				"value": "read-only",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmMountOpt",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmMountRetryInterval",
+				"value": "300",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmMountWaitTimeout",
+				"value": "8",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmNFSNconnect",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmNFSVersion",
+				"value": "3",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmNumIOFlushThreads",
+				"value": "32",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmNumReadThreads",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmNumWriteThreads",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmObjFsetIncomp",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmObjKeyExpiration",
+				"value": "36000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmObjMUCheckFName",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmObjMUDirRename",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmObjNumTransferProc",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmObjPIOCtl",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmOnlineDepFset",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmParallelMounts",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmParallelReadChunkSize",
+				"value": "134217728",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmParallelReadThreshold",
+				"value": "1024",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmParallelWriteChunkSize",
+				"value": "134217728",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmParallelWriteThreshold",
+				"value": "1024",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmPrefetchFileSize",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmPrefetchSize",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmPtrashOpt",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmReadBufferSize",
+				"value": "33554432",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmReadBypassMapSize",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmReadDirOnce",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmReadFlags",
+				"value": "cached",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmReadSparseThreshold",
+				"value": "134217728",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmRecoveryDir",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmRefreshAsync",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmRefreshOnce",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmRemoveHomeExtraFile",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmRequeueRetryInterval",
+				"value": "120",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmRevalOpt",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmRevalOpWaitTimeout",
+				"value": "180",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmRootSquashRemoteFS",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmRPO",
+				"value": "disable",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmSecondaryRW",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmshowfakeblockcount",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmShowHomeSnapshot",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmSkipConflictQdrop",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmSkipHomeACL",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmSkipHomeCtimeNsec",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmSkipHomeMtimeNsec",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmSkipHomePing",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmSkipMetaCopy",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmSkipMigFileWrites",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmSkipResyncRecovery",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmSkipWrites",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmSyncAllXattrs",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmSyncMountTimeout",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmSyncNFSv4ACL",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmSyncOpWaitTimeout",
+				"value": "180",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmVerifyDmapi",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmVerifySymlinkTarget",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "afmWriteBufferSize",
+				"value": "2097152",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "aioSyncDelay",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "aioWorkerThreads",
+				"value": "256",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "allowAppendCheck",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "allowChdiskStartOnRecoveryFailure",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "allowConcurrentDiskCommands",
+				"value": "3",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "allowDeleteAclOnChmod",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "allowDummyConnections",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "allowMmfsckxRepair",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "allowRdump",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "allowRemoteConnections",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "allowSynchronousFcntlRetries",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "allowUserDataDump",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "allowWriteWithDeleteChild",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "allToAllConnection",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "allToAllPerPingDelay",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "allToAllRandomDelayLimit",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "appendShipEnabled",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "assertonstructureerror",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "asyncSocketNotify",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "atimeDeferredSeconds",
+				"value": "86400",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "autoBuildGPL",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "autocompactdir",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "automountDir",
+				"value": "/gpfs/automountdir",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "autoSgLoadBalance",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "backgroundSpaceReclaimMode",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "backgroundSpaceReclaimRate",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "backgroundSpaceReclaimThreshold",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "bdevCaching",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "ccrrpcthreadpoolsize",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cesAddressDistributionPolicy",
+				"value": "even-coverage",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cesAddressPool",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cesCidrPool",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cesCrossGroupFailover",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cesLogLevel",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cesservices",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cesSharedRoot",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cesSmbd",
+				"value": "enabled",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cifsBypassShareLocksOnRename",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cifsBypassTraversalChecking",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cloudEnv",
+				"value": "general",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "clusterManagerSelection",
+				"value": "preferManager",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cnfsDebug",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cnfsGanesha",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cnfsGrace",
+				"value": "90",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cnfsMonitor",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cnfsMountdPort",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cnfsNFSDprocs",
+				"value": "32",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cnfsNotifyAll",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cnfsReboot",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cnfsSharedRoot",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cnfsVersions",
+				"value": "3,4",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cnfsVIP",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "comm_protocol",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "commandAudit",
+				"value": "syslogOnly",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "commandemergencythreads",
+				"value": "4",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "commandthreads",
+				"value": "32",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "compressDaemonDump",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "compressionLibName",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "confirmShutdownIfHarmful",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "consoleLogEvents",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "corequorum",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "cpuLimitOverride",
+				"value": "disable",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "crashdump",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "criticalThreadDumpDailyLimit",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "ctWatchdogAction",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "ctWatchdogEnabled",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "ctWatchdogLogLevel",
+				"value": "notice",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "ctWatchdogSensitivity",
+				"value": "3",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dataCollectionPendingDelay",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dataDiskCacheProtectionMethod",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dataDiskWaitTimeForRecovery",
+				"value": "3600",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dataShipClientBufferPct",
+				"value": "20",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dataShipClientBuffersPerServer",
+				"value": "4",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dataShipMaxServerThreads",
+				"value": "48",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dataShipServerBufferPct",
+				"value": "40",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dataStructureDump",
+				"value": "/tmp/mmfs",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dataStructureDumpOnRGOpenFailed",
+				"value": "none",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dataStructureDumpOnSGPanic",
+				"value": "none",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dataStructureDumpWait",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "deadlockBreakupDelay",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "deadlockDataCollectionDailyLimit",
+				"value": "3",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "deadlockDataCollectionMinInterval",
+				"value": "3600",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "deadlockDetectionThreshold",
+				"value": "300",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "deadlockDetectionThresholdForShortWaiters",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "deadlockDetectionThresholdIfOverloaded",
+				"value": "1800",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "deadlockOverloadThreshold",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "debugDataControl",
+				"value": "light",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "debugDataControlOnSignal",
+				"value": "heavy",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "defaultHelperNodes",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "defaultMountDir",
+				"value": "/gpfs",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "deprioritizeExpelHistory",
+				"value": "true",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "descCheckInterval",
+				"value": "300",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "designation",
+				"value": "quorum-client",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dioReentryThreshold",
+				"value": "2.0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dioSmallSeqWriteBatching",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dirDumpBlockOnCheckError",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dirtybufpctlimit",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "disableAssert",
+				"value": "NULL",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "disableCowIbMap",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "disableDIO",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "disableDirDataInInode",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "disableExpelHistory",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "disableImplicitOwnerWriteACL",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "disableInodeUpdateOnFdatasync",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "disableMountUnfixedFS",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "disablePersistExpelList",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "disablePrefetchThreadRebalance",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "disableRASEventExporter",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "disableShrinkToFit",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "disableSignalHandler",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "disableVerbsSendMsgCheck",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "diskIOCheckInterval",
+				"value": "300",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "diskQuorum",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "diskReadExclusionList",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "distributedTokenServer",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dmapiAllowMountOnWindows",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dmapiDataEventRetry",
+				"value": "2",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dmapiEnable",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dmapiEventBuffers",
+				"value": "64",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dmapiEventTimeout",
+				"value": "86400000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dmapiMountEvent",
+				"value": "all",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dmapiMountTimeout",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dmapiSessionFailureTimeout",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dmapiWorkerThreads",
+				"value": "12",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dynamicPagepoolEnabled",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dynassert",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "dynMemSize",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "eeWatchDogHungThreadCutoff",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "eeWatchDogInterval",
+				"value": "90",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "enableautomaticaclgc",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "enableAutomaticDiskReplacement",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "enablecallmbind",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "enablecescluster",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "enabledirv2",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "enableExtraDirCheck",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "enablefgdlreaddir",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "enableiasegprefetch",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "enableIPv6",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "enableLinuxReplicatedAio",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "enableLowspaceEvents",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "enablenfscluster",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "enableRcvMsgDeferredDeletion",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "enableRepWriteStream",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "enableStatUIDremap",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "enableTreeBasedQuotas",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "enableUIDremap",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "enableWindowsFSManager",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "encryptioncryptoenginelibname",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "encryptionCryptoEngineType",
+				"value": "GSKit",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "encryptionEnabled",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "encryptionKeyCacheExpiration",
+				"value": "900",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "encryptionLifetimeResetInterval",
+				"value": "1800",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "encryptionPassThruEnabled",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "encryptionStatPrintLifetimeThresh",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "enforceStrictDeviceNames",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "envVar",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "eventsExporterTcpPort",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "expelDataCollectionDailyLimit",
+				"value": "3",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "expelDataCollectionMinInterval",
+				"value": "3600",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "expelHistoryNSDMgrThreshhold",
+				"value": "3",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "expelHistorySGMgrThreshhold",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "expelHistoryTimeout",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "expelHistoryWaitInterval",
+				"value": "5",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "failureDetectionTime",
+				"value": "35",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "fastestPolicyCmpThreshold",
+				"value": "50",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "fastestPolicyMaxValidPeriod",
+				"value": "600",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "fastestPolicyMinDiffPercent",
+				"value": "50",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "fastestPolicyNumReadSamples",
+				"value": "5",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "fdMonitorInterval",
+				"value": "30",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "fgdlActivityTimeWindow",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "fgdlLeaveThreshold",
+				"value": "1000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "fgdlTokenBatchAcquire",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "fgdlxwdirconflictthreshold",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "fgdlxwdirconflicttimewindow",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "fileHeatLossPercent",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "fileHeatPeriodMinutes",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "fileHeatToleranceSeconds",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "fineGrainDirLocks",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "FIPS1402mode",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "FIPS140mode",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "fleadisableintegritychecks",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "fleaenableasynciocoalescing",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "fleanumasynciothreads",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "fleanumlebbuffersperpopbuf",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "fleapreferredwritesize",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "flushedDataTarget",
+				"value": "32",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "flushedInodeTarget",
+				"value": "32",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "flushOnClose",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "forceAttributeRefresh",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "forceLogWriteOnFdatasync",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "forceSyncLogWrite",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "frequentLeaveCountThreshold",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "frequentLeaveTimespanMinutes",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "fsyncIsGlobal",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "grantOwnerDeletePermission",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "group",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "healthCheckInterval",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "healthcollapsefactormask",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "healthcollapsethreshold",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "healthnormallatencyio",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "hotlistPct",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "idleSocketTimeout",
+				"value": "3600",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "IgnoreNonDioInstCount",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "ignorePrefetchLUNCount",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "ignoreReplicaSpaceOnStat",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "ignoreReplicationForQuota",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "ignorereplicationonstatfs",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "importancefactor",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "indefiniteRetentionProtection",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "indirectBlocksPerLockRange",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "initPrefetchBuffers",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "inodeexpansionthreads",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "inodeSpaceAwarePermissions",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "ioHangDetectorTimeout",
+				"value": "600",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "ioHangDetectorTimeoutWarning",
+				"value": "300",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "ioHistorySize",
+				"value": "65536",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "ipPairPingInterval",
+				"value": "15",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "isBalancerEnabled",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "iscanprefetchaggressiveness",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "keepMtimeForDirMove",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "keepSectorZeroOnNSDv1",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "kernelLockType",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "ldapConnectionHostName",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "leaseDMSTimeout",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "leaseDuration",
+				"value": "35",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "leaseRecoveryWait",
+				"value": "35",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "legacyScpOptionSupported",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "LICENSE",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "linuxStatfsUnits",
+				"value": "fullblock",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "listenOnAllInterfaces",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "lockTableVersion",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "logBufferCount",
+				"value": "3",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "logBufferSize",
+				"value": "64K",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "logDir",
+				"value": "/var/adm/ras",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "logOpenParallelism",
+				"value": "8",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "logPingPongSector",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "logRecoveryParallelism",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "logRecoveryThreadsPerLog",
+				"value": "8",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "logRetainBuffers",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "logWrapAmountPct",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "logWrapBuffers",
+				"value": "-1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "logWrapThreads",
+				"value": "8",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "logWrapThreadsPerInvocation",
+				"value": "-1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "lrocChecksum",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "lrocData",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "lrocDataMaxBufferSize",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "lrocDataMaxFileSize",
+				"value": "-1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "lrocDataStubFileSize",
+				"value": "-1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "lrocdevicemaxsectorskb",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "lrocdevicenrrequests",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "lrocdevicequeuedepth",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "lrocdevices",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "lrocdevicescheduler",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "lrocdevicesetparams",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "lrocDirectories",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "lrocEnableStoringClearText",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "lrocInodes",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mallocsize",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxActiveIallocSegs",
+				"value": "-1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxAllocPctToCache",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxAllocRegionsPerNode",
+				"value": "-1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxBackgroundDeletionThreads",
+				"value": "4",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxblocksize",
+				"value": "4M",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxBufferCleaners",
+				"value": "-1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxBufferDescs",
+				"value": "-1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxDataShipPoolSize",
+				"value": "266240",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxDirBlockSplitHelpers",
+				"value": "32",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxdirtybuffers",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxDiskAddrBuffs",
+				"value": "-1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxDownDisksForRecovery",
+				"value": "16",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxFailedNodesForRecovery",
+				"value": "3",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxFcntlRangesPerFile",
+				"value": "200",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxfeaturelevelallowed",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxFileCleaners",
+				"value": "8",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxFileNameBytes",
+				"value": "255",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxFilesets",
+				"value": "10000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxFilesToCache",
+				"value": "4000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxGeneralThreads",
+				"value": "512",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxIAllocSegmentsToCache",
+				"value": "1000000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxInodeDeallocHistory",
+				"value": "50",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxInodeDeallocPrefetch",
+				"value": "8",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxInodeSpaces",
+				"value": "3000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxMallocArenas",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxMBpS",
+				"value": "25000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxMissedPingTimeout",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxNFSDelegationTimeout",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxpagepool",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxReceiverThreads",
+				"value": "32",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxReceiverThreadsOverride",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxRelinquishAttrByteRangeThreads",
+				"value": "2",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxSGDescIOBufSize",
+				"value": "262144",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxStatCache",
+				"value": "1000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxTcpConnsPerNodeConn",
+				"value": "3",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "maxTokenServers",
+				"value": "128",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "memrebalanceinterval",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "metadataDiskWaitTimeForRecovery",
+				"value": "2400",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "minBytesForReadExpansion",
+				"value": "262144",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "minDiskWaitTimeForRecovery",
+				"value": "1800",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "minimizeTokensDebugLog",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "minimizeTokensForXfer",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "minimizeTokensGracePeriod",
+				"value": "120",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "minimizeTokensMaxFileCleaners",
+				"value": "8",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "minimizeTokensMFTC",
+				"value": "5%",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "minimizeTokensTimeout",
+				"value": "300",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "minimizeTokensTimeoutForRecovery",
+				"value": "20",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "minimizeTokensVerCheck",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "minimumTargetTimeUnderRangeLock",
+				"value": "30",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "minIndBlkDescs",
+				"value": "5000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "minMissedPingTimeout",
+				"value": "3",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "minpagepool",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "minquorumnodes",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmapBufstructs",
+				"value": "4000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmapDeclarePageUsage",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmapKprocs",
+				"value": "3",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmapRangeLock",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmfsLogLevel",
+				"value": "detail",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmfsLogTimeStampISO8601",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthEnclosureFanLowerLimit",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthEnclosureFanUpperLimit",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthHDFSBinPath",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthHDFSCoreSiteFile",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthHDFSEnvFile",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthHDFSGpfsBinPath",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthHDFSPidPath",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthHDFSWorkersFile",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthLDAPAnonLoginAttempt",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthMaxQueuedWebhookEvents",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthNFSCollectClientPerf",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthNFSCollectCoreOnHang",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthNFSCollectDebug",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthNFSCollectGpfsTraceOnHang",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthNFSCollectMemPerf",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthNFSCollectPerf",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthNFSCollectRdmaDebugOnHang",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthNFSCollectRdmaStats",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthNFSFailoverWhenUnresponsive",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthNFSPerfCollectionInterval",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthNFSPreventStartWhenFsMissing",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthNFSRpcBindRestart",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthPendingRPCExpelThreshold",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthPendingRPCWarningThreshold",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthPhysicalDiskWceMonitorEnabled",
+				"value": "DEFAULT",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthPtfUpdatesMonitorEnabled",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthReconnectEventLocalCluster",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmhealthUseSharedLib",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmsdrservPort",
+				"value": "1191",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmsdrservTimeout",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mmsdrservWorkerPool",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "multinode",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "multiTMMountThreshold",
+				"value": "2",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "mynodeconfignumber",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nBucketGroups",
+				"value": "128",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nfsIpTableBuckets",
+				"value": "2048",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nfsIpTableMaxEntries",
+				"value": "131072",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nfsPrefetchStrategy",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nistCompliance",
+				"value": "SP800-131A",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "noAuthentication",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nodelist",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nodeprefs",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "noLogForceOnFDatasync",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "noop",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "noSpaceEventInterval",
+				"value": "120",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdbufspace",
+				"value": "30",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdBufUseMaxBytes",
+				"value": "-1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdCksumChunkSizeTraditional",
+				"value": "4096",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdCksumMismatchClientReportingInterval",
+				"value": "1000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdCksumMismatchServerReportingInterval",
+				"value": "1000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdCksumTraditional",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdClientCksumMaxRetriesLocal",
+				"value": "2",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdClientCksumMaxRetriesRemote",
+				"value": "2",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdClientCksumTypeLocal",
+				"value": "ck64",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdClientCksumTypeRemote",
+				"value": "ck64",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdClientMaxRetries",
+				"value": "1000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdDiskAccessDistance",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdDumpBuffersOnCksumError",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdInlineWriteMax",
+				"value": "4096",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdMaxQueueSelectionRetries",
+				"value": "1000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdMaxWorkerThreads",
+				"value": "512",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdMinWorkerThreads",
+				"value": "16",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdMultiQueue",
+				"value": "256",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdMultiQueueType",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDAllowTraditionalNSD",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDAssertOnChecksumError",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDAssertOnNsdChecksumError",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDAssertOnTakeoverError",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDAssertOnVariousErrors",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDAUAllocSpinningPolicy",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDAUExtentAllocLogDir",
+				"value": "/tmp/mmfs",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDAUExtentAllocLogEnable",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDAULogColocationLimit",
+				"value": "131072",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdraidaulogverboseinfothreshold",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDBackgroundMinOps",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDBackgroundMinPct",
+				"value": "5",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDBlockDeviceMaxSectorsKB",
+				"value": "1024",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDBlockDeviceNrRequests",
+				"value": "1024",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDBlockDeviceQueueDepth",
+				"value": "31",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDBlockDeviceScheduler",
+				"value": "deadline",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDBlockIOThreads",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDBroadcastSpaceInfoTimeout",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDBufferFenceBytes",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDBufferPoolSizeMaxBytes",
+				"value": "-1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDBufferPoolSizePct",
+				"value": "80",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDBuffersPromotionThresholdPct",
+				"value": "50",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDClientOnlyChecksum",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDConfigFaultTolerance",
+				"value": "4",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdraidcreatevdiskthreads",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDdbff",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDebugEnclosureLights",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDebugSCSI",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDefaultGeneratedFD",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDefaultIoTimeout",
+				"value": "10000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdraiddesiredthreadpct",
+				"value": "100",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdraiddetailedictlogging",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDisableEnduranceMonitoring",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDisableNumaBuffers",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDisablePartitionTrim",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDisableVdiskCentricPlacementPolicy",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskCheckVWCE",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskDataBadnessLimit",
+				"value": "19",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskDeviceTimeout",
+				"value": "30",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskDiagFastPollInterval",
+				"value": "5",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskDiagIODrainTimeout",
+				"value": "2",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskDiagPowerCycleExtension",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskDiagSlowPollInterval",
+				"value": "180",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskDiagThreads",
+				"value": "20",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskDiagTimeout",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskDisablePathCountRAS",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskDisableVWCE",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskDiscoveryInterval",
+				"value": "180",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskFastFail",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskIgnoreOF",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskIgnoreWWN",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskPerformaceUpdateInterval",
+				"value": "150",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskPerformanceCollapseICTBins",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskPerformanceFastestIO",
+				"value": "7000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskPerformanceLongTimeConstant",
+				"value": "2500000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskPerformanceMinLimitPct",
+				"value": "50",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskPerformanceShortTimeConstant",
+				"value": "50000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskPerformanceUpdateInterval",
+				"value": "150",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskPowerCycleInterval",
+				"value": "86400",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskRepairTimeout",
+				"value": "300",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskSMARTUpdateInterval",
+				"value": "86400",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskTestEnvironment",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDiskWCEAlert",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDmIoTimeout",
+				"value": "180000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDmLog",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDDumpEntireRGDescOnRead",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdraidemergencyspacepct",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDEnableFastRebalancePlacementPolicy",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDEnableHospitalPathDataReport",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDEnableMasterBufferMDFlush",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDEnableMasterBufferRootLG",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDEnableOpportunisticPdiskReplacement",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDEnableRead32",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDEnableRGCMRebalanceWeight",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDEnableSmartScrubber",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdraidenablespacemonitor",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDEnduranceRatedYears",
+				"value": "5.0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDEventLogLongTermDelay",
+				"value": "3000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDEventLogLongTermQueueQuota",
+				"value": "524288",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDEventLogShortTermDelay",
+				"value": "3000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDEventLogShortTermQueueQuota",
+				"value": "524288",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDEventLogToConsole",
+				"value": "default",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDFailbackBackoffMultiplier",
+				"value": "1.62",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDFailbackMaxBackoffPeriod",
+				"value": "3600",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDFailbackMinBackoffPeriod",
+				"value": "600",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDFastWriteFSDataLimit",
+				"value": "262144",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDFastWriteFSMetadataLimit",
+				"value": "8388608",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdraidfcmmodelnumberlist",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDFirmwareDirectory",
+				"value": "/usr/lpp/mmfs/updates/latest/firmware",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDFlusherFWLogHighWatermarkMB",
+				"value": "200",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDFlusherTracksLimitPct",
+				"value": "80",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDForegroundMinIoDepth",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDForegroundMinPct",
+				"value": "15",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDForegroundPriorityIoDepth",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDFreshLayoutCaching",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDHddDwpdCritRatio",
+				"value": "1.0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDHddDwpdWarnRatio",
+				"value": "0.8",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDHddRatedDWPD",
+				"value": "0.06",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDHddTbwCritTB",
+				"value": "550.0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDHddTbwWarnTB",
+				"value": "440.0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDICTLogDir",
+				"value": "/var/mmfs/gen",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdraidiothrottlermode",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDLogVdiskBalance",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDMasterBufferPoolSize",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDMaxAttemptsToReadDiskBuffers",
+				"value": "8",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDMaxAttemptsToWriteDiskBuffers",
+				"value": "16",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDMaxConcurrentDrainPGsPerDA",
+				"value": "256",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDMaxFlushThreads",
+				"value": "32",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDMaxPdiskQueueDepth",
+				"value": "1000000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDMaxRecoveryRetries",
+				"value": "1000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDMaxRGCMMemberRunQueueThreads",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDMaxStealThreads",
+				"value": "128",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDMaxTransientStale2FT",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDMaxTransientStale3FT",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDMaxTrimThreads",
+				"value": "64",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDMediumWriteLimitPct",
+				"value": "25",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDMiniStripesPromotionThresholdPct",
+				"value": "50",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDMountMaxRetries",
+				"value": "1000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDMultiQueue",
+				"value": "-1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDMultiQueueType",
+				"value": "-1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDNewPdiskCallback",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDNoActiveBackoffMultiplier",
+				"value": "1.62",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDNoActiveMaxBackoffPeriod",
+				"value": "1800",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDNoActiveMinBackoffPeriod",
+				"value": "180",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDNonStealableBufPad",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDNonStealableBufPct",
+				"value": "50",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDNVMeAvailSpareWarnMargin",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDNVMeDwpdCritRatio",
+				"value": "1.2",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDNVMeDwpdWarnRatio",
+				"value": "1.0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDNVMeEnduranceCritPct",
+				"value": "100",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDNVMeEnduranceWarnPct",
+				"value": "80",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDNVMeRatedDWPD",
+				"value": "1.0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDNVMeTbwCritDays",
+				"value": "14",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDNVMeTbwCritFraction",
+				"value": "0.98",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDNVMeTbwWarnDays",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDNVMeTbwWarnFraction",
+				"value": "0.90",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdraidoosstatethreshold",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDParityComputeMiniStripsThresholdPct",
+				"value": "25",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDPartitionTrimHardenDelay",
+				"value": "5000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDReadRGDescriptorTimeout",
+				"value": "300",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDRebalanceQueueDepth",
+				"value": "2",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDRebuildCriticalNsdIoQdepth",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDRebuildCriticalQueueDepth",
+				"value": "8",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDRebuildNormalQueueDepth",
+				"value": "2",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDRebuildPct",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDRebuildPromoteCritical",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDReconstructAggressiveness",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDReconstructAggressivenessParms",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdraidreleaseemergencyspace",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDRelinquishWaitTime",
+				"value": "20",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDRelinquishWaitTimeWindow",
+				"value": "600",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDResignMonitorTimeWindow",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDScheduledTakeoverMaxThreads",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDScheduledTakeoverMinThreads",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDScratchpadRebalance",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDScrubVtrackRange",
+				"value": "2",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDSmallBufferSize",
+				"value": "-1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdraidsmallreadnoflushlimit",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDSmallThreadRatio",
+				"value": "-1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDSmallVdiskThreshold",
+				"value": "1000000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdraidsmartscrubinterval",
+				"value": "86400",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdraidspacecriticaliolimit",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdraidspacestatejitterpct",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdraidspacestatethreshold",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdraidspacewarningiolimit",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDSSDPerformanceLongTimeConstant",
+				"value": "10000000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDSSDPerformanceMinLimitPct",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDSSDPerformanceShortTimeConstant",
+				"value": "30000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDStickyErrorMode",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDStripIOsPromotionThresholdPct",
+				"value": "50",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDTakeoverCheckingInterval",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDTakeoverWaitConfig",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDTakeoverWaitTime",
+				"value": "300",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDTakeoverWaitTimeWindow",
+				"value": "600",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDThreadMethod",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDThreadsPerQueue",
+				"value": "-1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDThreadsPerVDisk",
+				"value": "-1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDThrottlePdiskQueueDepth",
+				"value": "32",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDTipFlushMS",
+				"value": "2000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDTracks",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDUseVectorOpsIfPresent",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDVIOTimeout",
+				"value": "600",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRAIDWorkerReadmit",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdRGNoRecovery",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdServerCheckingIntervalForMount",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdServerWaitConfig",
+				"value": "2",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdServerWaitTimeForMount",
+				"value": "300",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdServerWaitTimeWindowOnMount",
+				"value": "600",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdSmallBufferSize",
+				"value": "65536",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdSmallThreadRatio",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdThreadMethod",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdThreadsPerDisk",
+				"value": "3",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdThreadsPerQueue",
+				"value": "3",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdUseDirectPMemAccess",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nsdUseFastCondvar",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nspdBufferMemPerQueue",
+				"value": "4194304",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nspdQueues",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nspdRoutingPolicy",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nspdThreadsPerQueue",
+				"value": "2",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "nspdUseFastCondvar",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "numactlOptionC",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "numactlOptioni",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "numactlOptionm",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "numactlOptionN",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "numaMemoryInterleave",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "numTscWorkerPools",
+				"value": "32",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "opensslEngineName",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "openssllibname",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "pagepool",
+				"value": "variableDefault",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "pagepoolChangeGracePeriod",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "pagepoolhistorylength",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "pagepoolMaxPhysMemPct",
+				"value": "75",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "pagepoolMinPhysMemPct",
+				"value": "5",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "pagepoolNetworkRatioPercent",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "pagepoolPageSize",
+				"value": "64K",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "pagepoolPretranslate",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "pagepoolShortagePeriodThreshold",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "panicOnIOHang",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "parallelmetadatawrite",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "parallelworkerthreads",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "pctTokenMgrStorageUse",
+				"value": "25",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "perfpooliosizelimit",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "pindaemon",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "pingPeriod",
+				"value": "2",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "pingSentExitScript",
+				"value": "-1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "pinmaster",
+				"value": "stack:256K data:4096K",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "pitBlocks",
+				"value": "100",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "pitWorkerThreadsPerNode",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "policylweqfi",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "policysystemevallimit",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "preferdesignatedmnode",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "prefetchAggressiveness",
+				"value": "2",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "prefetchAggressivenessRead",
+				"value": "-1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "prefetchAggressivenessWrite",
+				"value": "-1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "prefetchLargeBlockThreshold",
+				"value": "4194304",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "prefetchPartitions",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "prefetchPct",
+				"value": "20",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "prefetchthreads",
+				"value": "72",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "prefetchTimeout",
+				"value": "5",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "preserveVdisksInExpel",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "priority",
+				"value": "40",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "privateSubnetOverride",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "proactiveReconnect",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "qMaxBlockShare",
+				"value": "80",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "qMaxFileShare",
+				"value": "80",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "qosForFilesetEnable",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "qRevokeDisable",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "qRevokeWatchThreshold",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "quiesceSubMgrCount",
+				"value": "8",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "rcvMsgHandledGracePeriod",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "readReplicaPolicy",
+				"value": "DEFAULT",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "readReplicaRuleEnabled",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "recgroup",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "reconnectBrokenSockets",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "release",
+				"value": "LATEST",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "remoteCommandFanout",
+				"value": "64",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "remoteMountTimeout",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "res",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "restripeOnDiskFailure",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "restripePauseEnabled",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "restripePauseSetTimeWindow",
+				"value": "5",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "retryFcntlTokenThreshold",
+				"value": "3",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "rgcmEnabled",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "rpcPerfNumberDayIntervals",
+				"value": "30",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "rpcPerfNumberHourIntervals",
+				"value": "24",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "rpcPerfNumberMinuteIntervals",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "rpcPerfNumberSecondIntervals",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "rpcPerfRawExecBufferSize",
+				"value": "10M",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "rpcPerfRawStatBufferSize",
+				"value": "30M",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "rpcPerfStatOptions",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "scatterBuffers",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "scatterBufferSize",
+				"value": "262144",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "sendTimeout",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "serverSideVerifyDescRead",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "setCtimeOnAttrChange",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "setCtimeOnFileRename",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "sharedMemLimit",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "sharedMemReservePct",
+				"value": "15",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "sharedSegAddrSpcRange",
+				"value": "4T",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "sharedTmpDir",
+				"value": ".sharedTmpDir",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "showNonZeroBlockCountForNonEmptyFiles",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "shutdownOnLeaseExpiry",
+				"value": "3600",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "sidAutoMapRangeLength",
+				"value": "15000000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "sidAutoMapRangeStart",
+				"value": "15000000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "singleThreadQfiBuilder",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "skipDioWriteLogWrites",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "smallPreallocOptimization",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "snapshotCmdDebug",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "socketKeepalive",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "socketMaxListenConnections",
+				"value": "8192",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "socketRcvBufferSize",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "socketSndBufferSize",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "spsecWorkerThreads",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "sshWrapOptions",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "statCacheDirPct",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "statfsInterval",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "statliteMaxAttrAge",
+				"value": "30",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "statMaxAttrAge",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "stealAggressiveThreshold",
+				"value": "4",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "stealFromDoneList",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "stealRecurseCount",
+				"value": "15",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "strictDmapiEnabledCheck",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "stripeSizeCfg",
+				"value": "47008",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "subnets",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "sudoUser",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "sync1workerthreads",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "sync2workerthreads",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "syncbackgroundthreads",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "syncBuffsPerIteration",
+				"value": "100",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "syncInterval",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "syncIntervalStrict",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "syncSambaMetadataOps",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "syncWorkerThreads",
+				"value": "16",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "systemloglevel",
+				"value": "notice",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "takeovertimeout",
+				"value": "600",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tcpirtothreshold",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tctEnable",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tiebreaker",
+				"value": "system",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tiebreakerdisks",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tmMaxPhysMemPct",
+				"value": "75",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tokenMemLimit",
+				"value": "512M",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "totalPingTimeout",
+				"value": "120",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "trace",
+				"value": "all 0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "traceBufferSizeForAIX",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "traceCompressOutputFiles",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "traceDaemonLog",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tracedevBufferSize",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tracedevCoarseTime",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tracedevCompressionLevel",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tracedevCycleOnWrap",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tracedevOverwriteBufferSize",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tracedevSubBufferNum",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tracedevSyncInterval",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tracedevTimeFormat",
+				"value": "relative",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tracedevWriteMode",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "traceDispatch",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "traceFileSize",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "traceFinalDestination",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "traceGenDump",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "traceGenSubDir",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "traceHooks",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "traceIOData",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "traceLogQuiet",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "traceLxtraceStats",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "traceModeForAIX",
+				"value": "circular",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tracePerCPUBuffer",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tracePurgeTrcFiles",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "traceRecycle",
+				"value": "off",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "treatosynclikeodsync",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "trialKey",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tscAssertOnLostMessageId",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tscCmdPortRange",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tscConnArpTimeout",
+				"value": "30",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tscConnMode",
+				"value": "mrot",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tscLostMessageRetry",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tscPrimary",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tscPrioSmallMsgConnections",
+				"value": "-1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tscRpcUseFastCondvar",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tscSmallMsgSizeThreshold",
+				"value": "262144",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tscSmallMsgTcpConnPct",
+				"value": "34",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tscSmcD",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tscTcpPort",
+				"value": "1191",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "tscWorkerPool",
+				"value": "512",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "uidDomain",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "uidExpiration",
+				"value": "36000",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "unmountOnDiskFail",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "unmountoneventloss",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "updatensdtype",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "useAuthentication",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "useDIOXW",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "useDiskLease",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "usePersistentReserve",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "userCounterOptions",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "useSingleNodeQuorum",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "useSPSecurity",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "variantSubblocksDefault",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsDcGlobalRoutingHeaderHopLimit",
+				"value": "64",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsDcQueuePairsPerDevicePort",
+				"value": "2",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsGPUDirectStorage",
+				"value": "disable",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsHungRdmaTimeout",
+				"value": "90",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsLibName",
+				"value": "libibverbs.so",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsNumaAffinity",
+				"value": "enable",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsNumRecvChannel",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsNumSendChannel",
+				"value": "1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsPorts",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsPortsOutOfOrder",
+				"value": "(undefined)",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsPortsWaitTimeout",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdma",
+				"value": "disable",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaAddressHandleCache",
+				"value": "enable",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaAddressHandleCacheEvictionInterval",
+				"value": "720",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaAddressHandleCacheStressTest",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaCm",
+				"value": "disable",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaCmAddrTimeout",
+				"value": "15",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsrdmacmlibname",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaCmRouteTimeout",
+				"value": "15",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaFailBackTCPIfNotAvailable",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaMaxReconnectInterval",
+				"value": "60",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaMaxReconnectRetries",
+				"value": "-1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaMaxSendBytes",
+				"value": "262144",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsrdmamaxsendpostretries",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaMaxSendSge",
+				"value": "27",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaMinBytes",
+				"value": "4096",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsrdmapkey",
+				"value": "32767",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaPortIfCompareTraditional",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaQpRtrMinRnrTimer",
+				"value": "18",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaQpRtrPathMtu",
+				"value": "4096",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaQpRtrSl",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaQpRtrSlDynamic",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaQpRtrSlDynamicTimeout",
+				"value": "10",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaQpRtsRetryCnt",
+				"value": "6",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaQpRtsRnrRetry",
+				"value": "6",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaQpRtsTimeout",
+				"value": "18",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaReconnectAction",
+				"value": "disable",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaReconnectThreads",
+				"value": "32",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaRoCEToS",
+				"value": "-1",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaSend",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaSerializeRecv",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaSerializeSend",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmasPerConnection",
+				"value": "16",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsrdmasperconnectionoverride",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmasPerNode",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmasPerNodeOptimize",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaTestOptions",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaTimeout",
+				"value": "18",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaUseCompVectors",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaUseFastCondvar",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaUseGidIndexZero",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaUseIPv6LinkLocal",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaUseMultiCqThreads",
+				"value": "yes",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaWriteAtomic",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRdmaWriteFlush",
+				"value": "rdma-read",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRecvBufferCount",
+				"value": "128",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsRecvBufferSize",
+				"value": "4096",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verbsSendBufferMemoryMB",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "verifyGpfsReady",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "vinfoLockOnWrite",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "wait4RVSD",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "waitForNsdServer",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "watchdogtimeout",
+				"value": "20",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "wfEnabled",
+				"value": "no",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "worker1Threads",
+				"value": "256",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "worker2Threads",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "worker3Threads",
+				"value": "8",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "workerThreads",
+				"value": "256",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "writeAllDescReplicas",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "writebehindThreshhold",
+				"value": "512K",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "writeDataLogThreshold",
+				"value": "0",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		},
+		{
+			"config": {
+				"name": "writevsecmode",
+				"value": "",
+				"node_id": "",
+				"node_name": ""
+			},
+			"diag": 0,
+			"dynamic": 0,
+			"tagName": ""
+		}
+	],
+	"next_page_token": "",
+	"unreachable_nodes": []
+}

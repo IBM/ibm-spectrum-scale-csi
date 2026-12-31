@@ -1,0 +1,75 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/clusters",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "clusters": [
+      {
+        "cluster_name": "remotespectrumscale.ibm.com",
+        "domain_name": "remotespectrumscale.ibm.com",
+        "remote_file_copy_cmd": "/usr/lpp/mmfs/bin/scaleadmremotetransfer",
+        "remote_shell_cmd": "/usr/lpp/mmfs/bin/scaleadmremoteexecute",
+        "config_file": "",
+        "port_number": 0,
+        "profile_name": "",
+        "autoload": false,
+        "node": null,
+        "cluster_id": "2885086030243911074",
+        "repository_type": "CCR",
+        "rcp_sudo_wrapper": "UNKNOWN_YESNO",
+        "rsh_sudo_wrapper": "UNKNOWN_YESNO",
+        "primary_server": "",
+        "secondary_server": "",
+        "nodes": [
+          {
+            "node_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+            "admin_node_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+            "node_comment": "",
+            "node_designations": [
+              "quorum",
+              "manager",
+              "perfmon"
+            ],
+            "license_type": "",
+            "accept": false,
+            "node_number": "1",
+            "daemon_ip_address": "10.11.113.226"
+          },
+          {
+            "node_name": "bnp-moscluster-worker-1.fyre.ibm.com",
+            "admin_node_name": "bnp-moscluster-worker-1.fyre.ibm.com",
+            "node_comment": "",
+            "node_designations": [
+              "quorum",
+              "manager",
+              "gateway",
+              "perfmon"
+            ],
+            "license_type": "",
+            "accept": false,
+            "node_number": "2",
+            "daemon_ip_address": "10.11.113.210"
+          },
+          {
+            "node_name": "bnp-moscluster-worker-2.fyre.ibm.com",
+            "admin_node_name": "bnp-moscluster-worker-2.fyre.ibm.com",
+            "node_comment": "",
+            "node_designations": [
+              "quorum",
+              "manager",
+              "perfmon"
+            ],
+            "license_type": "",
+            "accept": false,
+            "node_number": "3",
+            "daemon_ip_address": "10.11.113.217"
+          }
+        ],
+        "cesinfo": null,
+        "cnfsinfo": null,
+        "manager": "bnp-moscluster-worker-1",
+        "fips": false
+      }
+    ]
+  }
+}

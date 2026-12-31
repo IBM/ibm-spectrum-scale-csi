@@ -1,0 +1,37 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/filesystems/fs1:mount",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "mounted": true,
+    "manager": "bnp-moscluster-scalegui",
+    "owning_cluster": "remotespectrumscale.ibm.com",
+    "num_nodes": 3,
+    "mounts": [
+      {
+        "local_device_name": "",
+        "real_device_name": "",
+        "node_ip": "10.11.113.226",
+        "node_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "cluster_name": "remotespectrumscale.ibm.com",
+        "mount_mode": "RW_MOUNT"
+      },
+      {
+        "local_device_name": "",
+        "real_device_name": "",
+        "node_ip": "10.11.113.217",
+        "node_name": "bnp-moscluster-worker-2.fyre.ibm.com",
+        "cluster_name": "remotespectrumscale.ibm.com",
+        "mount_mode": "RW_MOUNT"
+      },
+      {
+        "local_device_name": "",
+        "real_device_name": "",
+        "node_ip": "10.11.113.210",
+        "node_name": "bnp-moscluster-worker-1.fyre.ibm.com",
+        "cluster_name": "remotespectrumscale.ibm.com",
+        "mount_mode": "RW_MOUNT"
+      }
+    ]
+  }
+}

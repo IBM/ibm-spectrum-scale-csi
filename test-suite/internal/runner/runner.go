@@ -5,12 +5,14 @@ package runner
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"os"
 	"path/filepath"
 	"regexp"
+	"strings"
 	"time"
 
 	"github.com/IBM/ibm-spectrum-scale-csi/test-suite/internal/gui"
@@ -60,7 +62,7 @@ func (e *Env) SaveResponse(name string, code int, body []byte) {
 		return
 	}
 	if err == nil {
-		_, err = f.Write(gui.MaskSecrets(body))
+		_, err = f.Write(e.recordedBody(code, body))
 		if cerr := f.Close(); err == nil {
 			err = cerr
 		}
@@ -70,6 +72,44 @@ func (e *Env) SaveResponse(name string, code int, body []byte) {
 		return
 	}
 	e.Logf("saved new response %s", path)
+}
+
+// recordedBody is what a recorded response file holds. A GUI v2 file is the masked body. A Scale v3 file
+// is {command, http_status, kind, response}, command first: the curl command that gets the response
+// (the user and password are the TS_SCALE_* variables), so the file can be replayed.
+func (e *Env) recordedBody(code int, body []byte) []byte {
+	body = gui.MaskSecrets(body)
+	if e.Manifest == nil || e.Manifest.APIVersion != "v3" || len(e.cur) == 0 {
+		return body
+	}
+	x := e.cur[len(e.cur)-1] // the exchange that produced body
+	cmd := `curl -k -i -u "$TS_SCALE_USER:$TS_SCALE_PASSWORD" -H 'accept: application/json'`
+	if len(x.Request) > 0 {
+		cmd += " -H 'Content-Type: application/json' -d '" + strings.ReplaceAll(string(x.Request), "'", `'\''`) + "'"
+	}
+	cmd += fmt.Sprintf(" -X %s %s%s%s", x.Method, e.Client.BaseURL, e.Client.BasePath, x.Path)
+	kind := "sync"
+	var probe struct {
+		Name     string          `json:"name"`
+		Metadata json.RawMessage `json:"metadata"`
+	}
+	if json.Unmarshal(body, &probe) == nil && probe.Name != "" && len(probe.Metadata) > 0 {
+		kind = "operation"
+	}
+	var resp json.RawMessage = body
+	if !json.Valid(body) {
+		resp, _ = json.Marshal(string(body))
+	}
+	out, err := json.MarshalIndent(struct {
+		Command  string          `json:"command"`
+		HTTP     int             `json:"http_status"`
+		Kind     string          `json:"kind"`
+		Response json.RawMessage `json:"response"`
+	}{cmd, code, kind, resp}, "", "  ")
+	if err != nil {
+		return body
+	}
+	return append(out, '\n')
 }
 
 // Logf writes one indented step line to the live log, if enabled.
@@ -138,8 +178,24 @@ func Run(ctx context.Context, e *Env, cases []Case, opts Options) []Result {
 		if ctx.Err() != nil {
 			break
 		}
-		if opts.Filter != nil && !opts.Filter.MatchString(c.ID) {
+		if e.Manifest != nil && !e.Manifest.HasCase(c.ID) {
 			continue
+		}
+		if opts.Filter != nil {
+			matched := opts.Filter.MatchString(c.ID)
+			if !matched && e.Manifest != nil {
+				if ep := e.Manifest.FindEndpointForCase(c.ID); ep != nil {
+					matched = opts.Filter.MatchString(ep.API)
+				}
+				if !matched {
+					if api := e.Manifest.FindAPIForCase(c.ID); api != nil {
+						matched = opts.Filter.MatchString(api.ID) || opts.Filter.MatchString(api.V2ID)
+					}
+				}
+			}
+			if !matched {
+				continue
+			}
 		}
 		if opts.Out != nil {
 			fmt.Fprintf(opts.Out, "=== RUN   %s\n", c.ID)

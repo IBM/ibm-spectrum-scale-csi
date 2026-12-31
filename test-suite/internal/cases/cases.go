@@ -16,13 +16,12 @@ import (
 )
 
 // ForAPI returns the cases of one REST API: "gui" (GUI REST API v2) or "scale" (Scale REST API v3).
-// The Scale v3 cases are not written yet, so "scale" returns an error rather than an empty run.
 func ForAPI(api string) ([]runner.Case, error) {
 	switch api {
 	case "gui":
 		return All(), nil
 	case "scale":
-		return nil, fmt.Errorf("the scale API (v3) has no cases yet: add them in internal/cases and manifest/scale-apis.yaml")
+		return ScaleAll(), nil
 	}
 	return nil, fmt.Errorf("unknown api %q", api)
 }
@@ -241,8 +240,11 @@ func poolCases() []runner.Case {
 		simple("pool.list", "fs_not_found", get("/filesystems/csits-nosuch/pools")),
 
 		simple("pool.get", "ok", mk("GET", func(e *runner.Env) (string, any, error) {
-			p, err := need(e, "pool")
-			return fsBase(e) + "/pools/" + url.PathEscape(p), nil, err
+			p, _ := e.State["pool"].(string)
+			if p == "" {
+				p = "system"
+			}
+			return fsBase(e) + "/pools/" + url.PathEscape(p), nil, nil
 		})),
 		simple("pool.get", "not_found", getf(func(e *runner.Env) string { return fsBase(e) + "/pools/" + nosuch(e) })),
 		simple("pool.get", "fs_not_found", get("/filesystems/csits-nosuch/pools/system")),

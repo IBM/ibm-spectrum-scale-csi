@@ -75,13 +75,20 @@ func Resolve(f File, fl Flags, getenv func(string) string) (Settings, error) {
 		return s, err
 	}
 	s.API = api
-	s.URL = s.pick("url", cand{getenv("TS_URL"), "env TS_URL"}, cand{f.GUI.URL, "file"})
-	s.User = s.pick("user", cand{getenv("TS_USER"), "env TS_USER"}, cand{f.GUI.User, "file"})
-	s.Password = s.pick("password", cand{getenv("TS_PASSWORD"), "env TS_PASSWORD"}, cand{f.GUI.Password, "file"})
-	if s.URL == "" || s.User == "" || s.Password == "" {
-		return s, fmt.Errorf("GUI url, user and password are required: set TS_URL, TS_USER, TS_PASSWORD or the gui section of the input file")
+	// The v3 API has its own address and credentials: TS_SCALE_* and the "scale" section of the file.
+	// TS_INSECURE applies to both APIs.
+	conn, prefix, section := f.GUI, "TS_", "gui"
+	if api == APIScale {
+		conn, prefix, section = f.Scale, "TS_SCALE_", "scale"
 	}
-	s.Insecure = s.flagEnvFile("insecure_skip_verify", fl.Insecure, getenv("TS_INSECURE") == "1", "TS_INSECURE", f.GUI.InsecureSkipVerify)
+	s.URL = s.pick("url", cand{getenv(prefix + "URL"), "env " + prefix + "URL"}, cand{conn.URL, "file"})
+	s.User = s.pick("user", cand{getenv(prefix + "USER"), "env " + prefix + "USER"}, cand{conn.User, "file"})
+	s.Password = s.pick("password", cand{getenv(prefix + "PASSWORD"), "env " + prefix + "PASSWORD"}, cand{conn.Password, "file"})
+	if s.URL == "" || s.User == "" || s.Password == "" {
+		return s, fmt.Errorf("%s url, user and password are required: set %sURL, %sUSER, %sPASSWORD or the %s section of the input file",
+			section, prefix, prefix, prefix, section)
+	}
+	s.Insecure = s.flagEnvFile("insecure_skip_verify", fl.Insecure, getenv("TS_INSECURE") == "1", "TS_INSECURE", conn.InsecureSkipVerify)
 
 	s.Filesystem = s.pick("filesystem", cand{fl.Filesystem, "flag"}, cand{getenv("TS_FS"), "env TS_FS"}, cand{f.Filesystem, "file"})
 	if s.Filesystem == "" {

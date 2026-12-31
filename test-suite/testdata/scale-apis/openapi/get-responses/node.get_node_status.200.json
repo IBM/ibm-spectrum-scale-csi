@@ -1,0 +1,25 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/nodes/status",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "nodes_status_detail_list": [
+      {
+        "node_number": "1",
+        "admin_node_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "daemon_node_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "node_status_SType": "NODE_ACTIVE_STATE",
+        "reason": "",
+        "details": {
+          "timezone": "PST",
+          "timezone_offset": "-08:00",
+          "os": "linux",
+          "os_version": "Linux version 5.14.0-570.161.1.el9_6.x86_64 (mockbuild@x86-64-01.build.eng.rdu2.dc.redhat.com) (gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5), GNU ld version 2.35.2-63.el9_6.1) #1 SMP PREEMPT_DYNAMIC Fri Nov 27 01:30:11 EST 2026",
+          "arch": "amd64",
+          "scale_product_version": "6.0.2.0",
+          "scale_product_version_num": "4000"
+        }
+      }
+    ]
+  }
+}

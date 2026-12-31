@@ -1,0 +1,10 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/filesystems/fs1/policy",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "policy_contents": "LyogREVGQVVMVCAqLwovKiBTdG9yZSBkYXRhIGluIHRoZSBmaXJzdCBkYXRhIHBvb2wgb3Igc3lzdGVtIHBvb2wgKi8K",
+    "install_date": "",
+    "policy_version_number": 21
+  }
+}

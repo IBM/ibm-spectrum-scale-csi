@@ -1,0 +1,19 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/health/events/afm_cache_disconnected",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "event": {
+      "event": "afm_cache_disconnected",
+      "event_id": "999803",
+      "description": "The AFM cache fileset is not connected to its home server.",
+      "severity": "WARNING",
+      "cause": "Shows that the connectivity between the AFM Gateway and the mapped home server is lost.",
+      "state": "DEGRADED",
+      "user_action": "The user action is based on the kind of disconnection that exists. Check the settings on both home and cache sites and correct the connectivity issues. The state automatically changes to ACTIVE state after solving the issues.",
+      "event_type": "STATE_CHANGE",
+      "is_resolvable": "No",
+      "has_identifier": "Yes"
+    }
+  }
+}

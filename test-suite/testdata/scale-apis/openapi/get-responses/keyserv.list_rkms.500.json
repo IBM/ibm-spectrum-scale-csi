@@ -1,0 +1,16 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/keyserv/servers/none/rkms",
+  "http_status": 500,
+  "kind": "sync",
+  "response": {
+    "httpcode": 500,
+    "message": "no RKM stanzas found in output",
+    "status": "INTERNAL",
+    "details": [
+      {
+        "@type": "ibm.storage.scaleapi.com/errorpb.v3.RequestId",
+        "id": "f887ea9b-4666-4718-b70a-e2c8eb6d074e"
+      }
+    ]
+  }
+}

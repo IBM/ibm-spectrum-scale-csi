@@ -1,0 +1,16 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/filesystems/fs1/filesets/root/afmcos/stats",
+  "http_status": 400,
+  "kind": "sync",
+  "response": {
+    "httpcode": 400,
+    "message": "stats_type must be either 'upload' or 'download'",
+    "status": "INVALID_ARGUMENT",
+    "details": [
+      {
+        "@type": "ibm.storage.scaleapi.com/errorpb.v3.RequestId",
+        "id": "cfbdfad5-1771-41b4-bf61-8ae4acb4e843"
+      }
+    ]
+  }
+}

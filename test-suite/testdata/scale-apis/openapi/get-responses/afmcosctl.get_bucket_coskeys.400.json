@@ -1,0 +1,16 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/buckets/none/afmcos/getcoskeys",
+  "http_status": 400,
+  "kind": "sync",
+  "response": {
+    "httpcode": 400,
+    "message": "keys are not found for the bucket.",
+    "status": "INVALID_ARGUMENT",
+    "details": [
+      {
+        "@type": "ibm.storage.scaleapi.com/errorpb.v3.RequestId",
+        "id": "207da730-5ca4-4d7f-a92f-29b7788214c8"
+      }
+    ]
+  }
+}

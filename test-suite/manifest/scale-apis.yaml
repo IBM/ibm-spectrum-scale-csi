@@ -1,0 +1,1442 @@
+# Scale REST API v3 contract, one entry per call the CSI driver would need if it moved from the
+# GUI REST API v2 to v3. Read together with manifest/gui-apis.yaml.
+#
+# How it is organised
+#   apis:       one block per API contract. API IDs match gui-apis.yaml so the same --filter works for both.
+#   endpoints:  the v3 calls themselves, id scaleapi-*.
+#
+# Differences to the GUI v2 contract that apply to every scaleapi-* entry
+#   - Success bodies have no status block: the HTTP code is the only success signal.
+#   - Errors are {httpcode, message, status, details[]}. status is a string enum
+#     (NOT_FOUND, ALREADY_EXISTS, INVALID_ARGUMENT, BAD_JSON, UNAUTHENTICATED, FAILED_PRECONDITION).
+#   - Long-running calls return an operation {name, metadata{job_id,status}, done, response|error}.
+#     Poll with GET /operations/{url-encoded name}.
+#   - int64 values are strings, enums are prefixed strings (FILESETSTATUS_LINKED).
+#
+# Note: unauthorized (401) scenarios are intentionally omitted across all endpoints.
+
+version: 1
+api_version: v3
+base_path: /scalemgmt/v3
+
+apis:
+  # ======================= Cluster / info / nodes ===========================
+  - id: cluster.get
+    v2_id: cluster.get
+    csi_functions: [GetClusterId, GetClusterSummary]
+    calls: [scaleapi-cluster.1]
+    params:
+      - {v2: clusterId,   v3: cluster_id,   call: scaleapi-cluster.1, status: changed, note: "JSON number in v2, string of digits in v3; the driver formats it with %v and compares it with the clusterID in the configmap"}
+      - {v2: clusterName, v3: cluster_name, call: scaleapi-cluster.1, status: ok}
+    notes:
+      - "The driver reads only clusterId (GetClusterId) and clusterName (GetClusterSummary). Other v2 summary fields (primaryServer, secondaryServer, rcpPath, rshPath, uidDomain, repositoryType) are never read, so they are not checked. On v3 primary_server and secondary_server are empty anyway."
+      - "v2 returned cluster.clusterSummary.*; v3 returns clusters[0].*."
+
+  - id: config.get
+    v2_id: config.get
+    csi_functions: [GetTimeZoneOffset]
+    calls: [scaleapi-config.1]
+    params:
+      - {v2: timeZoneOffset, v3: "nodes_status_detail_list[].details.timezone_offset", call: scaleapi-config.1, status: changed, note: "v3 reports the offset per node in /nodes/status, not in /config/cluster"}
+    notes:
+      - "v2 returned config.clusterConfig.timeZoneOffset ('-08:00'); v3 /config/cluster has no time zone. v3 returns it per node in GET /nodes/status as details.timezone_offset ('-08:00') and details.timezone ('PST')."
+
+  - id: info.get
+    v2_id: info.get
+    csi_functions: [GetScaleVersion, IsSnapshotSupported]
+    calls: [scaleapi-info.1, scaleapi-info.2]
+    params:
+      - {v2: info.serverVersion, v3: version, call: scaleapi-info.1, status: changed, note: "v2 \"6.0.2-0\", v3 \"6.0.2.0\"; the driver splits on '.' and needs at least 3 parts (V.R.M), v3 gives them cleanly"}
+      - {v2: info.paths.snapCopyOp, v3: xcp_operations, call: scaleapi-info.2, status: changed, note: "v2 lists the snapshotCopy URL in info.paths when snapshot copy exists; v3 has GET /xcp (200 with xcp_operations) when xcp exists"}
+    notes:
+      - "GetScaleVersion reads only the version string. IsSnapshotSupported only needs to know whether the copy API exists: v2 checked info.paths, v3 answers GET /xcp."
+
+  - id: nodes.list_gateway
+    v2_id: nodes.list_gateway
+    csi_functions: [GetGatewayNode, ListGatewayNodes]
+    calls: [scaleapi-nodes.1]
+    params:
+      - {v2: "nodes[].adminNodeName",    v3: "clusters[0].nodes[].admin_node_name",     call: scaleapi-nodes.1, status: changed}
+      - {v2: "nodes[].roles.gatewayNode", v3: "clusters[0].nodes[].node_designations", call: scaleapi-nodes.1, status: changed, note: "a gateway node has \"gateway\" in node_designations"}
+    notes:
+      - "v3 /clusters returns nodes[] with node_designations array containing 'gateway'."
+
+  - id: nodeclass.get
+    v2_id: nodeclass.get
+    csi_functions: [IsValidNodeclass]
+    calls: [scaleapi-nodeclass.1]
+    params:
+      - {v2: nodeclassName, v3: name, call: scaleapi-nodeclass.1, status: changed, note: "the driver only needs 'exists or not'; the name is checked to prove the right object came back"}
+    notes:
+      - "v2 returns 400 'Invalid value in nodeclassName' for a missing nodeclass (the driver turns that into false); v3 returns 404 NOT_FOUND."
+
+  - id: node.health_states
+    v2_id: node.health_states
+    csi_functions: [IsNodeComponentHealthy]
+    calls: [scaleapi-node-health.1]
+    params:
+      - {v2: "states[].component",  v3: "node_health.states[].component",   call: scaleapi-node-health.1, status: changed, note: "the driver asks for component=GPFS"}
+      - {v2: "states[].entityType", v3: "node_health.states[].entity_type", call: scaleapi-node-health.1, status: changed, note: "the driver asks for entityType=NODE"}
+      - {v2: "states[].state",      v3: "node_health.states[].status",      call: scaleapi-node-health.1, status: changed, note: "the driver asks for state=HEALTHY"}
+    notes:
+      - "v2 filtered on the server (filter=state=HEALTHY,entityType=NODE,component=GPFS) and the driver treated an empty list as unhealthy. v3 has no filter: GET /health/node?node_name=<node> returns every state of that node, so the caller filters on component, entity_type and status."
+
+  - id: job.get
+    v2_id: job.get
+    csi_functions: [WaitForJobCompletion, WaitForJobCompletionWithResp, AsyncJobCompletion]
+    calls: [scaleapi-job.1]
+    params:
+      - {v2: "jobs[0].jobId",  v3: name,            call: scaleapi-job.1, status: changed, note: "v3 operation name is a string (base64), not a number"}
+      - {v2: "jobs[0].status", v3: metadata.status, call: scaleapi-job.1, status: changed, note: "COMPLETED/FAILED in v2; DONE/FAILED in v3, and done: true when finished"}
+      - {v2: "jobs[0].result.stderr", v3: error.message, call: scaleapi-job.1, status: changed, note: "a failed operation is HTTP 200 with error{httpcode,status,message}"}
+    notes:
+      - "v2 polled /jobs/{id}; v3 polls /operations/{url-encoded name} until done: true."
+
+  # ============================== Filesystems ===============================
+  - id: filesystem.list
+    v2_id: filesystem.list
+    csi_functions: [ListFilesystems]
+    calls: [scaleapi-fs.1]
+    params:
+      - {v2: "filesystems[].name",             v3: "filesystems[].name",                 call: scaleapi-fs.1, status: ok}
+      - {v2: "filesystems[].mount.mountPoint", v3: "filesystems[].default_mount_point", call: scaleapi-fs.1, status: changed, note: "v2 returned only the names unless ?fields=:all: was sent, so the driver's mount point map was empty; v3 always returns default_mount_point"}
+    notes:
+      - "The driver builds a map filesystem name -> mount point from this list."
+
+  - id: filesystem.get
+    v2_id: filesystem.get
+    csi_functions: [GetFilesystemMountDetails, IsFilesystemMountedOnGUINode, GetFilesystemMountpoint, GetFilesystemDetails, GetFsUid]
+    calls: [scaleapi-fs.2, scaleapi-fs.7]
+    params:
+      - {v2: name,                         v3: name,                call: scaleapi-fs.2, status: ok}
+      - {v2: uuid,                         v3: uid,                 call: scaleapi-fs.2, status: changed, note: "same value, e.g. E2710B0A:6B2156CF"}
+      - {v2: mount.mountPoint,             v3: default_mount_point, call: scaleapi-fs.2, status: changed}
+      - {v2: block.blockSize,              v3: block_size,          call: scaleapi-fs.2, status: ok,      note: "number in both"}
+      - {v2: quota.quotasEnforced,         v3: quotas_enforced,     call: scaleapi-fs.2, status: ok,      note: "\"user;group;fileset\" in both"}
+      - {v2: quota.filesetdfEnabled,       v3: filesetdf_enabled,   call: scaleapi-fs.2, status: changed, note: "boolean in v2, string YES/NO in v3"}
+      - {v2: mount.remoteDeviceName,       v3: "cluster + ':' + name", call: scaleapi-fs.2, status: changed, note: "v2 'remotespectrumscale.ibm.com:fs1' equals v3 cluster + ':' + name"}
+      - {v2: mount.status,                 v3: mounted,             call: scaleapi-fs.7, status: changed, note: "v2 'mounted' / 'not mounted'; v3 GET /filesystems/{fs}:mount returns a boolean"}
+      - {v2: mount.nodesMountedReadWrite,  v3: "mounts[].node_name", call: scaleapi-fs.7, status: changed, note: "v3 lists every mount; keep mount_mode RW_MOUNT"}
+      - {v2: type,                         v3: "",                  call: scaleapi-fs.2, status: gap, note: "v2 type 'local'/'remote' has no v3 field. v3 has 'cluster' (the owning cluster); compare it with the local cluster name"}
+    notes:
+      - "v2 returned everything under filesystems[0]; v3 splits it: GET /filesystems/{fs} for the definition and GET /filesystems/{fs}:mount for the mount state."
+      - "A missing filesystem: v2 400 'Invalid value in filesystemName'; v3 404 NOT_FOUND (the :mount call says the filesystem is not registered in the cluster)."
+
+  - id: filesystem.get_by_uuid
+    v2_id: filesystem.get_by_uuid
+    csi_functions: [GetFilesystemName]
+    calls: [scaleapi-fs.3]
+    params:
+      - {v2: uuid, v3: uid,  call: scaleapi-fs.3, status: changed, note: "v2 GET /filesystems?filter=uuid=X; v3 has no filter, list all and match filesystems[].uid"}
+      - {v2: name, v3: name, call: scaleapi-fs.3, status: ok}
+    notes:
+      - "The driver returns the name of the filesystem whose uuid matches."
+
+  - id: pool.list
+    v2_id: pool.list
+    csi_functions: [GetFirstDataTier]
+    calls: [scaleapi-pool.1]
+    params:
+      - {v2: storagePool,     v3: storage_pools, call: scaleapi-pool.1, status: changed, note: "storagePool array in v2, storage_pools in v3"}
+      - {v2: storagePoolName, v3: name,          call: scaleapi-pool.1, status: changed, note: "storagePoolName in v2, name in v3"}
+      - {v2: filesystemName,  v3: filesystem,    call: scaleapi-pool.1, status: changed, note: "filesystemName in v2, filesystem in v3"}
+    notes:
+      - "v2 returned storagePool[].storagePoolName; v3 returns storage_pools[].name."
+
+  - id: pool.get
+    v2_id: pool.get
+    csi_functions: [DoesTierExist, GetTierInfoFromName]
+    calls: [scaleapi-pool.2]
+    params:
+      - {v2: storagePoolName, v3: name,       call: scaleapi-pool.2, status: changed, note: "storagePoolName in v2, name in v3"}
+      - {v2: totalDataInKB,   v3: total_data, call: scaleapi-pool.2, status: changed, note: "totalDataInKB in v2 (int64, KiB); total_data in v3 is a uint64 string in BYTES. GetFirstDataTier only tests > 0"}
+    notes:
+      - "v2 returned storagePool[0].totalDataInKB as an integer; v3 returns total_data (bytes, uint64 string) directly on the pool object. The driver does not read free_data."
+
+  # =============================== Filesets =================================
+  - id: fileset.create
+    v2_id: fileset.create
+    csi_functions: [CreateFileset]
+    calls: [scaleapi-1.1, scaleapi-1.2, scaleapi-1.3, scaleapi-1.4]
+    params:
+      - {v2: filesetName,   v3: name,                    call: scaleapi-1.1, status: changed, note: "v2 filesetName"}
+      - {v2: comment,       v3: comment,                 call: scaleapi-1.1, status: ok}
+      - {v2: inodeSpace,    v3: inode_space_designation, call: scaleapi-1.1, status: changed, note: "\"new\" and \"root\" work; a parent fileset name works."}
+      - {v2: maxNumInodes,  v3: max_inodes,              call: scaleapi-1.1, status: ok,      note: "string both ways; rounded up by Scale"}
+      - {v2: allocInodes,   v3: alloc_inodes,            call: scaleapi-1.1, status: ok,      note: "string; rounded up"}
+      - {v2: path,          v3: path,                    call: scaleapi-1.1, status: changed, note: "linked in the same call"}
+      - {v2: owner,         v3: uid,                     call: scaleapi-1.1, status: changed, note: "owner split into uid and gid"}
+      - {v2: owner,         v3: gid,                     call: scaleapi-1.1, status: changed, note: "integer or string"}
+      - {v2: permissions,   v3: permissions,             call: scaleapi-1.1, status: changed, note: "string e.g. 0777"}
+      - {v2: afmMode,       v3: afm_parameters.afmMode,  call: scaleapi-1.1, status: changed, note: "\"ro\" reads back as \"read-only\""}
+      - {v2: afmTarget,     v3: afm_parameters.afmTarget, call: scaleapi-1.1, status: changed, note: "server adds port"}
+
+  - id: fileset.get
+    v2_id: fileset.get
+    csi_functions: [CheckIfFilesetExist, GetFileSetResponseFromName, GetFileSetUid, ListFileset, IsFilesetLinked]
+    calls: [scaleapi-fset.1]
+    params:
+      - {v2: "config.filesetName", v3: "name", call: scaleapi-fset.1, status: changed}
+      - {v2: "config.id", v3: "id", call: scaleapi-fset.1, status: changed}
+      - {v2: "config.path", v3: "path", call: scaleapi-fset.1, status: changed, note: "not linked is \"--\" in both"}
+      - {v2: "config.status", v3: "status", call: scaleapi-fset.1, status: changed, note: "Linked / Unlinked in v2; FILESETSTATUS_LINKED / FILESETSTATUS_UNLINKED in v3"}
+      - {v2: "config.inodeSpace", v3: "inode_space", call: scaleapi-fset.1, status: changed, note: "needs view=LONG"}
+      - {v2: "config.isInodeSpaceOwner", v3: "is_inode_space_owner", call: scaleapi-fset.1, status: changed, note: "needs view=LONG"}
+      - {v2: "config.maxNumInodes", v3: "max_inodes", call: scaleapi-fset.1, status: changed, note: "string in v3, rounded up by Scale"}
+      - {v2: "config.comment", v3: "comment", call: scaleapi-fset.1, status: ok}
+    notes:
+      - "The default v3 view is sparse: the driver has to ask for view=LONG."
+      - "A missing fileset: v2 HTTP 400 Invalid value in filesetName; v3 HTTP 404 NOT_FOUND."
+
+  - id: fileset.update
+    v2_id: fileset.update
+    csi_functions: [UpdateFileset]
+    calls: [scaleapi-fset.2]
+    params:
+      - {v2: "maxNumInodes", v3: "max_inodes", call: scaleapi-fset.2, status: changed}
+      - {v2: "comment", v3: "comment", call: scaleapi-fset.2, status: ok}
+    notes:
+      - "v2 was PUT and returned a job; v3 is PATCH and returns an operation that is DONE at once."
+      - "A missing fileset is an operation FAILED with 404 NOT_FOUND (HTTP 200)."
+
+  - id: fileset.delete
+    v2_id: fileset.delete
+    csi_functions: [DeleteFileset]
+    calls: [scaleapi-fset.3]
+    params:
+      - {v2: "force_unlink=false", v3: "unlink first, then ?force=true", call: scaleapi-fset.3, status: changed, note: "v2 unlinked and deleted in one job; v3 fails with FAILED_PRECONDITION on a linked fileset"}
+    notes:
+      - "v3 force=true means delete although the fileset holds user files; it does not unlink."
+      - "A missing fileset: v2 HTTP 400 Invalid value in fsetName; v3 operation FAILED 404 NOT_FOUND, which the driver has to treat as success."
+
+  - id: fileset.list
+    v2_id: fileset.list
+    csi_functions: [ListCSIIndependentFilesets, GetFilesetsInodeSpace, CheckFilesetWithAFMTarget, GetFileSetResponseFromId, GetFileSetNameFromId]
+    calls: [scaleapi-fset.4]
+    params:
+      - {v2: "filesets[]", v3: "response.filesets[]", call: scaleapi-fset.4, status: changed, note: "v3 wraps the list in an operation"}
+      - {v2: "filter=...", v3: "", call: scaleapi-fset.4, status: gap, note: "v3 has no filter parameter; filter on the client"}
+    notes:
+      - "Page with page_size and page_token (response.next_page_token)."
+
+  - id: fileset.list_csi_independent
+    v2_id: fileset.list_csi_independent
+    csi_functions: [ListCSIIndependentFilesets]
+    calls: [scaleapi-fset.4]
+    params:
+      - {v2: "filter=isInodeSpaceOwner=true,comment=...", v3: "is_inode_space_owner, comment", call: scaleapi-fset.4, status: changed, note: "client side filter on the list"}
+
+  - id: fileset.list_by_inodespace
+    v2_id: fileset.list_by_inodespace
+    csi_functions: [GetFilesetsInodeSpace]
+    calls: [scaleapi-fset.4]
+    params:
+      - {v2: "config.inodeSpace", v3: "inode_space", call: scaleapi-fset.4, status: changed, note: "client side filter"}
+
+  - id: fileset.list_afm
+    v2_id: fileset.list_afm
+    csi_functions: [CheckFilesetWithAFMTarget]
+    calls: [scaleapi-fset.4]
+    params:
+      - {v2: "afm.afmTarget", v3: "afm_parameters.afmTarget", call: scaleapi-fset.4, status: changed, note: "view=AFM; the plain fileset GET does not return afm_parameters"}
+
+  - id: fileset.get_by_id
+    v2_id: fileset.get_by_id
+    csi_functions: [GetFileSetResponseFromId, GetFileSetNameFromId]
+    calls: [scaleapi-fset.4]
+    params:
+      - {v2: "config.id", v3: "id", call: scaleapi-fset.4, status: changed, note: "client side filter on the list"}
+      - {v2: "config.filesetName", v3: "name", call: scaleapi-fset.4, status: changed}
+
+  - id: fileset.link
+    v2_id: fileset.link
+    csi_functions: [LinkFileset]
+    calls: [scaleapi-fset.5]
+    params:
+      - {v2: "path", v3: "junction_path", call: scaleapi-fset.5, status: changed, note: "v2 field path is HTTP 400 BAD_JSON in v3"}
+    notes:
+      - "v3 returns the Fileset itself (not an operation) and linking an already linked fileset succeeds; v2 failed the job."
+      - "A missing fileset: HTTP 404 NOT_FOUND."
+
+  - id: fileset.unlink
+    v2_id: fileset.unlink
+    csi_functions: [UnlinkFileset]
+    calls: [scaleapi-fset.6]
+    params:
+      - {v2: "DELETE .../link?force=True", v3: "POST :unlink {force}", call: scaleapi-fset.6, status: changed}
+    notes:
+      - "Unlinking an unlinked fileset succeeds in v3; v2 failed the job."
+      - "Unlink with force=true when files are still open."
+
+  - id: fileset.create_cos
+    v2_id: fileset.create_cos
+    csi_functions: [CreateS3CacheFileset]
+    calls: [scaleapi-afm.6]
+    params:
+      - {v2: "filesetName", v3: "path {name}", call: scaleapi-afm.6, status: changed, note: "v3 PUT .../filesets/{name}/afmcos/configure creates the fileset"}
+      - {v2: "endpoint", v3: "endpoint", call: scaleapi-afm.6, status: ok, note: "http://<export map name>:<port>"}
+      - {v2: "bucket", v3: "bucket", call: scaleapi-afm.6, status: ok}
+      - {v2: "mode", v3: "mode", call: scaleapi-afm.6, status: ok}
+      - {v2: "useObjectFs", v3: "object_fs", call: scaleapi-afm.6, status: changed}
+      - {v2: "makeActive", v3: "makeactive", call: scaleapi-afm.6, status: changed, note: "without it the cache stays Inactive"}
+      - {v2: "verifyKeys", v3: "", call: scaleapi-afm.6, status: gap, note: "v3 fails with bucket not accessible; leave it out"}
+      - {v2: "tmpDir", v3: "", call: scaleapi-afm.6, status: gap, note: "v3 fails with tslspolicy failed; leave it out"}
+    notes:
+      - "A failed configure leaves the fileset behind (linked, Inactive); the suite removes it."
+
+  # ================================ Quotas ==================================
+  - id: quota.set
+    v2_id: quota.set
+    csi_functions: [SetFilesetQuota]
+    calls: [scaleapi-quota.1]
+    params:
+      - {v2: "quotaType=fileset", v3: "type=QUOTA_TYPE_FILESET", call: scaleapi-quota.1, status: changed}
+      - {v2: "objectName", v3: "name", call: scaleapi-quota.1, status: changed}
+      - {v2: "blockHardLimit", v3: "block_hard_limit_bytes", call: scaleapi-quota.1, status: changed, note: "v2 string with unit (2097152K); v3 integer string in bytes, units are HTTP 400 BAD_JSON"}
+      - {v2: "blockSoftLimit", v3: "block_soft_limit_bytes", call: scaleapi-quota.1, status: changed, note: "bytes"}
+    notes:
+      - "v2 was POST with operationType=setQuota; v3 is PUT and returns an operation that is DONE at once."
+
+  - id: quota.list
+    v2_id: quota.list
+    csi_functions: [CheckIfFSQuotaEnabled]
+    calls: [scaleapi-quota.2]
+    params:
+      - {v2: "quotas[]", v3: "response.quotas[]", call: scaleapi-quota.2, status: changed}
+    notes:
+      - "The driver only needs a 200 answer to know that quotas are enabled."
+
+  - id: quota.get_for_fileset
+    v2_id: quota.get_for_fileset
+    csi_functions: [GetFilesetQuotaDetails, ListFilesetQuota]
+    calls: [scaleapi-quota.3]
+    params:
+      - {v2: "filter=objectName=<fileset>", v3: "filter=name=<fileset>", call: scaleapi-quota.3, status: changed, note: "on GET /filesystems/{fs}/quotas; /filesets/{f}/quotas is for user and group quotas and fails on fs1"}
+      - {v2: "blockLimit (KiB)", v3: "block_hard_limit_bytes", call: scaleapi-quota.3, status: changed, note: "bytes string; the driver converts to <n>K"}
+      - {v2: "blockQuota (KiB)", v3: "block_soft_limit_bytes", call: scaleapi-quota.3, status: changed, note: "bytes string"}
+      - {v2: "quotas: []", v3: "entry_type INITIAL, limits \"0\"", call: scaleapi-quota.3, status: changed, note: "no quota set is an entry with limit 0, not an empty list"}
+    notes:
+      - "The filter also matches user and group entries of the same name: keep type QUOTA_TYPE_FILESET."
+
+  # ========================= Directories / symlinks =========================
+  - id: directory.create
+    v2_id: directory.create
+    csi_functions: [MakeDirectory, MakeDirectoryV2]
+    calls: [scaleapi-dir.3]
+    params:
+      - {v2: "uid, gid (string)", v3: "uid, gid (integer)", call: scaleapi-dir.3, status: changed}
+      - {v2: "permissions (octal string)", v3: "permissions (decimal integer)", call: scaleapi-dir.3, status: changed, note: "0..511"}
+      - {v2: "parents (always mkdir -p)", v3: "recursive", call: scaleapi-dir.3, status: changed, note: "v3 needs recursive=true"}
+    notes:
+      - "v2 returned a job; v3 is synchronous (HTTP 201 with dir_path). The path is relative to the filesystem mount point, with / as %2F."
+
+  - id: directory.stat
+    v2_id: directory.stat
+    csi_functions: [StatDirectory, CheckIfFileDirPresent]
+    calls: [scaleapi-dir.1]
+    params:
+      - {v2: "free text of stat in job result", v3: "dirpath, uid, gid, mode", call: scaleapi-dir.1, status: changed, note: "structured; mode & 0777 is the permission"}
+    notes:
+      - "A missing path: v3 HTTP 404 NOT_FOUND."
+
+  - id: directory.delete
+    v2_id: directory.delete
+    csi_functions: [DeleteDirectory]
+    calls: [scaleapi-dir.4]
+    params:
+      - {v2: "safe=True / no flag", v3: "force", call: scaleapi-dir.4, status: changed, note: "no force removes only an empty directory; force=true is recursive"}
+    notes:
+      - "v2 returned a job; v3 is synchronous."
+
+  - id: directory.list
+    v2_id: directory.list
+    csi_functions: [MakeDirectory, MakeDirectoryV2, DeleteDirectory]
+    calls: [scaleapi-dir.2]
+    params:
+      - {v2: "directory listing", v3: "contents[].name", call: scaleapi-dir.2, status: changed}
+
+  - id: owner.get
+    v2_id: owner.get
+    csi_functions: [CheckIfFileDirPresent]
+    calls: [scaleapi-dir.1]
+    params:
+      - {v2: "owner.uid, owner.gid", v3: "uid, gid", call: scaleapi-dir.1, status: changed, note: "taken from the directory stat"}
+    notes:
+      - "v2 answered a missing path with HTTP 400 File not found; v3 stat answers 404 NOT_FOUND."
+
+  # ====================== Snapshots / copy / clone ==========================
+  - id: snapshot.create
+    v2_id: snapshot.create
+    csi_functions: [CreateSnapshot]
+    calls: [scaleapi-snap.4]
+    params:
+      - {v2: "snapshotName", v3: "name", call: scaleapi-snap.4, status: changed, note: "snapshotName and snapshot_name are HTTP 400 BAD_JSON"}
+    notes:
+      - "The v3 answer is an operation that is DONE at once; id and create_time come from a later GET."
+
+  - id: snapshot.list
+    v2_id: snapshot.list
+    csi_functions: [ListFilesetSnapshots, GetLatestFilesetSnapshots]
+    calls: [scaleapi-snap.1]
+    params:
+      - {v2: "snapshots[].snapshotName", v3: "response.snapshots[].name", call: scaleapi-snap.1, status: changed}
+      - {v2: "snapshots[].snapID", v3: "response.snapshots[].id", call: scaleapi-snap.1, status: changed}
+      - {v2: "snapshots[].status", v3: "response.snapshots[].status", call: scaleapi-snap.1, status: changed, note: "Valid / SNAPSHOTSTATUS_VALID"}
+      - {v2: "snapshots[].created", v3: "response.snapshots[].create_time", call: scaleapi-snap.1, status: changed, note: "v2 cluster local time; v3 UTC RFC3339"}
+
+  - id: snapshot.get
+    v2_id: snapshot.get
+    csi_functions: [CheckIfSnapshotExist, GetSnapshotCreateTimestamp, GetSnapshotUid]
+    calls: [scaleapi-snap.2]
+    params:
+      - {v2: "snapshots[0].snapshotName", v3: "response.name", call: scaleapi-snap.2, status: changed}
+      - {v2: "snapshots[0].snapID", v3: "response.id", call: scaleapi-snap.2, status: changed}
+      - {v2: "snapshots[0].created", v3: "response.create_time", call: scaleapi-snap.2, status: changed, note: "UTC RFC3339"}
+    notes:
+      - "A missing snapshot is an operation FAILED 404 NOT_FOUND (HTTP 200)."
+
+  - id: snapshot.latest
+    v2_id: snapshot.latest
+    csi_functions: [GetLatestFilesetSnapshots]
+    calls: [scaleapi-snap.1]
+    params:
+      - {v2: "GET .../snapshots/latest", v3: "", call: scaleapi-snap.1, status: gap, note: "v3 has no latest endpoint; list and pick the newest create_time"}
+
+  - id: snapshot.delete
+    v2_id: snapshot.delete
+    csi_functions: [DeleteSnapshot]
+    calls: [scaleapi-snap.3]
+    params:
+      - {v2: "DELETE .../snapshots/{name}", v3: "DELETE .../snapshots/{name}", call: scaleapi-snap.3, status: ok, note: "operation DONE at once"}
+    notes:
+      - "Deleting a missing snapshot is an operation FAILED 500 INTERNAL (delete snapshot err 2), not 404."
+
+  - id: directory.copy
+    v2_id: copy.directory_path
+    csi_functions: [CopyFilesetPath, CopyDirectoryPath, CopyFsetSnapshotPath]
+    calls: [scaleapi-copy.1]
+    params:
+      - {v2: "targetPath", v3: "target", call: scaleapi-copy.1, status: changed, note: "targetPath is HTTP 400 BAD_JSON; both paths absolute"}
+      - {v2: "sourcePath (in the URL)", v3: "source", call: scaleapi-copy.1, status: changed}
+      - {v2: "snapshot (in the URL)", v3: "snapshot_device, snapshot_fileset_name, snapshot_name", call: scaleapi-copy.1, status: changed, note: "source is then relative to the snapshot"}
+      - {v2: "nodeclassName", v3: "nodes", call: scaleapi-copy.1, status: changed, note: "list of node names"}
+    notes:
+      - "Every v3 copy failure is 409 ABORTED with the raw mmxcp text; match on the text."
+      - "No clone flag in v3: a copy from the snapshot path is a full copy."
+
+  # ================================ AFM / COS ===============================
+  - id: bucket_keys.set
+    v2_id: bucket_keys.set
+    csi_functions: [SetBucketKeys]
+    calls: [scaleapi-afm.4]
+    params:
+      - {v2: "bucket", v3: "path {bucket}", call: scaleapi-afm.4, status: changed}
+      - {v2: "accessKey", v3: "bucket_accesskey", call: scaleapi-afm.4, status: changed}
+      - {v2: "secretKey", v3: "bucket_secretkey", call: scaleapi-afm.4, status: changed}
+      - {v2: "server", v3: "bucket_exportmap", call: scaleapi-afm.4, status: changed, note: "the export map name"}
+    notes:
+      - "v2 was PUT /bucket/keys; v3 is PUT /buckets/{bucket}/afmcos/setcoskeys and synchronous."
+
+  - id: bucket_keys.delete
+    v2_id: bucket_keys.delete
+    csi_functions: [DeleteBucketKeys]
+    calls: [scaleapi-afm.5]
+    params:
+      - {v2: "keys/{bucket:map}", v3: "path {bucket} + ?bucket_exportmap={map}", call: scaleapi-afm.5, status: changed, note: "the driver has to split bucket:map"}
+    notes:
+      - "Without bucket_exportmap v3 answers 400 INVALID_ARGUMENT; deleting missing keys is the same 400, treat it as success."
+  - id: afm_mapping.create
+    v2_id: afm_mapping.create
+    csi_functions: [CreateCacheVolumeNodeMapping]
+    calls: [scaleapi-afm.1]
+    params:
+      - {v2: "mapName", v3: "config.name", call: scaleapi-afm.1, status: changed}
+      - {v2: "exportMap", v3: "config.export_map", call: scaleapi-afm.1, status: changed}
+      - {v2: "noServerResolution", v3: "", call: scaleapi-afm.1, status: gap, note: "not needed in v3"}
+    notes:
+      - "v3 is synchronous and echoes name and export_map."
+
+  - id: afm_mapping.delete
+    v2_id: afm_mapping.delete
+    csi_functions: [DeleteCacheVolumeNodeMapping]
+    calls: [scaleapi-afm.2]
+    params:
+      - {v2: "DELETE /nodes/afm/mapping/{name}", v3: "DELETE /afmmappings/{name}", call: scaleapi-afm.2, status: changed}
+    notes:
+      - "A missing map: v3 HTTP 404 NOT_FOUND."
+
+  - id: afmctl.state
+    v2_id: afmctl.state
+    csi_functions: [CheckFilesetWithAFMTarget]
+    calls: [scaleapi-afm.3]
+    params:
+      - {v2: "afm.cacheState", v3: "response.fileset.cache_state", call: scaleapi-afm.3, status: changed, note: "operation wrapper"}
+      - {v2: "afm.afmTarget", v3: "response.fileset.fileset_target", call: scaleapi-afm.3, status: changed}
+    notes:
+      - "A fileset that is not AFM: operation FAILED 400 INVALID_ARGUMENT afmTarget is not mapped."
+
+
+endpoints:
+  # ======================= Cluster / info / nodes ===========================
+  - id: scaleapi-cluster.1
+    api: cluster.get
+    title: get cluster summary and ID
+    method: GET
+    path: /clusters
+    csi_functions: [GetClusterId, GetClusterSummary]
+    async: false
+    response_fields:
+      - {path: "clusters[0].cluster_id", type: string, required: true, pattern: '^[0-9]+$'}
+      - {path: "clusters[0].cluster_name", type: string, required: true}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+
+  - id: scaleapi-config.1
+    api: config.get
+    title: get node status for time zone offset
+    method: GET
+    path: /nodes/status
+    csi_functions: [GetTimeZoneOffset]
+    async: false
+    response_fields:
+      - {path: "nodes_status_detail_list[0].details.timezone_offset", type: string, required: true, pattern: '^(Z|[+-](0[0-9]|1[0-9]|2[0-3]):[0-5][0-9])$'}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+
+  - id: scaleapi-info.1
+    api: info.get
+    title: get server version
+    method: GET
+    path: /version
+    csi_functions: [GetScaleVersion]
+    async: false
+    response_fields:
+      - {path: "version", type: string, required: true, pattern: '^[0-9]+\.[0-9]+\.[0-9]+'}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+
+  - id: scaleapi-info.2
+    api: info.get
+    title: check that the copy (xcp) API exists
+    method: GET
+    path: /xcp
+    csi_functions: [IsSnapshotSupported]
+    async: false
+    response_fields:
+      - {path: "xcp_operations", type: array, required: true}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+
+  - id: scaleapi-nodes.1
+    api: nodes.list_gateway
+    title: list gateway nodes
+    method: GET
+    path: /clusters
+    csi_functions: [GetGatewayNode, ListGatewayNodes]
+    async: false
+    response_fields:
+      - {path: "clusters[0].nodes", type: array, required: true}
+      - {path: "clusters[0].nodes[].admin_node_name", type: string, required: true}
+      - {path: "clusters[0].nodes[].node_designations", type: array, required: true}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+
+  - id: scaleapi-nodeclass.1
+    api: nodeclass.get
+    title: get node class
+    method: GET
+    path: /nodeclasses/{nodeclass}
+    csi_functions: [IsValidNodeclass]
+    async: false
+    response_fields:
+      - {path: "name", type: string, required: true}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+      - name: not_found
+        http: 404
+        kind: error
+        where: status
+        match: NOT_FOUND
+        expect: {httpcode: 404, status: NOT_FOUND}
+
+  - id: scaleapi-node-health.1
+    api: node.health_states
+    title: get node health states
+    method: GET
+    path: /health/node?node_name={node}
+    csi_functions: [IsNodeComponentHealthy]
+    async: false
+    response_fields:
+      - {path: "node_health.states", type: array, required: true}
+      - {path: "node_health.states[].component", type: string, required: true}
+      - {path: "node_health.states[].entity_type", type: string, required: true}
+      - {path: "node_health.states[].status", type: string, required: true}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+
+  - id: scaleapi-job.1
+    api: job.get
+    title: poll long running operation
+    method: GET
+    path: /operations/{id}
+    csi_functions: [WaitForJobCompletion, WaitForJobCompletionWithResp, AsyncJobCompletion]
+    async: false
+    response_fields:
+      - {path: "name", type: string, required: true}
+      - {path: "metadata.status", type: string, required: true, pattern: "^(RUNNING|DONE|FAILED)$"}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+      - name: failed
+        http: 200
+        kind: async_failed
+        where: error.status
+        match: ALREADY_EXISTS
+        expect: {done: true, metadata.status: FAILED, error.httpcode: 409, error.status: ALREADY_EXISTS}
+
+  # ============================== Filesystems ===============================
+  - id: scaleapi-fs.1
+    api: filesystem.list
+    title: list filesystems
+    method: GET
+    path: /filesystems
+    csi_functions: [ListFilesystems]
+    async: false
+    response_fields:
+      - {path: "filesystems", type: array, required: true}
+      - {path: "filesystems[].name", type: string, required: true}
+      - {path: "filesystems[].default_mount_point", type: string, required: true}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+
+  - id: scaleapi-fs.2
+    api: filesystem.get
+    title: get filesystem details
+    method: GET
+    path: /filesystems/{fs}
+    csi_functions: [GetFilesystemMountDetails, GetFilesystemMountpoint, GetFilesystemDetails, GetFsUid]
+    async: false
+    response_fields:
+      - {path: "name", type: string, required: true}
+      - {path: "uid", type: string, required: true}
+      - {path: "default_mount_point", type: string, required: true}
+      - {path: "block_size", type: integer, required: true}
+      - {path: "quotas_enforced", type: string, required: true}
+      - {path: "filesetdf_enabled", type: string, required: true}
+      - {path: "cluster", type: string, required: true}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+      - name: not_found
+        http: 404
+        kind: error
+        where: status
+        match: NOT_FOUND
+        expect: {httpcode: 404, status: NOT_FOUND}
+
+  - id: scaleapi-fs.3
+    api: filesystem.get_by_uuid
+    title: get filesystem by uuid
+    method: GET
+    path: /filesystems
+    csi_functions: [GetFilesystemName]
+    async: false
+    response_fields:
+      - {path: "filesystems", type: array, required: true}
+      - {path: "filesystems[].name", type: string, required: true}
+      - {path: "filesystems[].uid", type: string, required: true}
+    scenarios:
+      - name: match
+        http: 200
+        kind: success
+
+  - id: scaleapi-fs.7
+    api: filesystem.get
+    title: get filesystem mount state
+    method: GET
+    path: /filesystems/{fs}:mount
+    csi_functions: [GetFilesystemMountDetails, IsFilesystemMountedOnGUINode]
+    async: false
+    response_fields:
+      - {path: "mounted", type: boolean, required: true}
+      - {path: "mounts", type: array, required: true}
+      - {path: "mounts[].node_name", type: string, required: true}
+      - {path: "mounts[].mount_mode", type: string, required: true}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+      - name: not_found
+        http: 404
+        kind: error
+        where: status
+        match: NOT_FOUND
+        expect: {httpcode: 404, status: NOT_FOUND}
+
+  - id: scaleapi-pool.1
+    api: pool.list
+    title: list storage pools
+    method: GET
+    path: /filesystems/{fs}/storagepools
+    csi_functions: [GetFirstDataTier]
+    async: false
+    response_fields:
+      - {path: "storage_pools", type: array, required: true}
+      - {path: "storage_pools[].name", type: string, required: true}
+      - {path: "storage_pools[].filesystem", type: string, required: true}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+      - name: fs_not_found
+        http: 404
+        kind: error
+        where: status
+        match: NOT_FOUND
+        expect: {httpcode: 404, status: NOT_FOUND}
+
+  - id: scaleapi-pool.2
+    api: pool.get
+    title: get storage pool
+    method: GET
+    path: /filesystems/{fs}/storagepools/{pool}
+    csi_functions: [DoesTierExist, GetTierInfoFromName]
+    async: false
+    response_fields:
+      - {path: "name", type: string, required: true}
+      - {path: "total_data", type: string, required: true, pattern: '^[0-9]+$'}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+      - name: not_found
+        http: 404
+        kind: error
+        where: status
+        match: NOT_FOUND
+        expect: {httpcode: 404, status: NOT_FOUND}
+
+  # =============================== Filesets =================================
+  - id: scaleapi-1.1
+    api: fileset.create
+    title: create fileset
+    method: POST
+    path: /filesystems/{fs}/filesets
+    csi_functions: [CreateFileset]
+    async: true
+    request_fields:
+      - {name: name,                    v2: filesetName,  type: string,  required: true}
+      - {name: comment,                 v2: comment,      type: string,  required: true}
+      - {name: inode_space_designation, v2: inodeSpace,   type: string,  required: true}
+      - {name: max_inodes,              v2: maxNumInodes, type: string,  required: false}
+      - {name: alloc_inodes,            v2: allocInodes,  type: string,  required: false}
+      - {name: path,                    v2: path,         type: string,  required: false}
+      - {name: uid,                     v2: owner,        type: integer, required: false}
+      - {name: gid,                     v2: owner,        type: integer, required: false}
+      - {name: permissions,             v2: permissions,  type: string,  required: false}
+      - {name: afm_parameters,          v2: afmMode,      type: object,  required: false}
+    response_fields:
+      - {path: name, type: string, required: true}
+      - {path: metadata.job_id, type: string, required: true}
+      - {path: metadata.status, type: string, required: true, pattern: "^(RUNNING|DONE|FAILED)$"}
+      - {path: done, type: boolean, required: false}
+      - {path: response.name, type: string, required: true}
+      - {path: response.fs_name, type: string, required: true}
+      - {path: response.id, type: integer, required: true}
+      - {path: response.status, type: string, required: true}
+      - {path: response.path, type: string, required: true}
+    scenarios:
+      - name: ok_independent
+        http: 200
+        kind: success
+      - name: ok_dependent_root
+        http: 200
+        kind: variant
+      - name: ok_dependent_parent
+        http: 200
+        kind: variant
+      - name: ok_afm_nfs
+        http: 200
+        kind: variant
+      - name: duplicate
+        http: 200
+        kind: async_failed
+        where: error.status
+        match: ALREADY_EXISTS
+        expect: {metadata.status: FAILED, error.httpcode: 409, error.status: ALREADY_EXISTS}
+      - name: bad_parent
+        http: 200
+        kind: async_failed
+        where: error.status
+        match: INVALID_ARGUMENT
+        expect: {metadata.status: FAILED, error.httpcode: 400, error.status: INVALID_ARGUMENT}
+      - name: parent_dir_missing
+        http: 200
+        kind: async_failed
+        where: error.status
+        match: NOT_FOUND
+        expect: {metadata.status: FAILED, error.httpcode: 404, error.status: NOT_FOUND}
+      - name: dependent_outside_parent
+        http: 200
+        kind: async_failed
+        where: error.status
+        match: INVALID_ARGUMENT
+        expect: {metadata.status: FAILED, error.httpcode: 400, error.status: INVALID_ARGUMENT}
+      - name: permissions_without_path
+        http: 200
+        kind: async_failed
+        where: error.status
+        match: INVALID_ARGUMENT
+        expect: {metadata.status: FAILED, error.httpcode: 400, error.status: INVALID_ARGUMENT}
+      - name: bad_name
+        http: 200
+        kind: async_failed
+        where: error.status
+        match: INVALID_ARGUMENT
+        expect: {metadata.status: FAILED, error.httpcode: 400, error.status: INVALID_ARGUMENT}
+      - name: fs_not_found
+        http: 200
+        kind: async_failed
+        where: error.status
+        match: NOT_FOUND
+        expect: {metadata.status: FAILED, error.httpcode: 404, error.status: NOT_FOUND}
+      - name: unknown_field
+        http: 400
+        kind: error
+        where: status
+        match: BAD_JSON
+        expect: {httpcode: 400, status: BAD_JSON}
+
+  - id: scaleapi-1.2
+    api: fileset.create
+    title: poll fileset creation operation
+    method: GET
+    path: /operations/{id}
+    csi_functions: [CreateFileset]
+    async: false
+    response_fields:
+      - {path: name, type: string, required: true}
+      - {path: metadata.job_id, type: string, required: true}
+      - {path: metadata.status, type: string, required: true, pattern: "^(RUNNING|DONE|FAILED)$"}
+      - {path: done, type: boolean, required: false}
+      - {path: response.name, type: string, required: true}
+      - {path: response.fs_name, type: string, required: true}
+      - {path: response.id, type: integer, required: true}
+    scenarios:
+      - name: ok_done
+        http: 200
+        kind: success
+        expect: {done: true, metadata.status: DONE}
+      - name: bad_name
+        http: 400
+        kind: error
+        where: status
+        match: INVALID_ARGUMENT
+        expect: {httpcode: 400}
+
+  - id: scaleapi-1.3
+    api: fileset.create
+    title: verify fileset creation
+    method: GET
+    path: /filesystems/{fs}/filesets/{name}
+    csi_functions: [CreateFileset]
+    async: false
+    response_fields:
+      - {path: name, type: string, required: true}
+      - {path: fs_name, type: string, required: true}
+      - {path: id, type: integer, required: true}
+      - {path: status, type: string, required: true}
+      - {path: path, type: string, required: true}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+      - name: not_found
+        http: 404
+        kind: error
+        where: status
+        match: NOT_FOUND
+        expect: {httpcode: 404, status: NOT_FOUND}
+      - name: fs_not_found
+        http: 404
+        kind: error
+        where: status
+        match: NOT_FOUND
+        expect: {httpcode: 404, status: NOT_FOUND}
+
+  - id: scaleapi-1.4
+    api: fileset.create
+    title: stat fileset directory
+    method: GET
+    path: /filesystems/{fs}/directory/{path}/stat
+    csi_functions: [CreateFileset]
+    async: false
+    response_fields:
+      - {path: dirpath, type: string, required: true}
+      - {path: uid, type: integer, required: true}
+      - {path: gid, type: integer, required: true}
+      - {path: mode, type: integer, required: true}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+      - name: not_found
+        http: 404
+        kind: error
+        where: status
+        match: NOT_FOUND
+        expect: {httpcode: 404, status: NOT_FOUND}
+
+  - id: scaleapi-fset.1
+    api: fileset.get
+    title: get fileset details
+    method: GET
+    path: /filesystems/{fs}/filesets/{name}?view=LONG
+    csi_functions: [CheckIfFilesetExist, GetFileSetResponseFromName, GetFileSetUid, ListFileset, IsFilesetLinked]
+    async: false
+    response_fields:
+      - {path: name, type: string, required: true}
+      - {path: fs_name, type: string, required: true}
+      - {path: id, type: integer, required: true}
+      - {path: status, type: string, required: true}
+      - {path: path, type: string, required: true}
+      - {path: inode_space, type: integer, required: true}
+      - {path: is_inode_space_owner, type: boolean, required: true}
+      - {path: max_inodes, type: string, required: true}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+      - name: updated
+        http: 200
+        kind: success
+        expect: {comment: csits-updated, status: FILESETSTATUS_LINKED}
+      - name: unlinked
+        http: 200
+        kind: success
+        expect: {status: FILESETSTATUS_UNLINKED, path: "--"}
+      - name: not_found
+        http: 404
+        kind: error
+        where: status
+        match: NOT_FOUND
+        expect: {httpcode: 404, status: NOT_FOUND}
+
+  - id: scaleapi-fset.2
+    api: fileset.update
+    title: update fileset comment and inode limit
+    method: PATCH
+    path: /filesystems/{fs}/filesets/{name}
+    csi_functions: [UpdateFileset]
+    async: true
+    request_fields:
+      - {name: comment,    v2: comment,      type: string, required: false}
+      - {name: max_inodes, v2: maxNumInodes, type: string, required: false}
+    response_fields:
+      - {path: name, type: string, required: true}
+      - {path: metadata.status, type: string, required: true, pattern: "^(RUNNING|DONE|FAILED)$"}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+        expect: {metadata.status: DONE}
+      - name: not_found
+        http: 200
+        kind: async_failed
+        where: error.status
+        match: NOT_FOUND
+        expect: {metadata.status: FAILED, error.httpcode: 404, error.status: NOT_FOUND}
+
+  - id: scaleapi-fset.3
+    api: fileset.delete
+    title: delete fileset (it has to be unlinked first)
+    method: DELETE
+    path: /filesystems/{fs}/filesets/{name}?force=true
+    csi_functions: [DeleteFileset]
+    async: true
+    response_fields:
+      - {path: name, type: string, required: true}
+      - {path: metadata.status, type: string, required: true, pattern: "^(RUNNING|DONE|FAILED)$"}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+        expect: {metadata.status: DONE}
+      - name: linked
+        http: 200
+        kind: async_failed
+        where: error.message
+        match: must be unlinked
+        expect: {metadata.status: FAILED, error.httpcode: 400, error.status: FAILED_PRECONDITION}
+      - name: not_found
+        http: 200
+        kind: async_failed
+        where: error.status
+        match: NOT_FOUND
+        expect: {metadata.status: FAILED, error.httpcode: 404, error.status: NOT_FOUND}
+
+  - id: scaleapi-fset.4
+    api: fileset.list
+    title: list filesets
+    method: GET
+    path: /filesystems/{fs}/filesets
+    csi_functions: [ListCSIIndependentFilesets, GetFilesetsInodeSpace, CheckFilesetWithAFMTarget, GetFileSetResponseFromId, GetFileSetNameFromId]
+    async: false
+    response_fields:
+      - {path: "response.filesets", type: array, required: true}
+      - {path: "response.filesets[].name", type: string, required: true}
+      - {path: "response.filesets[].id", type: integer, required: true}
+      - {path: "response.filesets[].status", type: string, required: true}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+
+  - id: scaleapi-fset.5
+    api: fileset.link
+    title: link fileset
+    method: POST
+    path: /filesystems/{fs}/filesets/{name}:link
+    csi_functions: [LinkFileset]
+    async: false
+    request_fields:
+      - {name: junction_path, v2: path, type: string, required: true}
+    response_fields:
+      - {path: name, type: string, required: true}
+      - {path: status, type: string, required: true}
+      - {path: path, type: string, required: true}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+        expect: {status: FILESETSTATUS_LINKED}
+      - name: not_found
+        http: 404
+        kind: error
+        where: status
+        match: NOT_FOUND
+        expect: {httpcode: 404, status: NOT_FOUND}
+
+  - id: scaleapi-fset.6
+    api: fileset.unlink
+    title: unlink fileset
+    method: POST
+    path: /filesystems/{fs}/filesets/{name}:unlink
+    csi_functions: [UnlinkFileset]
+    async: true
+    request_fields:
+      - {name: force, v2: force, type: boolean, required: false}
+    response_fields:
+      - {path: name, type: string, required: true}
+      - {path: metadata.status, type: string, required: true, pattern: "^(RUNNING|DONE|FAILED)$"}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+        expect: {metadata.status: DONE}
+      - name: force
+        http: 200
+        kind: variant
+        expect: {metadata.status: DONE}
+      - name: not_found
+        http: 200
+        kind: async_failed
+        where: error.status
+        match: NOT_FOUND
+        expect: {metadata.status: FAILED, error.httpcode: 404, error.status: NOT_FOUND}
+
+  # ================================ Quotas ==================================
+  - id: scaleapi-quota.1
+    api: quota.set
+    title: set fileset quota
+    method: PUT
+    path: /filesystems/{fs}/quotas
+    csi_functions: [SetFilesetQuota]
+    async: true
+    request_fields:
+      - {name: type,                    v2: quotaType,      type: string, required: true}
+      - {name: name,                    v2: objectName,     type: string, required: true}
+      - {name: block_hard_limit_bytes,  v2: blockHardLimit, type: string, required: true}
+      - {name: block_soft_limit_bytes,  v2: blockSoftLimit, type: string, required: true}
+    response_fields:
+      - {path: name, type: string, required: true}
+      - {path: metadata.status, type: string, required: true, pattern: "^(RUNNING|DONE|FAILED)$"}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+        expect: {metadata.status: DONE}
+      - name: fileset_not_found
+        http: 200
+        kind: async_failed
+        where: error.status
+        match: INVALID_ARGUMENT
+        expect: {metadata.status: FAILED, error.httpcode: 400, error.status: INVALID_ARGUMENT}
+      - name: soft_above_hard
+        http: 200
+        kind: async_failed
+        where: error.status
+        match: INVALID_ARGUMENT
+        expect: {metadata.status: FAILED, error.httpcode: 400, error.status: INVALID_ARGUMENT}
+      - name: unit_suffix
+        http: 400
+        kind: error
+        where: status
+        match: BAD_JSON
+        expect: {httpcode: 400, status: BAD_JSON}
+
+  - id: scaleapi-quota.2
+    api: quota.list
+    title: list filesystem quotas
+    method: GET
+    path: /filesystems/{fs}/quotas
+    csi_functions: [CheckIfFSQuotaEnabled]
+    async: false
+    response_fields:
+      - {path: "response.quotas", type: array, required: true}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+
+  - id: scaleapi-quota.3
+    api: quota.get_for_fileset
+    title: get the quota of one fileset
+    method: GET
+    path: /filesystems/{fs}/quotas?filter=name={name}
+    csi_functions: [GetFilesetQuotaDetails, ListFilesetQuota]
+    async: false
+    response_fields:
+      - {path: "response.quotas", type: array, required: true}
+      - {path: "response.quotas[].type", type: string, required: true}
+      - {path: "response.quotas[].name", type: string, required: true}
+      - {path: "response.quotas[].entry_type", type: string, required: true}
+      - {path: "response.quotas[].block_hard_limit_bytes", type: string, required: true}
+      - {path: "response.quotas[].block_soft_limit_bytes", type: string, required: true}
+    scenarios:
+      - name: initial
+        http: 200
+        kind: success
+        expect: {"response.quotas[0].block_hard_limit_bytes": "0", "response.quotas[0].block_soft_limit_bytes": "0"}
+      - name: after_set
+        http: 200
+        kind: success
+        expect: {"response.quotas[0].type": QUOTA_TYPE_FILESET, "response.quotas[0].block_hard_limit_bytes": "2147483648", "response.quotas[0].block_soft_limit_bytes": "1073741824"}
+
+  # ========================= Directories / symlinks =========================
+  - id: scaleapi-dir.1
+    api: directory.stat
+    title: stat directory
+    method: GET
+    path: /filesystems/{fs}/directory/{path}/stat
+    csi_functions: [StatDirectory, CheckIfFileDirPresent]
+    async: false
+    response_fields:
+      - {path: "dirpath", type: string, required: true}
+      - {path: "uid", type: integer, required: true}
+      - {path: "gid", type: integer, required: true}
+      - {path: "mode", type: integer, required: true}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+
+  - id: scaleapi-dir.2
+    api: directory.list
+    title: list directory
+    method: GET
+    path: /filesystems/{fs}/directory/{path}
+    csi_functions: [MakeDirectory, MakeDirectoryV2, DeleteDirectory]
+    async: false
+    response_fields:
+      - {path: "entries", type: array, required: false}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+
+  - id: scaleapi-dir.3
+    api: directory.create
+    title: create directory
+    method: POST
+    path: /filesystems/{fs}/directory/{path}
+    csi_functions: [MakeDirectory, MakeDirectoryV2]
+    async: false
+    response_fields:
+      - {path: "dir_path", type: string, required: true}
+    scenarios:
+      - name: ok
+        http: 201
+        kind: success
+
+  - id: scaleapi-dir.4
+    api: directory.delete
+    title: delete directory
+    method: DELETE
+    path: /filesystems/{fs}/directory/{path}
+    csi_functions: [DeleteDirectory]
+    async: false
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+
+  # ====================== Snapshots / copy / clone ==========================
+  - id: scaleapi-snap.1
+    api: snapshot.list
+    title: list fileset snapshots
+    method: GET
+    path: /filesystems/{fs}/filesets/{name}/snapshots
+    csi_functions: [ListFilesetSnapshots, GetLatestFilesetSnapshots]
+    async: false
+    response_fields:
+      - {path: "response.snapshots", type: array, required: true}
+      - {path: "response.snapshots[].name", type: string, required: true}
+      - {path: "response.snapshots[].id", type: integer, required: true}
+      - {path: "response.snapshots[].status", type: string, required: true}
+      - {path: "response.snapshots[].create_time", type: string, required: true}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+        expect: {"response.snapshots[0].name": csits-snap, "response.snapshots[0].status": SNAPSHOTSTATUS_VALID}
+
+  - id: scaleapi-snap.2
+    api: snapshot.get
+    title: get fileset snapshot
+    method: GET
+    path: /filesystems/{fs}/filesets/{name}/snapshots/{snap}
+    csi_functions: [CheckIfSnapshotExist, GetSnapshotCreateTimestamp, GetSnapshotUid]
+    async: false
+    response_fields:
+      - {path: "response.name", type: string, required: true}
+      - {path: "response.id", type: integer, required: true}
+      - {path: "response.create_time", type: string, required: true}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+        expect: {response.name: csits-snap}
+      - name: not_found
+        http: 200
+        kind: async_failed
+        where: error.status
+        match: NOT_FOUND
+        expect: {metadata.status: FAILED, error.httpcode: 404, error.status: NOT_FOUND}
+
+  - id: scaleapi-snap.3
+    api: snapshot.delete
+    title: delete fileset snapshot
+    method: DELETE
+    path: /filesystems/{fs}/filesets/{name}/snapshots/{snap}
+    csi_functions: [DeleteSnapshot]
+    async: true
+    response_fields:
+      - {path: name, type: string, required: true}
+      - {path: metadata.status, type: string, required: true, pattern: "^(RUNNING|DONE|FAILED)$"}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+        expect: {metadata.status: DONE}
+
+  - id: scaleapi-snap.4
+    api: snapshot.create
+    title: create fileset snapshot
+    method: POST
+    path: /filesystems/{fs}/filesets/{name}/snapshots
+    csi_functions: [CreateSnapshot]
+    async: true
+    request_fields:
+      - {name: name, v2: snapshotName, type: string, required: true}
+    response_fields:
+      - {path: name, type: string, required: true}
+      - {path: metadata.status, type: string, required: true, pattern: "^(RUNNING|DONE|FAILED)$"}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+        expect: {metadata.status: DONE}
+
+  - id: scaleapi-copy.1
+    api: directory.copy
+    title: copy a directory or a snapshot path (xcp)
+    method: PATCH
+    path: /xcp:enable
+    csi_functions: [CopyFilesetPath, CopyDirectoryPath, CopyFsetSnapshotPath]
+    async: true
+    request_fields:
+      - {name: source,                v2: sourcePath,    type: string, required: true}
+      - {name: target,                v2: targetPath,    type: string, required: true}
+      - {name: snapshot_device,       v2: filesystem,    type: string, required: false}
+      - {name: snapshot_fileset_name, v2: fileset,       type: string, required: false}
+      - {name: snapshot_name,         v2: snapshot,      type: string, required: false}
+    response_fields:
+      - {path: name, type: string, required: true}
+      - {path: metadata.status, type: string, required: true, pattern: "^(RUNNING|DONE|FAILED)$"}
+    scenarios:
+      - name: ok_dir
+        http: 200
+        kind: success
+        expect: {metadata.status: DONE}
+      - name: ok_snapshot
+        http: 200
+        kind: variant
+        expect: {metadata.status: DONE}
+      - name: source_missing
+        http: 200
+        kind: async_failed
+        where: error.message
+        match: "Source path"
+        expect: {metadata.status: FAILED, error.httpcode: 409, error.status: ABORTED}
+      - name: target_missing
+        http: 200
+        kind: async_failed
+        where: error.message
+        match: "Target path"
+        expect: {metadata.status: FAILED, error.httpcode: 409, error.status: ABORTED}
+      - name: unknown_field
+        http: 400
+        kind: error
+        where: status
+        match: BAD_JSON
+        expect: {httpcode: 400, status: BAD_JSON}
+
+  # ================================ AFM / COS ===============================
+  - id: scaleapi-afm.1
+    api: afm_mapping.create
+    title: create AFM export map
+    method: POST
+    path: /afmmappings
+    csi_functions: [CreateCacheVolumeNodeMapping]
+    async: false
+    request_fields:
+      - {name: "config.name",       v2: mapName,   type: string, required: true}
+      - {name: "config.export_map", v2: exportMap, type: array,  required: true}
+    response_fields:
+      - {path: name, type: string, required: true}
+      - {path: export_map, type: array, required: true}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+
+  - id: scaleapi-afm.2
+    api: afm_mapping.delete
+    title: delete AFM export map
+    method: DELETE
+    path: /afmmappings/{map}
+    csi_functions: [DeleteCacheVolumeNodeMapping]
+    async: false
+    response_fields:
+      - {path: name, type: string, required: true}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+      - name: not_found
+        http: 404
+        kind: error
+        where: status
+        match: NOT_FOUND
+        expect: {httpcode: 404, status: NOT_FOUND}
+
+  - id: scaleapi-afm.3
+    api: afmctl.state
+    title: get AFM fileset state
+    method: GET
+    path: /filesystems/{fs}/filesets/{name}/afm/state
+    csi_functions: [CheckFilesetWithAFMTarget]
+    async: false
+    response_fields:
+      - {path: "response.fileset.cache_state", type: string, required: true}
+      - {path: "response.fileset.fileset_target", type: string, required: true}
+      - {path: "response.fileset.gateway_node", type: string, required: true}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+      - name: not_afm
+        http: 200
+        kind: async_failed
+        where: error.message
+        match: "afmTarget is not mapped"
+        expect: {metadata.status: FAILED, error.httpcode: 400, error.status: INVALID_ARGUMENT}
+
+  - id: scaleapi-afm.4
+    api: bucket_keys.set
+    title: set AFM COS bucket keys
+    method: PUT
+    path: /buckets/{bucket}/afmcos/setcoskeys
+    csi_functions: [SetBucketKeys]
+    async: false
+    request_fields:
+      - {name: bucket_accesskey, v2: accessKey, type: string, required: true}
+      - {name: bucket_secretkey, v2: secretKey, type: string, required: true}
+      - {name: bucket_exportmap, v2: server,    type: string, required: true}
+    response_fields:
+      - {path: response, type: array, required: true}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+
+  - id: scaleapi-afm.5
+    api: bucket_keys.delete
+    title: delete AFM COS bucket keys
+    method: DELETE
+    path: /buckets/{bucket}/afmcos/delcoskeys?bucket_exportmap={map}
+    csi_functions: [DeleteBucketKeys]
+    async: false
+    response_fields:
+      - {path: response, type: array, required: true}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+      - name: not_set
+        http: 400
+        kind: error
+        where: status
+        match: INVALID_ARGUMENT
+        expect: {httpcode: 400, status: INVALID_ARGUMENT}
+
+  - id: scaleapi-afm.6
+    api: fileset.create_cos
+    title: configure a COS cache fileset
+    method: PUT
+    path: /filesystems/{fs}/filesets/{name}/afmcos/configure
+    csi_functions: [CreateS3CacheFileset]
+    async: true
+    request_fields:
+      - {name: endpoint,   v2: endpoint,   type: string,  required: true}
+      - {name: bucket,     v2: bucket,     type: string,  required: true}
+      - {name: object_fs,  v2: useObjectFs, type: boolean, required: true}
+      - {name: mode,       v2: mode,       type: string,  required: true}
+      - {name: makeactive, v2: makeActive, type: boolean, required: true}
+    response_fields:
+      - {path: name, type: string, required: true}
+      - {path: metadata.status, type: string, required: true, pattern: "^(RUNNING|DONE|FAILED)$"}
+    scenarios:
+      - name: ok
+        http: 200
+        kind: success
+        expect: {metadata.status: DONE}

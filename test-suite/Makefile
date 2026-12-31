@@ -69,7 +69,7 @@ run: build
 	$(BIN) $(CONFIG_ARG) $(FS_ARG) $(TLS_ARG) $(RUN_ARGS)
 
 list-cases: build
-	$(BIN) --list-cases
+	$(BIN) --list-cases $(CONFIG_ARG) $(RUN_ARGS)
 
 cleanup-stale: build
 	$(BIN) --cleanup-stale $(CONFIG_ARG) $(FS_ARG) $(TLS_ARG) $(RUN_ARGS)

@@ -1,0 +1,134 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/health/cluster",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "cluster_health": {
+      "states": [],
+      "summaries": [
+        {
+          "component": "NODE",
+          "entity_name": "NODE",
+          "total": "3",
+          "failed": "0",
+          "degraded": "0",
+          "healthy": "3",
+          "other": "0",
+          "state": "",
+          "reasons": ""
+        },
+        {
+          "component": "GPFS",
+          "entity_name": "GPFS",
+          "total": "3",
+          "failed": "0",
+          "degraded": "0",
+          "healthy": "3",
+          "other": "0",
+          "state": "",
+          "reasons": ""
+        },
+        {
+          "component": "NETWORK",
+          "entity_name": "NETWORK",
+          "total": "3",
+          "failed": "0",
+          "degraded": "0",
+          "healthy": "3",
+          "other": "0",
+          "state": "",
+          "reasons": ""
+        },
+        {
+          "component": "FILESYSTEM",
+          "entity_name": "FILESYSTEM",
+          "total": "2",
+          "failed": "0",
+          "degraded": "0",
+          "healthy": "2",
+          "other": "0",
+          "state": "",
+          "reasons": ""
+        },
+        {
+          "component": "DISK",
+          "entity_name": "DISK",
+          "total": "4",
+          "failed": "0",
+          "degraded": "0",
+          "healthy": "4",
+          "other": "0",
+          "state": "",
+          "reasons": ""
+        },
+        {
+          "component": "AFM",
+          "entity_name": "AFM",
+          "total": "0",
+          "failed": "0",
+          "degraded": "0",
+          "healthy": "0",
+          "other": "0",
+          "state": "",
+          "reasons": ""
+        },
+        {
+          "component": "FILESYSMGR",
+          "entity_name": "FILESYSMGR",
+          "total": "2",
+          "failed": "0",
+          "degraded": "0",
+          "healthy": "2",
+          "other": "0",
+          "state": "",
+          "reasons": ""
+        },
+        {
+          "component": "GUI",
+          "entity_name": "GUI",
+          "total": "1",
+          "failed": "0",
+          "degraded": "0",
+          "healthy": "1",
+          "other": "0",
+          "state": "",
+          "reasons": ""
+        },
+        {
+          "component": "PERFMON",
+          "entity_name": "PERFMON",
+          "total": "3",
+          "failed": "0",
+          "degraded": "0",
+          "healthy": "3",
+          "other": "0",
+          "state": "",
+          "reasons": ""
+        },
+        {
+          "component": "SCALEMGMT",
+          "entity_name": "SCALEMGMT",
+          "total": "3",
+          "failed": "0",
+          "degraded": "0",
+          "healthy": "3",
+          "other": "0",
+          "state": "",
+          "reasons": ""
+        },
+        {
+          "component": "THRESHOLD",
+          "entity_name": "THRESHOLD",
+          "total": "3",
+          "failed": "0",
+          "degraded": "0",
+          "healthy": "3",
+          "other": "0",
+          "state": "",
+          "reasons": ""
+        }
+      ],
+      "events": []
+    }
+  }
+}

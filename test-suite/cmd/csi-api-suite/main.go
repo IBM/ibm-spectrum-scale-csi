@@ -15,6 +15,7 @@ import (
 	"io"
 	"os"
 	"os/signal"
+	"path/filepath"
 	"regexp"
 	"strings"
 	"time"
@@ -65,12 +66,39 @@ func run() int {
 		if err != nil {
 			return usage("%v", err)
 		}
+		manifestPath := *manifestArg
+		if manifestPath == "" {
+			manifestPath = fmt.Sprintf("manifest/%s-apis.yaml", api)
+			if _, err := os.Stat(manifestPath); err != nil {
+				if _, err2 := os.Stat(filepath.Join("test-suite", manifestPath)); err2 == nil {
+					manifestPath = filepath.Join("test-suite", manifestPath)
+				}
+			}
+		}
+		var m *manifest.Manifest
+		if _, err := os.Stat(manifestPath); err == nil {
+			m, _ = manifest.Load(manifestPath)
+		}
 		re, err := compile(*filter)
 		if err != nil {
 			return usage("bad --filter: %v", err)
 		}
 		for _, c := range all {
-			if re == nil || re.MatchString(c.ID) {
+			if m != nil && !m.HasCase(c.ID) {
+				continue
+			}
+			matched := re == nil || re.MatchString(c.ID)
+			if !matched && m != nil {
+				if ep := m.FindEndpointForCase(c.ID); ep != nil {
+					matched = re.MatchString(ep.API)
+				}
+				if !matched {
+					if api := m.FindAPIForCase(c.ID); api != nil {
+						matched = re.MatchString(api.ID) || re.MatchString(api.V2ID)
+					}
+				}
+			}
+			if matched {
 				fmt.Println(c.ID)
 			}
 		}
@@ -143,7 +171,11 @@ func run() int {
 	}
 
 	if *cleanup {
-		if err := cases.CleanupStale(ctx, client, *fs, os.Stdout); err != nil {
+		clean := cases.CleanupStale
+		if st.API == config.APIScale {
+			clean = cases.CleanupStaleV3
+		}
+		if err := clean(ctx, client, *fs, os.Stdout); err != nil {
 			fmt.Fprintln(os.Stderr, "cleanup-stale:", err)
 			return 1
 		}

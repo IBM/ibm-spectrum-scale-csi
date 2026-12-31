@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestRedact(t *testing.T) {
@@ -94,5 +95,43 @@ func TestBasePathComesFromTheManifest(t *testing.T) {
 	c.BasePath = "/scalemgmt/v3"
 	if _, _, err := c.Do(context.Background(), http.MethodGet, "/cluster", nil); err != nil || got != "/scalemgmt/v3/cluster" {
 		t.Fatalf("v3 base path: %q %v", got, err)
+	}
+}
+
+func TestWaitOperation(t *testing.T) {
+	polls := 0
+	var rawURI string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		polls++
+		rawURI = r.RequestURI
+		if polls < 2 {
+			_, _ = w.Write([]byte(`{"name":"b3A=","metadata":{"status":"RUNNING"}}`))
+			return
+		}
+		_, _ = w.Write([]byte(`{"name":"b3A=","metadata":{"status":"DONE"},"done":true}`))
+	}))
+	defer srv.Close()
+	c := New(srv.URL, "u", "p", true)
+	c.BasePath = "/scalemgmt/v3"
+	c.PollBase, c.PollMax = time.Millisecond, time.Millisecond
+
+	// A body that is not an operation, or is already done, is returned without a request.
+	for _, body := range []string{`{"name":"x"}`, `{"httpcode":404}`, `{"name":"b3A=","metadata":{},"done":true}`} {
+		if code, out, err := c.WaitOperation(context.Background(), 200, []byte(body)); err != nil || code != 200 || string(out) != body || polls != 0 {
+			t.Fatalf("%s: must pass through, got %d %s %v polls=%d", body, code, out, err, polls)
+		}
+	}
+	code, out, err := c.WaitOperation(context.Background(), 200, []byte(`{"name":"b3A=","metadata":{"status":"RUNNING"}}`))
+	if err != nil || code != 200 || !strings.Contains(string(out), `"done":true`) || polls != 2 {
+		t.Fatalf("running operation: %d %s %v polls=%d", code, out, err, polls)
+	}
+	if rawURI != "/scalemgmt/v3/operations/b3A%3D" {
+		t.Errorf("the operation name must be URL-encoded, got %q", rawURI)
+	}
+
+	c.MaxPolls = 2
+	polls = -100 // never done
+	if _, _, err := c.WaitOperation(context.Background(), 200, []byte(`{"name":"b3A=","metadata":{}}`)); err == nil {
+		t.Error("an operation that never finishes must be an error")
 	}
 }

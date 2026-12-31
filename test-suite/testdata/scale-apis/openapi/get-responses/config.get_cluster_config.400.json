@@ -1,0 +1,16 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/config/cluster/none",
+  "http_status": 400,
+  "kind": "sync",
+  "response": {
+    "httpcode": 400,
+    "message": "unknown attribute",
+    "status": "INVALID_ARGUMENT",
+    "details": [
+      {
+        "@type": "ibm.storage.scaleapi.com/errorpb.v3.RequestId",
+        "id": "74fc0618-e1bb-47cc-a8d7-657ac9761f97"
+      }
+    ]
+  }
+}

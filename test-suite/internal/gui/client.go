@@ -10,6 +10,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httputil"
+	"net/url"
 	"regexp"
 	"strings"
 	"time"
@@ -222,4 +223,49 @@ func (c *Client) WaitJob(ctx context.Context, jobID string) (int, []byte, error)
 		}
 	}
 	return 0, nil, fmt.Errorf("job %s still RUNNING after %d polls", jobID, c.MaxPolls)
+}
+
+// WaitOperation completes a Scale REST API v3 call. A long-running v3 call answers with an operation
+// ({name, metadata, done, response|error}); done is absent while it runs. When the reply is not an
+// operation, or done is already true, it is returned unchanged. Otherwise GET /operations/{name} is
+// polled, with the same back-off as WaitJob, until done is true. A failed operation is still HTTP 200:
+// the caller reads metadata.status and error from the body.
+func (c *Client) WaitOperation(ctx context.Context, code int, body []byte) (int, []byte, error) {
+	name, done := operationName(body)
+	if name == "" || done {
+		return code, body, nil
+	}
+	wait := c.PollBase
+	for i := 0; i < c.MaxPolls; i++ {
+		select {
+		case <-ctx.Done():
+			return code, body, ctx.Err()
+		case <-time.After(wait):
+		}
+		if wait < c.PollMax {
+			wait *= 2
+		}
+		var err error
+		code, body, err = c.Do(ctx, http.MethodGet, "/operations/"+url.QueryEscape(name), nil)
+		if err != nil || code != http.StatusOK {
+			return code, body, err
+		}
+		if _, done = operationName(body); done {
+			return code, body, nil
+		}
+	}
+	return 0, nil, fmt.Errorf("operation %s not done after %d polls", name, c.MaxPolls)
+}
+
+// operationName returns the name of an operation body and whether it is done; "" when body is no operation.
+func operationName(body []byte) (string, bool) {
+	var op struct {
+		Name     string          `json:"name"`
+		Metadata json.RawMessage `json:"metadata"`
+		Done     bool            `json:"done"`
+	}
+	if json.Unmarshal(body, &op) != nil || op.Name == "" || len(op.Metadata) == 0 {
+		return "", false
+	}
+	return op.Name, op.Done
 }

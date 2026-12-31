@@ -1,0 +1,32 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/filesystems/fs1/disks:nsdAccess",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "disks": [
+      {
+        "disk": "nsd1",
+        "availability": "UP",
+        "disk_access": [
+          {
+            "node_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+            "io_performed_on_node": "bnp-moscluster-worker-1.fyre.ibm.com",
+            "device_name": ""
+          }
+        ]
+      },
+      {
+        "disk": "nsd2",
+        "availability": "UP",
+        "disk_access": [
+          {
+            "node_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+            "io_performed_on_node": "bnp-moscluster-worker-2.fyre.ibm.com",
+            "device_name": ""
+          }
+        ]
+      }
+    ],
+    "unreachable": []
+  }
+}

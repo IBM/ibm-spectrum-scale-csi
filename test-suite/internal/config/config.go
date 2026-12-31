@@ -51,7 +51,8 @@ type GUI struct {
 // File is the whole env.json.
 type File struct {
 	GUI         GUI       `json:"gui"`
-	API         string    `json:"api"` // gui (GUI REST API v2) or scale (Scale REST API v3); empty = gui
+	Scale       GUI       `json:"scale"` // Scale REST API v3 (--api scale): same fields as gui
+	API         string    `json:"api"`   // gui (GUI REST API v2) or scale (Scale REST API v3); empty = gui
 	Filesystem  string    `json:"filesystem"`
 	NodeClass   string    `json:"nodeclass"`    // empty = gatewayNodes
 	Manifest    string    `json:"manifest"`     // empty = manifest/<api>-apis.yaml

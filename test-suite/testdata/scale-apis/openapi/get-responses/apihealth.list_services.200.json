@@ -1,0 +1,118 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/apihealth",
+  "http_status": 200,
+  "kind": "sync",
+  "response": {
+    "apihealth": [
+      {
+        "node_number": "1",
+        "node_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "ip_addr": "10.11.113.226",
+        "service": "HTTP gRPC Server",
+        "service_status": "RUNNING",
+        "message": "healthy",
+        "statistics": []
+      },
+      {
+        "node_number": "1",
+        "node_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "ip_addr": "10.11.113.226",
+        "service": "REST Server",
+        "service_status": "RUNNING",
+        "message": "healthy",
+        "statistics": []
+      },
+      {
+        "node_number": "1",
+        "node_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "ip_addr": "10.11.113.226",
+        "service": "UDS gRPC Server",
+        "service_status": "RUNNING",
+        "message": "healthy",
+        "statistics": []
+      },
+      {
+        "node_number": "1",
+        "node_name": "bnp-moscluster-scalegui.fyre.ibm.com",
+        "ip_addr": "10.11.113.226",
+        "service": "i/o gRPC Server",
+        "service_status": "RUNNING",
+        "message": "healthy",
+        "statistics": []
+      },
+      {
+        "node_number": "2",
+        "node_name": "bnp-moscluster-worker-1.fyre.ibm.com",
+        "ip_addr": "10.11.113.210",
+        "service": "HTTP gRPC Server",
+        "service_status": "RUNNING",
+        "message": "healthy",
+        "statistics": []
+      },
+      {
+        "node_number": "2",
+        "node_name": "bnp-moscluster-worker-1.fyre.ibm.com",
+        "ip_addr": "10.11.113.210",
+        "service": "REST Server",
+        "service_status": "RUNNING",
+        "message": "healthy",
+        "statistics": []
+      },
+      {
+        "node_number": "2",
+        "node_name": "bnp-moscluster-worker-1.fyre.ibm.com",
+        "ip_addr": "10.11.113.210",
+        "service": "UDS gRPC Server",
+        "service_status": "RUNNING",
+        "message": "healthy",
+        "statistics": []
+      },
+      {
+        "node_number": "2",
+        "node_name": "bnp-moscluster-worker-1.fyre.ibm.com",
+        "ip_addr": "10.11.113.210",
+        "service": "i/o gRPC Server",
+        "service_status": "RUNNING",
+        "message": "healthy",
+        "statistics": []
+      },
+      {
+        "node_number": "3",
+        "node_name": "bnp-moscluster-worker-2.fyre.ibm.com",
+        "ip_addr": "10.11.113.217",
+        "service": "HTTP gRPC Server",
+        "service_status": "RUNNING",
+        "message": "healthy",
+        "statistics": []
+      },
+      {
+        "node_number": "3",
+        "node_name": "bnp-moscluster-worker-2.fyre.ibm.com",
+        "ip_addr": "10.11.113.217",
+        "service": "REST Server",
+        "service_status": "RUNNING",
+        "message": "healthy",
+        "statistics": []
+      },
+      {
+        "node_number": "3",
+        "node_name": "bnp-moscluster-worker-2.fyre.ibm.com",
+        "ip_addr": "10.11.113.217",
+        "service": "UDS gRPC Server",
+        "service_status": "RUNNING",
+        "message": "healthy",
+        "statistics": []
+      },
+      {
+        "node_number": "3",
+        "node_name": "bnp-moscluster-worker-2.fyre.ibm.com",
+        "ip_addr": "10.11.113.217",
+        "service": "i/o gRPC Server",
+        "service_status": "RUNNING",
+        "message": "healthy",
+        "statistics": []
+      }
+    ],
+    "next_page_token": ""
+  }
+}

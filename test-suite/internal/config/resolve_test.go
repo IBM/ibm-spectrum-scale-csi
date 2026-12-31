@@ -11,7 +11,7 @@ import (
 func env(m map[string]string) func(string) string { return func(k string) string { return m[k] } }
 
 func base() File {
-	return File{GUI: GUI{URL: "https://f", User: "fu", Password: "fp"}, Filesystem: "fsfile"}
+	return File{GUI: GUI{URL: "https://f", User: "fu", Password: "fp"}, Scale: GUI{URL: "https://s", User: "su", Password: "sp"}, Filesystem: "fsfile"}
 }
 
 // The example file must list every key, and loading it with empty values must give the defaults.
@@ -22,7 +22,7 @@ func TestExampleFileHasEveryKeyAndEmptyMeansDefault(t *testing.T) {
 	}
 	// Every json tag of File and its sections must appear in the example.
 	for _, key := range []string{
-		`"api"`, `"gui"`, `"url"`, `"user"`, `"password"`, `"insecure_skip_verify"`, `"filesystem"`, `"nodeclass"`, `"manifest"`,
+		`"api"`, `"gui"`, `"scale"`, `"url"`, `"user"`, `"password"`, `"insecure_skip_verify"`, `"filesystem"`, `"nodeclass"`, `"manifest"`,
 		`"filter"`, `"case_timeout"`, `"caps"`, `"output"`, `"quiet"`, `"debug"`, `"report_dir"`, `"no_report"`,
 		`"responses_dir"`, `"record_responses"`, `"junit"`, `"json"`, `"mount_test"`, `"enabled"`, `"node"`, `"cos"`,
 		`"endpoint"`, `"bucket"`, `"access_key"`, `"secret_key"`, `"gateway_node"`, `"mode"`,
@@ -174,5 +174,25 @@ func TestAPISelectsPerAPIDefaults(t *testing.T) {
 	f.API = "v3"
 	if _, err := Resolve(f, Flags{Set: map[string]bool{}}, env(nil)); err == nil {
 		t.Error("an unknown api must be rejected")
+	}
+}
+
+// --api scale takes its address and credentials from TS_SCALE_* or the scale section, never from the GUI ones.
+func TestScaleConnectionSettings(t *testing.T) {
+	f := base()
+	f.API = APIScale
+	st, err := Resolve(f, Flags{Set: map[string]bool{}}, env(nil))
+	if err != nil || st.URL != "https://s" || st.User != "su" || st.Password != "sp" || st.Source["url"] != "file" {
+		t.Fatalf("scale section not used: %+v %v", st, err)
+	}
+	st, err = Resolve(f, Flags{Set: map[string]bool{}}, env(map[string]string{
+		"TS_SCALE_URL": "https://e", "TS_SCALE_USER": "eu", "TS_SCALE_PASSWORD": "ep", "TS_URL": "https://g"}))
+	if err != nil || st.URL != "https://e" || st.User != "eu" || st.Password != "ep" || st.Source["password"] != "env TS_SCALE_PASSWORD" {
+		t.Fatalf("TS_SCALE_* must win: %+v %v", st, err)
+	}
+	f.Scale = GUI{}
+	if _, err := Resolve(f, Flags{Set: map[string]bool{}}, env(map[string]string{"TS_URL": "https://g"})); err == nil ||
+		!strings.Contains(err.Error(), "TS_SCALE_URL") {
+		t.Errorf("the GUI settings must not satisfy --api scale, got %v", err)
 	}
 }

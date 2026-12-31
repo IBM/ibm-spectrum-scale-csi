@@ -1,0 +1,16 @@
+{
+  "command": "curl -k -i -u \"$TS_SCALE_USER:$TS_SCALE_PASSWORD\" -H 'accept: application/json' -X GET https://9.30.42.20:46443/scalemgmt/v3/orchestrations/none",
+  "http_status": 500,
+  "kind": "sync",
+  "response": {
+    "httpcode": 500,
+    "message": "orchestration not found: none",
+    "status": "UNKNOWN",
+    "details": [
+      {
+        "@type": "ibm.storage.scaleapi.com/errorpb.v3.RequestId",
+        "id": "cf4a9eeb-4788-48c6-b22c-d3742820c770"
+      }
+    ]
+  }
+}
